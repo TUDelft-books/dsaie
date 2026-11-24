@@ -50,7 +50,7 @@ The black silhouette is the predicted mask. It follows the bottle toward the upp
 
 Suppose a filter has learned to recognise the cap of the bottle in {numref}`translational_equivariance`. How can it find the cap when the bottle moves? A convolutional layer learns one set of weights for the filter and reuses it at every position. This **weight sharing** is the key to translational equivariance. When the filter sees the cap at its new location, it multiplies the same image values by the same weights and produces the same score. If each position had its own weights, the very same patch could receive a different score simply because it moved.
 
-The stride determines where the filter evaluates that score. With stride one, the filter visits every position. For shifts by whole grid steps, each response moves with its patch wherever the filter window stays inside the image. This gives the convolution **exact translational equivariance**. Stacking stride-one convolutions preserves this correspondence in the interior of the image. With stride two, a shift of two positions along a row moves the response by one position in the feature map. A shift of one position can put the cap at a location the filter skips.
+Away from the image boundaries, a stride-one convolution is exactly equivariant to any whole-grid shift. With stride two, this holds for even shifts, with two steps in the image corresponding to one step in the feature map.
 
 ### Why pooling can make a classifier approximately invariant
 
