@@ -44,6 +44,8 @@ f(t(x)) = t(f(x)).
 The black silhouette is the predicted mask. It follows the bottle toward the upper right. Adapted from [Bernhard Kainz, *Deep Learning*](https://www.youtube.com/watch?v=a4Quhf9NhMY).
 ```
 
+Suppose a filter responds strongly to the bottle cap in {numref}`translational_equivariance`. A {ref}`convolution with stride one <cnn-2d-convolutions>` uses the same learned weights at every position. When the image shifts by whole grid steps, the filter sees the same cap at its new location and gives it the same score there. Away from the image boundaries, every response shifts this way, giving the feature map **exact translational equivariance**. Now consider a {ref}`max-pooling window <cnn-max-pooling>` in which the cap gives the highest score. As long as that score stays within the window and remains its maximum, the pooled value stays the same. If the cap crosses into another window, the pooled values can change. Pooling can therefore help a classifier keep the same label under small shifts, giving it **approximate translational invariance**.
+
 ## Translational Invariance and Equivariance in different fields
 
 We've seen so far the theory behind these two concepts, but it's also imperative to understand how they are used. The table below illustrates the importance of both translational invariance and equivariance in various fields.
