@@ -8,7 +8,7 @@ Diving into **image augmentation**, we'll review the main *geometric* and *photo
 
 ## Translational Invariance
 
-Suppose a classifier labels a photograph “plastic bottle.” If we shift the image three pixels to the right and the bottle is still in view, we want the classifier to give the same label. When the predicted label stays the same under a shift, we call it **translational invariance**.
+Suppose a classifier labels a photograph “plastic bottle.” If the bottle appears elsewhere in the image, we still want the classifier to call it a plastic bottle. When the predicted label stays the same under a shift, we call this **translational invariance**.
 
 In {numref}`translational_invariance`, let $x$ be the original image, $t(x)$ the shifted image and $f(x)$ the predicted class label. The two images receive the same label, so
 
@@ -22,14 +22,14 @@ f(t(x)) = f(x).
 :scale: 40%
 :name: translational_invariance
 
-In the image on the left, the model correctly classifies the object as a "Plastic bottle". If we apply a translation to the object, the model classifies it again to the same class (right). Adapted from Bernhard Kainz – Deep Learning, https://www.youtube.com/watch?v=a4Quhf9NhMY.
+The bottle moves toward the upper right. Both images receive the label “Plastic Bottle.” Adapted from [Bernhard Kainz, *Deep Learning*](https://www.youtube.com/watch?v=a4Quhf9NhMY).
 ```
 
 ## Translational Equivariance
 
-What happens to a filter response at the edge of the bottle? A convolution with stride one applies the same filter at every position. Away from the image boundaries, shifting the image three pixels to the right shifts the response three pixels to the right in the feature map. This matching shift is **translational equivariance**.
+Now suppose we want to mark the part of the image covered by the bottle. The marked region is the **segmentation mask**. If the bottle moves, the mask should move in the same direction and by the same amount so that it still covers the bottle. When a shift in the input produces the same shift in the output, we call this **translational equivariance**.
 
-For segmentation, we want the mask to follow the bottle, as in {numref}`translational_equivariance`. Here $f(x)$ is the predicted mask. Segmenting the shifted image should give the same mask as shifting the original prediction by those three pixels, so
+Follow the arrows in {numref}`translational_equivariance` from the original image at the top left. Going across and then down, we shift the image and predict its mask, $f(t(x))$. Going down and then across, we predict the mask first and then shift it, $t(f(x))$. Both paths should give the same mask, so
 
 ```{math}
 :label: translational_equivariance_formula
@@ -41,7 +41,7 @@ f(t(x)) = t(f(x)).
 :scale: 40%
 :name: translational_equivariance
 
-The output of the function $f$ changes in the same way of the transformed input $x$. Adapted from Bernhard Kainz – Deep Learning, https://www.youtube.com/watch?v=a4Quhf9NhMY.
+The black silhouette is the predicted mask. It follows the bottle toward the upper right. Adapted from [Bernhard Kainz, *Deep Learning*](https://www.youtube.com/watch?v=a4Quhf9NhMY).
 ```
 
 ## Translational Invariance and Equivariance in different fields
@@ -107,7 +107,7 @@ Cropping compromises the correctness of the original label.
 ```
 
 ## Takeaways
-- **Convolutional layers** facilitate feature detection regardless of location, providing **translational (or shift) equivariance**.
+- A stride-one **convolutional layer** applies the same filter at every position. Away from the image boundaries, a patch gives the same response at its new location after a shift. The feature map therefore shifts with the image.
 
 - **Pooling layers** reduce data size, offering robustness to changes in feature locations and approximating **translational (or shift) invariance**.
 
