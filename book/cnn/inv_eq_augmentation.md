@@ -8,21 +8,17 @@ Diving into **image augmentation**, we'll review the main *geometric* and *photo
 
 ## Translational Invariance
 
-CNNs are usually known as the **translational invariant** neural networks, due to their shared-weight architecture of the convolutional layers. Yet, what does translational invariance mean?
-
-It's a property which ensures that the ability of a model to **recognize patterns or features** is **not affected by their location in the input space**. This property is crucial for generalizing learned knownledge across different spatial contexts.
+Suppose a classifier labels a photograph “plastic bottle.” If we shift the image three pixels to the right and the bottle is still in view, we want the classifier to give the same label. When the predicted label stays the same under a shift, we call it **translational invariance**.
 
 ````{admonition} Example
 :class: tip
 
-In image classification, if an object is in the corner or center of an image, the model will identify it correctly. {numref}`translational_invariance` illustrates this concept. Moreover, we can define this relation mathematically as follows:
+In {numref}`translational_invariance`, let $x$ be the original image, $t(x)$ the shifted image and $f(x)$ the predicted class label. The two images receive the same label, so
 
 ```{math}
 :label: translational_invariance_formula
-f(t(x)) = f(x),
+f(t(x)) = f(x).
 ```
-
-where $x$ is the input, $f$ is the classifier (as a function) and $t$ is the applied translation.
 
 ```{figure} ../figures/translational_invariance.svg
 :scale: 40%
@@ -34,16 +30,15 @@ In the image on the left, the model correctly classifies the object as a "Plasti
 
 ## Translational Equivariance
 
-Using the notions introduced for translational invariance, equivariance means **if the input is translated, the output shifts in the same way**. It is particularly important in several tasks, including image segmentation, where the model must maintain the spatial relationship between the input and output. This allows the model to preserve the geometric structure of the input data, ensuring accurate and consistent mapping of the features, no matter their position.
+What happens to a filter response at the edge of the bottle? A convolution with stride one applies the same filter at every position. Away from the image boundaries, shifting the image three pixels to the right shifts the response three pixels to the right in the feature map. This matching shift is **translational equivariance**.
 
-Let's consider again the example with the plastic bottle, illustrated in {numref}`translational_equivariance`. When the bottle is shifted to a different position in the image, the segmentation function should also adjust its output correspondingly, ensuring that the segment representing the bottle moves to the same location as the bottle itself. In other words, we can write it as follows:
+For segmentation, we want the mask to follow the bottle, as in {numref}`translational_equivariance`. Here $f(x)$ is the predicted mask. Segmenting the shifted image should give the same mask as shifting the original prediction by those three pixels, so
 
 ```{math}
-:label: translational_equivariance_formula 
+:label: translational_equivariance_formula
 
-f(t(x)) = t(f(x)),
+f(t(x)) = t(f(x)).
 ```
-where $x$ is the input, $f$ is the classifier (as a function) and $t$ is the applied translation.
 
 ```{figure} ../figures/translational_equivariance.svg
 :scale: 40%
@@ -79,7 +74,7 @@ We've seen so far the theory behind these two concepts, but it's also imperative
 
 ## Are CNNs rotation and scale invariant?
 
-Until now, the discussion only included the **translation** invariant property of CNNs. What happens if we rotate or scale an object? Will the CNN still be able to accurately recognize or classify it?
+So far we have considered translations. What happens if we rotate or scale an object? Will the CNN still be able to accurately recognize or classify it?
 
 However, the answer is ***no***. **CNNs are not scale or rotation invariant** (or we can say that **CNNs are scale and rotation variant**) because they rely on fixed filters that are trained on specific sizes and orientations, leading to difficulties in recognizing scaled or rotated objects due to the changed spatial relationships and potential loss of important features.
 
@@ -95,7 +90,7 @@ For images, we usually employ **geometric** and **photometric** (i.e. changes ma
 :scale: 60%
 :name: data_augmentation
 
-The output of the function $f$ changes in the same way of the transformed input $x$. Adapted from https://pranjal-ostwal.medium.com/data-augmentation-for-computer-vision-b88b818b6010.
+Flipping, rotating or brightening the image gives us several training examples with the same “cat” label. For segmentation, apply the same flip or rotation to the mask so it still covers the cat. Adapted from [Pranjal Ostwal](https://pranjal-ostwal.medium.com/data-augmentation-for-computer-vision-b88b818b6010).
 ```
 
 ### Benefits of Image Augmentation
