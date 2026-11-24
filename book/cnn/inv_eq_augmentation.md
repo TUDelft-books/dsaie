@@ -128,9 +128,9 @@ Cropping compromises the correctness of the original label.
 
 ## Summary
 
-When a bottle moves across an image, its class label should stay the same (translational invariance) and its segmentation mask should move with it (translational equivariance). A convolutional filter uses the same weights wherever it sees the bottle cap, so the same patch produces the same response at its new location. Max pooling can hide a small shift within a window. If the response crosses into another window, the classifier can receive different inputs, which is why pooling supports only approximate invariance.
+When an object moves across an image, its class label should stay the same (translational invariance) and its segmentation mask should move with it (translational equivariance). A convolutional filter shares its weights across positions, so the same patch produces the same response at its new location. Max pooling can hide a shift within a window. A shift across a window boundary can change the pooled values, which is why pooling supports only approximate invariance.
 
-Data augmentation gives the model training examples with different orientations, sizes or lighting conditions. Rotating a photograph of a bottle preserves its class label. For segmentation, we also rotate the mask so that it still covers the bottle. If a crop removes the bottle altogether, the original label no longer describes the training image.
+Data augmentation exposes a model to changes in orientation, scale or lighting during training. For classification, we can reuse the original label if it still describes the transformed image. For segmentation, we apply the same geometric transformation to the image and its mask so that each region stays aligned with the object it labels.
 
 ## Resources
 

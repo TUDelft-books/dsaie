@@ -144,9 +144,9 @@ For the exam, you should be able to explain how local filters with shared weight
 
 ## Summary
 
-To classify an aerial image, a CNN first builds feature maps. An early filter might respond to an edge wherever it occurs in the image. Later layers combine responses over larger regions to pick out patterns such as the outlines of buildings. Training on labelled images adjusts both the filters that extract these features and the classification head that uses them.
+A CNN learns both the filters that extract features and the weights that turn those features into class scores. Early filters respond to local patterns such as edges and textures. Deeper layers combine these responses over larger regions of the image, and the classification head uses the resulting feature maps to predict labels. For mutually exclusive classes, we choose the class with the highest score. When several labels can apply, we compare each label’s predicted probability with a threshold.
 
-The classification head can use the response at every location by flattening the feature maps, or it can use one mean response per channel after global average pooling. How we interpret its scores depends on the task. If an image has one land-use category, we choose the class with the highest score. If buildings, roads and vegetation can all be present, we apply a threshold to the predicted probability for each label separately.
+AlexNet combined convolutional layers with a fully connected classifier, VGG built deeper networks by stacking small filters, and ResNet used shortcut connections to make deeper networks easier to train. Vision Transformers use self-attention to combine information across image patches.
 
 ## References
 
