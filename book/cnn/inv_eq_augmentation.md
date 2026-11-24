@@ -10,13 +10,11 @@ Diving into **image augmentation**, we'll review the main *geometric* and *photo
 
 Suppose a classifier labels a photograph “plastic bottle.” If we shift the image three pixels to the right and the bottle is still in view, we want the classifier to give the same label. When the predicted label stays the same under a shift, we call it **translational invariance**.
 
-````{admonition} Example
-:class: tip
-
 In {numref}`translational_invariance`, let $x$ be the original image, $t(x)$ the shifted image and $f(x)$ the predicted class label. The two images receive the same label, so
 
 ```{math}
 :label: translational_invariance_formula
+
 f(t(x)) = f(x).
 ```
 
@@ -26,7 +24,6 @@ f(t(x)) = f(x).
 
 In the image on the left, the model correctly classifies the object as a "Plastic bottle". If we apply a translation to the object, the model classifies it again to the same class (right). Adapted from Bernhard Kainz – Deep Learning, https://www.youtube.com/watch?v=a4Quhf9NhMY.
 ```
-````
 
 ## Translational Equivariance
 
