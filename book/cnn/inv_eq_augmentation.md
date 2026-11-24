@@ -1,6 +1,6 @@
 # Invariance, Equivariance and Data Augmentation
 
-## Summary
+## Introduction
 
 This lecture will try to unpack the concepts of **translational invariance** and **translational equivariance** — key properties that enable CNNs to understand images consistently, regardless of object placement. We'll explore why these properties are crucial for CNNs to function effectively. Despite their strengths, we'll see how basic CNN models lack inherent invariance and equivariance to transformations like *rotation* and *scaling*. To partially address this issue — without designing sophisticated CNNs that inherently account for such transformations — we can resort using to *data augmentation*.
 
@@ -126,13 +126,11 @@ It **enhances model robustness to translation, scaling, rotation or other transf
 Cropping compromises the correctness of the original label.
 ```
 
-```{admonition} Exam questions
-:class: danger
+## Summary
 
-For the exam, use the bottle example to explain translational invariance and equivariance. When the bottle moves, its class label should stay the same and its segmentation mask should move with it. Explain how shared weights let a filter recognise the same patch in a new position. Use the pooling example to show why a shift within a window can give the classifier the same inputs, while a shift across a window boundary can change them. Given an augmentation such as a rotation or a crop, decide whether the original class label still applies and how to keep a segmentation mask aligned with the image.
-+++
-{bdg-primary}`written-exam`
-```
+When a bottle moves across an image, its class label should stay the same (translational invariance) and its segmentation mask should move with it (translational equivariance). A convolutional filter uses the same weights wherever it sees the bottle cap, so the same patch produces the same response at its new location. Max pooling can hide a small shift within a window. If the response crosses into another window, the classifier can receive different inputs, which is why pooling supports only approximate invariance.
+
+Data augmentation gives the model training examples with different orientations, sizes or lighting conditions. Rotating a photograph of a bottle preserves its class label. For segmentation, we also rotate the mask so that it still covers the bottle. If a crop removes the bottle altogether, the original label no longer describes the training image.
 
 ## Resources
 

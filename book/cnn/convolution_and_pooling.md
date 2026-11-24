@@ -305,7 +305,7 @@ Input A contributes to the first three output positions and input B to the last 
 
 For the connection to ordinary convolution and a worked derivation, see section 10.4.2 of Simon J. D. Prince’s [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/).
 
-## Conclusions
+## Summary
 
 A convolutional layer learns filters that respond to local patterns in its input. Each filter uses the same weights at every position and produces one output feature map. By combining these maps in successive layers, a CNN can learn patterns that extend over a larger part of a signal or image.
 

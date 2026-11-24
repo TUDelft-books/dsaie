@@ -142,6 +142,12 @@ For the exam, you should be able to explain how local filters with shared weight
 {bdg-primary}`written-exam`    
 ```
 
+## Summary
+
+To classify an aerial image, a CNN first builds feature maps. An early filter might respond to an edge wherever it occurs in the image. Later layers combine responses over larger regions to pick out patterns such as the outlines of buildings. Training on labelled images adjusts both the filters that extract these features and the classification head that uses them.
+
+The classification head can use the response at every location by flattening the feature maps, or it can use one mean response per channel after global average pooling. How we interpret its scores depends on the task. If an image has one land-use category, we choose the class with the highest score. If buildings, roads and vegetation can all be present, we apply a threshold to the predicted probability for each label separately.
+
 ## References
 
 ```{bibliography}
