@@ -44,6 +44,26 @@ f(t(x)) = t(f(x)).
 The black silhouette is the predicted mask. It follows the bottle toward the upper right. Adapted from [Bernhard Kainz, *Deep Learning*](https://www.youtube.com/watch?v=a4Quhf9NhMY).
 ```
 
+## How convolution and pooling respond to translations
+
+### Why convolution is equivariant
+
+Suppose a filter has learned to recognise the cap of the bottle in {numref}`translational_equivariance`. How can it find the cap when the bottle moves? A convolutional layer uses the same filter weights at every position. When the image shifts, the patch containing the cap appears at a new position. The filter multiplies the same image values by the same weights, so it writes the same score at the new position in the feature map.
+
+With stride one, the filter visits every position. For a shift by whole grid steps, every response shifts with its patch wherever the filter window stays inside the image. This gives the convolution **exact translational equivariance**. Stacking stride-one convolutions preserves this correspondence in the interior of the image. A layer with a larger stride skips positions, so a shift can move a feature to a position the layer skips.
+
+### Why pooling can make a classifier approximately invariant
+
+For classification, a high score for the cap can help identify the bottle wherever the cap falls within a small region. **Max pooling** keeps the largest score in each region, as in {numref}`max_pooling`. To see what happens when the cap moves, take one row of the feature map and pool adjacent pairs. In the table, each pair in parentheses is one pooling window. The cap gives a score of 8 and the background gives 0.
+
+| Position of the cap response | Feature map grouped into pairs | Maximum of each pair |
+| --- | --- | --- |
+| First position | (8, 0) (0, 0) | 8, 0 |
+| Second position | (0, 8) (0, 0) | 8, 0 |
+| Third position | (0, 0) (8, 0) | 0, 8 |
+
+The first shift moves the response within its pooling window. The next layer receives exactly the same two values, so it can use the same evidence to predict “plastic bottle.” The second shift carries the response across a window boundary and changes which pooled value is high. Pooling can therefore make the class prediction insensitive to some shifts. This is **approximate translational invariance**.
+
 ## Translational Invariance and Equivariance in different fields
 
 We've seen so far the theory behind these two concepts, but it's also imperative to understand how they are used. The table below illustrates the importance of both translational invariance and equivariance in various fields.
