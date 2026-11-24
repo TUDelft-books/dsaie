@@ -50,8 +50,6 @@ The black silhouette is the predicted mask. It follows the bottle toward the upp
 
 Suppose a filter has learned to recognise the cap of the bottle in {numref}`translational_equivariance`. How can it find the cap when the bottle moves? A convolutional layer learns one set of weights for the filter and reuses it at every position. This **weight sharing** is the key to translational equivariance. When the filter sees the cap at its new location, it multiplies the same image values by the same weights and produces the same score. If each position had its own weights, the very same patch could receive a different score simply because it moved.
 
-Away from the image boundaries, a stride-one convolution is exactly equivariant to any whole-grid shift. With stride two, this holds for even shifts, with two steps in the image corresponding to one step in the feature map.
-
 ### Why pooling can make a classifier approximately invariant
 
 For classification, a high score for the cap can help identify the bottle wherever the cap falls within a small region. **Max pooling** keeps the largest score in each region, as in {numref}`max_pooling`. To see what happens when the cap moves, take one row of the feature map and pool adjacent pairs. In the table, each pair in parentheses is one pooling window. The cap gives a score of 8 and the background gives 0. For this example, suppose the classifier takes just the two pooled values as input.
