@@ -173,7 +173,6 @@ In the first window, A contributes $2+1$ and B contributes $3$, giving a total o
 
 Additional filters can learn different relationships between these channels.
 
-(cnn-2d-convolutions)=
 ### Convolutions in 2D
 
 Convolutions can also be applied in two or more dimensions. A major turning point for 2D CNNs came in 2012, when **AlexNet** won the ImageNet image classification competition by a wide margin {cite:p}`krizhevsky2012imagenet`. This breakthrough helped reignite interest in deep learning across AI, paving the way for rapid advances that, a decade later, led to systems such as ChatGPT and the widespread adoption of AI in everyday applications.
@@ -269,7 +268,6 @@ Consider the rainfall example described above. **Average pooling** takes the mea
 In the northwest district, only one of the four locations recorded rain. The district average is therefore a quarter of that location’s 1 mm reading.
 ```
 
-(cnn-max-pooling)=
 ### Max Pooling
 
 On the other hand, to find the strongest response in each window, we can use **max pooling**, which keeps the largest value. In the highlighted window of the feature map, the largest value is 9 ({numref}`max_pooling`). Moving that value to another cell within the same window would leave the pooled value unchanged. We can also save the position of the cell that supplied the maximum (the *argmax*).
