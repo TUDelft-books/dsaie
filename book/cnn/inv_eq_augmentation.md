@@ -128,7 +128,7 @@ Cropping compromises the correctness of the original label.
 
 ## Summary
 
-When an object moves across an image, its class label should stay the same (translational invariance) and its segmentation mask should move with it (translational equivariance). A convolutional filter shares its weights across positions, so the same patch produces the same response at its new location. Max pooling keeps only the highest score in each small region. Moving that score within the same region gives the same result. Moving it into a different region can change the classifier’s prediction.
+When an object moves across an image, its class label should stay the same (translational invariance) and its segmentation mask should move with it (translational equivariance). A convolutional filter shares its weights across positions, so the same patch produces the same response at its new location. Max pooling keeps only the highest score in each small region. A feature can move within a region and still give the classifier the same score. This helps the classifier keep the same label when the image shifts. We call this **approximate translational invariance** because a shift into another region can still change the prediction.
 
 Data augmentation exposes a model to changes in orientation, scale or lighting during training. For classification, we can reuse the original label if it still describes the transformed image. For segmentation, we apply the same geometric transformation to the image and its mask so that each region stays aligned with the object it labels.
 
