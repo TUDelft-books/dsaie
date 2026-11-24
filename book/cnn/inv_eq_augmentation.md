@@ -1,8 +1,10 @@
 # Invariance, Equivariance and Data Augmentation
 
-In the [CNN lecture](cnn.md), we followed an image through a network to see how it predicts a class label. What should happen if the object moves across the image? For classification, we want the label to stay the same (**translational invariance**). For segmentation, we want the mask to move with the object (**translational equivariance**).
+## Summary
 
-We'll follow the response of a filter through convolution and pooling to see how a CNN can recognise a feature in a new position and why a small shift can sometimes change the prediction. We'll then use **data augmentation** to explore changes in orientation, size and lighting. For example, rotating a photo of a cat preserves its class label. To use that same photo for segmentation, we also rotate the mask so it still covers the cat.
+This lecture will try to unpack the concepts of **translational invariance** and **translational equivariance** — key properties that enable CNNs to understand images consistently, regardless of object placement. We'll explore why these properties are crucial for CNNs to function effectively. Despite their strengths, we'll see how basic CNN models lack inherent invariance and equivariance to transformations like *rotation* and *scaling*. To partially address this issue — without designing sophisticated CNNs that inherently account for such transformations — we can resort using to *data augmentation*.
+
+Diving into **image augmentation**, we'll review the main *geometric* and *photometric transformations* applied in computer vision. We'll touch on how these techniques not only prevent overfitting and enhance model generalization but also grant improved invariance and equivariance properties to our CNNs. We will also see the downsides and challenges of data augmentation, acknowledging that while these techniques are powerful, they come with trade-offs such as potential data quality degradation, introduction of biases, and increased computational demands.
 
 ## Translational Invariance
 
@@ -122,6 +124,14 @@ It **enhances model robustness to translation, scaling, rotation or other transf
 :name: data_augmentation_challenge
 
 Cropping compromises the correctness of the original label.
+```
+
+```{admonition} Exam questions
+:class: danger
+
+For the exam, use the bottle example to explain translational invariance and equivariance. When the bottle moves, its class label should stay the same and its segmentation mask should move with it. Explain how shared weights let a filter recognise the same patch in a new position. Use the pooling example to show why a shift within a window can give the classifier the same inputs, while a shift across a window boundary can change them. Given an augmentation such as a rotation or a crop, decide whether the original class label still applies and how to keep a segmentation mask aligned with the image.
++++
+{bdg-primary}`written-exam`
 ```
 
 ## Resources
