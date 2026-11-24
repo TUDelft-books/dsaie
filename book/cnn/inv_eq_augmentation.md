@@ -48,13 +48,13 @@ The black silhouette is the predicted mask. It follows the bottle toward the upp
 
 ### Why convolution is equivariant
 
-Suppose a filter has learned to recognise the cap of the bottle in {numref}`translational_equivariance`. How can it find the cap when the bottle moves? A convolutional layer uses the same filter weights at every position. When the image shifts, the patch containing the cap appears at a new position. The filter multiplies the same image values by the same weights, so it writes the same score at the new position in the feature map.
+Suppose a filter has learned to recognise the cap of the bottle in {numref}`translational_equivariance`. How can it find the cap when the bottle moves? A convolutional layer learns one set of weights for the filter and reuses it at every position. This **weight sharing** is the key to translational equivariance. When the filter sees the cap at its new location, it multiplies the same image values by the same weights and produces the same score. If each position had its own weights, the very same patch could receive a different score simply because it moved.
 
-With stride one, the filter visits every position. For a shift by whole grid steps, every response shifts with its patch wherever the filter window stays inside the image. This gives the convolution **exact translational equivariance**. Stacking stride-one convolutions preserves this correspondence in the interior of the image. A layer with a larger stride skips positions, so a shift can move a feature to a position the layer skips.
+The stride determines where the filter evaluates that score. With stride one, the filter visits every position. For shifts by whole grid steps, each response moves with its patch wherever the filter window stays inside the image. This gives the convolution **exact translational equivariance**. Stacking stride-one convolutions preserves this correspondence in the interior of the image. With stride two, a shift of two positions along a row moves the response by one position in the feature map. A shift of one position can put the cap at a location the filter skips.
 
 ### Why pooling can make a classifier approximately invariant
 
-For classification, a high score for the cap can help identify the bottle wherever the cap falls within a small region. **Max pooling** keeps the largest score in each region, as in {numref}`max_pooling`. To see what happens when the cap moves, take one row of the feature map and pool adjacent pairs. In the table, each pair in parentheses is one pooling window. The cap gives a score of 8 and the background gives 0.
+For classification, a high score for the cap can help identify the bottle wherever the cap falls within a small region. **Max pooling** keeps the largest score in each region, as in {numref}`max_pooling`. To see what happens when the cap moves, take one row of the feature map and pool adjacent pairs. In the table, each pair in parentheses is one pooling window. The cap gives a score of 8 and the background gives 0. For this example, suppose the classifier takes just the two pooled values as input.
 
 | Position of the cap response | Feature map grouped into pairs | Maximum of each pair |
 | --- | --- | --- |
@@ -62,7 +62,9 @@ For classification, a high score for the cap can help identify the bottle wherev
 | Second position | (0, 8) (0, 0) | 8, 0 |
 | Third position | (0, 0) (8, 0) | 0, 8 |
 
-The first shift moves the response within its pooling window. The next layer receives exactly the same two values, so it can use the same evidence to predict “plastic bottle.” The second shift carries the response across a window boundary and changes which pooled value is high. Pooling can therefore make the class prediction insensitive to some shifts. This is **approximate translational invariance**.
+Compare the first two rows. In both cases the classifier receives $(8, 0)$, so it gives the same prediction. Pooling has discarded the cap’s position *within* the first window. The order of the two values still tells the classifier *which window* contains the cap. In the third row, the cap crosses into the second window and the classifier receives $(0, 8)$.
+
+Would it still predict “plastic bottle”? A classifier that treats a high score in either window as evidence of a bottle could give the same label in all three cases. One that relies more on the first window could change its prediction in the third case. Exact translational invariance would require the label to stay the same for every shift that keeps the bottle in view. Local pooling makes some shifts invisible to the classifier, which is why it supports **approximate translational invariance**.
 
 ## Translational Invariance and Equivariance in different fields
 
