@@ -41,21 +41,21 @@ parts:
       sections:
       - file: bayesian/linear_models
       - file: bayesian/exercises-clean/bayes_vs_bootstrap
-      #- file: bayesian/exercises/bayes_vs_bootstrap
+      - file: bayesian/exercises/bayes_vs_bootstrap
       - file: bayesian/active_learning
       - file: bayesian/model_selection
       - file: bayesian/exercises-clean/bayesnn
-      #- file: bayesian/exercises/bayesnn
+      - file: bayesian/exercises/bayesnn
     - file: gp/overview.md
       sections:
       - file: gp/equivalent_kernels
       - file: gp/gp
       - file: gp/exercises-clean/gp
-      #- file: gp/exercises/gp
+      - file: gp/exercises/gp
       - file: gp/gp_regression
       - file: gp/gp_learning
       - file: gp/exercises-clean/gpr
-      #- file: gp/exercises/gpr
+      - file: gp/exercises/gpr
       - file: gp/bayesopt
     - file: classification/overview.md
       sections:
@@ -63,7 +63,7 @@ parts:
       - file: classification/discriminant_models
       - file: classification/logistic_regression
       - file: classification/exercises-clean/logistic
-      #- file: classification/exercises/logistic
+      - file: classification/exercises/logistic
       - file: classification/neural_nets
       - file: classification/exercises-clean/application
       #- file: classification/exercises/application

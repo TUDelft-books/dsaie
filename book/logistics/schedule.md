@@ -135,7 +135,7 @@ You will find links to the slides used for each lecture.
 ---
 
 * Workshop 2 - Classification for integrity assessment of bridges:
-  1. {doc}`../classification/exercises-clean/classification`
+  1. {doc}`../classification/exercises-clean/application`
 
 ```
 
