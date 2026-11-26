@@ -66,7 +66,7 @@ parts:
       - file: classification/exercises/logistic
       - file: classification/neural_nets
       - file: classification/exercises-clean/application
-      #- file: classification/exercises/application
+      - file: classification/exercises/application
       - file: classification/review
     - file: gen_discrete/overview.md
       sections:
