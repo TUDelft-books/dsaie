@@ -6,7 +6,6 @@ Image classification assigns labels to an image as a whole. Many applications al
 
 **Resources**
 
-- [Lecture slides](https://surfdrive.surf.nl/files/index.php/s/KQYkdD6UsDkUibt)
 - Simon J. D. Prince, *Understanding Deep Learning* (MIT Press, 2023), sections 10.5.2, 10.5.3 and the discussion of U-Net in section 11.5.3. [Book website](https://udlbook.github.io/udlbook/)
 
 ## Object Detection

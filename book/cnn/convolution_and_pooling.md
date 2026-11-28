@@ -8,7 +8,6 @@ A **convolutional neural network** (CNN) learns its filters from examples during
 
 **Resources**
 
-- [Slides](https://surfdrive.surf.nl/files/index.php/s/i6pLtXtmlc7rV6R/)
 - Simon J. D. Prince, *Understanding Deep Learning* (MIT Press, 2023), chapter 10, especially sections 10.2.1–10.2.6, 10.3 and 10.4.1–10.4.2. [Book website](https://udlbook.github.io/udlbook/)
 
 ## Convolutions

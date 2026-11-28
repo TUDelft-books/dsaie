@@ -134,6 +134,4 @@ Data augmentation exposes a model to changes in orientation, scale or lighting d
 
 ## Resources
 
-[Slides](https://surfdrive.surf.nl/files/index.php/s/Y78bhANWRq6IYjS)
-
 Chapter 10.1 {bdg-warning}`prince-udl`

@@ -6,7 +6,6 @@ Stacking convolutional layers allows a CNN to combine simple features, such as e
 
 **Resources**
 
-- [Lecture slides](https://surfdrive.surf.nl/files/index.php/s/x3xoVWp93BfoOul)
 - Simon J. D. Prince, *Understanding Deep Learning* (MIT Press, 2023), sections 11.1–11.5.1 and 11.6. The seven figures credited to Prince and their captions are © MIT Press and are reproduced unchanged under the book’s license. [Book](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf) · [CC BY-NC-ND 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
 ## Going deeper with CNNs

@@ -6,7 +6,6 @@ We'll examine two main components: a feature extractor that learns representatio
 
 **Resources**
 
-- [Slides](https://surfdrive.surf.nl/files/index.php/s/YM965vSFvnM2vsX)
 - Simon J. D. Prince, *Understanding Deep Learning* (MIT Press, 2023), section 10.5. [Book website](https://udlbook.github.io/udlbook/)
 
 ## Computer Vision

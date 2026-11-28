@@ -190,7 +190,11 @@ Transformers process inputs as **tokens**, such as words, subwords or image patc
 
 These mechanisms introduce inductive biases, but standard transformers impose less fixed spatial locality than CNNs and do not require the recurrent processing of RNNs. This flexibility allows them to learn complex relationships from data. Their ability to scale to large models and datasets has helped make them central to modern AI, particularly large language models used in systems such as ChatGPT ({ref}`OpenAI, 2023 <introdl-ref-openai>`). The strength and form of these biases vary across transformer designs.
 
-In Civil Engineering, Environmental Engineering, and Applied Earth Sciences, we often work with much smaller datasets than those used to train large **foundation models**, which are pretrained on broad datasets for reuse across tasks. Remote sensing is an important exception, where large image archives can be available. With limited data, stronger inductive biases that match the problem can help models learn efficiently by incorporating relevant assumptions.
+In Civil Engineering, Environmental Engineering, and Applied Earth Sciences, we often work with much smaller datasets than those used to train large **foundation models**, which are pretrained on broad datasets for reuse across tasks. Remote sensing can draw on large archives of satellite imagery, and weather forecasting can draw on decades of reanalysis data. These data combine past observations with weather models to reconstruct historical atmospheric conditions.
+
+Google DeepMind’s [GenCast](https://www.nature.com/articles/s41586-024-08252-9) uses a graph transformer to help generate a range of possible weather forecasts. Microsoft’s [Aurora](https://www.nature.com/articles/s41586-025-09005-y) and NASA and IBM’s [Prithvi WxC](https://research.ibm.com/blog/foundation-model-weather-climate) are transformer-based foundation models that can be adapted to different weather and climate tasks.
+
+With limited data, stronger inductive biases that match the problem can help models learn efficiently by incorporating relevant assumptions.
 
 This is one reason why the course focuses primarily on CNNs and RNNs: they offer useful assumptions for our applications and a foundation for understanding deep learning. **Transformers will also be covered in the course.** No architecture is inherently superior; the choice depends on the problem, available data and appropriate assumptions.
 
