@@ -1,38 +1,38 @@
 [
     {
-        "question": "In the context of computer vision, how do image classification, object detection, and semantic segmentation fundamentally differ from each other?",
+        "question": "Three models process the same street scene. One performs image classification, one detects objects, and one performs semantic segmentation. How do their outputs differ? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
                 "answer": "Image classification assigns labels to the entire image, object detection identifies and locates objects within an image, and semantic segmentation classifies each pixel of the image into a class.",
                 "correct": true,
-                "feedback": "Correct. Image classification deals with categorizing images into classes, object detection finds objects and their boundaries, while semantic segmentation assigns a class to each pixel."
+                "feedback": "Correct. The outputs describe the whole image, the location and class of each detected object, and the class of each pixel, respectively."
             },
             {
-                "answer": "Image classification and object detection are very similar same since they don't work on individual pixels, while semantic segmentation is different as it involves pixel-level classification.",
+                "answer": "Image classification and object detection both report which classes appear in the scene without locating them. Semantic segmentation assigns a class to each pixel.",
                 "correct": false,
-                "feedback": "Incorrect. Image classification and object detection are fundamentally different; the former labels the whole image, while the latter locates and labels objects within the image."
+                "feedback": "Incorrect. Object detection also reports where each detected object appears."
             },
             {
                 "answer": "Object detection identifies objects within an image, while image classification and semantic segmentation both assign a single label to the entire image.",
                 "correct": false,
-                "feedback": "Incorrect. Semantic segmentation does not assign a single label to the entire image; it classifies each pixel into different classes."
+                "feedback": "Incorrect. Semantic segmentation assigns a class to each pixel."
             },
             {
                 "answer": "Semantic segmentation and object detection both involve identifying objects, but only object detection classifies the entire image.",
                 "correct": false,
-                "feedback": "Incorrect. Semantic segmentation classifies each pixel, not the entire image."
+                "feedback": "Incorrect. Image classification labels the whole image. Object detection labels and locates individual objects."
             }
         ]
     },
     {
-        "question": "Consider the following scenarios: (1) Distinguishing between images of cats and dogs, (2) Identifying the type of vehicle in an image, where the options include car, truck, bike, and bus, and (3) Analyzing satellite images to simultaneously identify various features such as roads, buildings, and water bodies. How do these scenarios exemplify binary classification, multiclass classification, and multilabel classification, respectively?",
+        "question": "Three classifiers label whole images. (1) Each pet photo receives either the cat label or the dog label. (2) Each vehicle photo receives one label from car, truck, bike and bus. (3) Each satellite image receives a label for every category present among roads, buildings and water bodies. Which description matches the three tasks? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
                 "answer": "Scenario 1 is binary classification, Scenario 2 is multiclass classification, and Scenario 3 is multilabel classification.",
                 "correct": true,
-                "feedback": "Correct. Scenario 1 involves two classes, so binary classification. Scenario 2 involves categorizing into one of several exclusive classes, hence multiclass. Scenario 3 allows for multiple labels per image simultaneously (this is different from the UC Merced Land Use Dataset we used)."
+                "feedback": "Correct. The pet has one of two labels, the vehicle has one of four labels, and several land-cover labels can apply to the same scene."
             },
             {
                 "answer": "Scenario 2 and Scenario 3 are both examples of multiclass classification, while Scenario 1 is an example of binary classification.",
@@ -43,7 +43,8 @@
                 "answer": "Scenario 2 and Scenario 3 are both examples of multilabel classification, while Scenario 1 is an example of binary classification.",
                 "correct": false,
                 "feedback": "Incorrect. Scenario 1 is binary (two classes), Scenario 2 is multiclass (multiple exclusive classes), and Scenario 3 is multilabel (multiple labels per image)."
-            },           {
+            },
+            {
                 "answer": "All three scenarios exemplify multilabel classification, as they involve labeling images with multiple features.",
                 "correct": false,
                 "feedback": "Incorrect. Only Scenario 3 involves labeling images with multiple features. Scenario 1 is binary, and Scenario 2 is multiclass."
@@ -51,59 +52,59 @@
         ]
     },
     {
-        "question": "What is the main architectural difference between the AlexNet and VGG neural network models used for image classification?",
+        "question": "AlexNet and VGG both use convolutions for image classification. VGG builds deeper blocks by stacking small filters with nonlinear activations between layers. How does this design affect the features that a later layer can use? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "The primary difference lies in the depth and size of the convolutional layers.",
+                "answer": "A later filter can combine earlier responses over a larger region of the image through successive nonlinear transformations.",
                 "correct": true,
-                "feedback": "Correct. The key distinction between AlexNet and VGG is the depth and the size of convolutional filters, with VGG opting for deeper layers and smaller filter sizes."
+                "feedback": "Correct. Each layer combines responses from neighbouring positions. Stacking layers expands the receptive field and adds stages at which the network can learn combinations of features."
             },
             {
-                "answer": "AlexNet uses more fully connected layers than VGG.",
+                "answer": "Each later response is still limited to the area covered by one small filter in the original image.",
                 "correct": false,
-                "feedback": "Incorrect. The main difference is not in the number of fully connected layers, but in the depth and size of the convolutional layers."
+                "feedback": "Incorrect. A later filter reads earlier feature maps whose entries already depend on neighbouring input pixels."
             },
             {
-                "answer": "VGG uses max pooling layers, while AlexNet does not.",
+                "answer": "The effective receptive field can grow only if the later layers use wider filters.",
                 "correct": false,
-                "feedback": "Incorrect. Both architectures use max pooling layers; the difference lies in their convolutional layer configurations."
+                "feedback": "Incorrect. A sequence of small filters can combine information from a progressively larger region."
             },
             {
-                "answer": "AlexNet incorporates batch normalization, whereas VGG does not.",
+                "answer": "The nonlinear activations allow the whole block to be replaced by a single linear convolution with a larger filter.",
                 "correct": false,
-                "feedback": "Incorrect. Batch normalization was not a feature in the original designs of either AlexNet or VGG. The main difference is in their convolutional layers."
+                "feedback": "Incorrect. The activations between convolutions allow the block to learn a nonlinear mapping."
             }
         ]
     },
     {
-        "question": "In a CNN, before passing the output of the convolutional layers to a classifier, a flattening operation is performed. What does this operation entail, and what do the resulting flattened features represent?",
+        "question": "A CNN flattens eight feature maps of four rows and four columns each before its fully connected layer. What does flattening do, and what does one entry in the resulting vector represent? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "The flattening operation transforms the multi-dimensional output of the convolutional layers into a one-dimensional array, and the flattened features represent the high-level features extracted from the input image.",
+                "answer": "It arranges the 128 activations in a vector. Each entry is the response of one channel at one spatial position.",
                 "correct": true,
-                "feedback": "Correct. Flattening converts the multi-dimensional tensor into a 1D array, and the features are high-level abstractions of the input data, suitable for classification."
+                "feedback": "Correct. Each of the eight maps contributes its 16 values in a fixed order."
             },
             {
-                "answer": "Flattening operation adds an additional convolutional layer to enhance feature extraction, and the features represent the raw pixel values of the image.",
+                "answer": "It learns a new set of filters. Each entry represents a feature created by one of those filters.",
                 "correct": false,
-                "feedback": "Incorrect. Flattening does not add another convolutional layer, nor do the flattened features represent raw pixel values. They are higher-level abstractions."
+                "feedback": "Incorrect. The preceding layers learn the filters. Flattening rearranges the activations they have already produced."
             },
             {
-                "answer": "The flattening operation reduces the dimensionality of the features through a pooling process, and these features represent the most dominant aspects of the input image.",
+                "answer": "It pools each feature map. Each entry is the largest activation anywhere in one channel.",
                 "correct": false,
-                "feedback": "Incorrect. Flattening is not a pooling process. It simply converts the multi-dimensional tensor into a 1D array without altering the representational content."
+                "feedback": "Incorrect. Taking the largest activation would discard the other values in that channel. Flattening keeps them all."
             },
             {
-                "answer": "Flattening involves the compression of the image into a smaller size, and the features represent compressed image data.",
+                "answer": "It compresses the maps into one value per position. Each entry is an average across channels.",
                 "correct": false,
-                "feedback": "Incorrect. Flattening does not compress or reduce the size of the image data. It rearranges the output of the convolutional layers into a 1D array."
+                "feedback": "Incorrect. All eight channel responses at a given position retain their own entries."
             }
         ]
     },
     {
-        "question": "Given a confusion matrix for a binary classification task with the following values: True Positives (TP) = 40, False Positives (FP) = 10, True Negatives (TN) = 30, and False Negatives (FN) = 20, calculate the precision and recall. What are their respective values?",
+        "question": "A binary classifier produces 40 true positives, 10 false positives, 30 true negatives and 20 false negatives. What are its precision and recall for the positive class, rounded to two decimal places? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
@@ -129,34 +130,34 @@
         ]
     },
     {
-        "question": "Which of the statements below is correct concerning the evaluation of multiclass classification models with macro-averaged and weighted-average metrics?",
+        "question": "A test set contains 90 forest images, 9 field images and 1 runway image. You have a precision score for each class. How do macro-averaged and weighted-average precision combine the three scores? (Select 2 answers.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "Macro-averaged metrics calculate the average of the individual class metrics without considering class frequency.",
+                "answer": "In the macro average, runway precision has the same weight as forest precision.",
                 "correct": true,
-                "feedback": "Correct. Macro-averaging treats every class equally regardless of their size."
+                "feedback": "Correct. The macro average adds the three precision scores and divides by three."
             },
             {
-                "answer": "Weighted-average metrics account for class distribution by assigning weights proportional to the class frequency.",
+                "answer": "In the weighted average, forest precision has 90 times the weight of runway precision.",
                 "correct": true,
-                "feedback": "Correct. Weighted-average metrics take class distribution into account."
+                "feedback": "Correct. The test set has 90 forest images for every runway image, so their scores receive weights of 90/100 and 1/100."
             },
             {
-                "answer": "Macro-averaged metrics assign weights to classes based on their support, which is the number of instances in the class.",
+                "answer": "In the macro average, forest precision accounts for 90% of the score.",
                 "correct": false,
-                "feedback": "Incorrect. Macro-averaged metrics do not weight classes; they treat all classes equally."
+                "feedback": "Incorrect. Forest is one of three classes, so its precision has a weight of one third in the macro average."
             },
             {
-                "answer": "Weighted-average metrics treat all classes equally by computing a simple average of the performance metrics across all classes.",
+                "answer": "In the weighted average, runway precision gets the largest weight because runway is the rarest class.",
                 "correct": false,
-                "feedback": "Incorrect. Weighted-average metrics do not treat all classes equally; they weight classes according to their frequency."
+                "feedback": "Incorrect. Runway accounts for one of the 100 labelled images, so its precision receives the smallest weight."
             },
             {
-                "answer": "Both macro-averaged and weighted-average metrics will yield the same conclusion if the the class distribution is imbalanced.",
+                "answer": "Macro-averaged and weighted-average precision always have the same value when the class distribution is imbalanced.",
                 "correct": false,
-                "feedback": "Incorrect. The two metrics can yield different results, especially when the class distribution is imbalanced."
+                "feedback": "Incorrect. When class sizes differ, the two averages can give different values because they give different weights to the per-class scores."
             }
         ]
-    }    
+    }
 ]

@@ -1,12 +1,12 @@
 [
     {
-        "question": "What does the term 'inductive bias' refer to in machine learning?",
+        "question": "What does the term 'inductive bias' refer to in machine learning? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "The inherent built-in assumptions of a machine learning model.",
+                "answer": "The assumptions that guide how a model generalizes from its training examples.",
                 "correct": true,
-                "feedback": "Correct!"
+                "feedback": "Correct. For example, a CNN uses the same filter at different positions because a pattern learned in one part of an image may also occur elsewhere."
             },
             {
                 "answer": "The tendency of a model to overfit to the training data.",
@@ -26,55 +26,55 @@
         ]
     },
     {
-        "question": "In the context of machine learning, what is the 'curse of dimensionality' primarily associated with?",
+        "question": "Suppose we add more input features, and each can vary independently. How does the curse of dimensionality affect the number of training examples needed to cover the input space at the same resolution? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "The fact that to improve models' accuracy, we must increase their dimension.",
+                "answer": "It decreases because each example now contains more measurements.",
                 "correct": false,
-                "feedback": "Incorrect. Increasing dimensions does not necessarily improve model accuracy and often leads to overfitting."
+                "feedback": "Incorrect. Each example still represents one combination of feature values."
             },
             {
-                "answer": "The phenomenon where adding more data to a dataset is the only way to improve model performance.",
+                "answer": "It stays the same because the number of target variables has not changed.",
                 "correct": false,
-                "feedback": "Incorrect. While more data can be beneficial, this statement does not capture the essence of the curse of dimensionality."
+                "feedback": "Incorrect. Adding independently varying input features introduces new combinations of feature values to cover."
             },
             {
-                "answer": "The difficulty in training models effectively as the number of features increases.",
+                "answer": "It can grow exponentially because each new feature adds another range of values to cover for every existing combination.",
                 "correct": true,
-                "feedback": "Correct!"
+                "feedback": "Correct. If we divide each feature's range into ten intervals, adding one feature multiplies the number of cells in the input grid by ten."
             },
             {
-                "answer": "The need of dimensionality reduction algorithms to build models or facilitate data visualization.",
+                "answer": "It grows by a fixed number of examples for each new feature.",
                 "correct": false,
-                "feedback": "Incorrect. While dimensionality reduction is a solution to the curse of dimensionality, the curse itself relates to the challenges posed by high dimensions."
+                "feedback": "Incorrect. Each interval of a new feature can occur with every combination of intervals on the existing features."
             }
         ]
     },
     {
-        "question": "Which of the following inductive biases is not commonly associated with deep learning methods?",
+        "question": "In a CNN, one layer responds to edges and a later layer combines these responses to recognize roof corners. Which inductive bias does this combination illustrate? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
                 "answer": "Sequential bias",
                 "correct": false,
-                "feedback": "Incorrect. Sequential bias is a common inductive bias in models that deal with sequential data, like RNNs."
+                "feedback": "Incorrect. Sequential bias concerns how observations depend on their order in a sequence."
             },
             {
-                "answer": "Spatial bias",
+                "answer": "Translation invariance",
                 "correct": false,
-                "feedback": "Incorrect. Spatial bias is prevalent in models like CNNs, which are designed for image data."
+                "feedback": "Incorrect. To check translation invariance, we would move the roof within the image and compare the predictions."
             },
             {
                 "answer": "Hierarchical bias",
-                "correct": false,
-                "feedback": "Incorrect. Hierarchical bias is often seen in deep learning methods, where models learn representations at multiple levels of abstraction."
+                "correct": true,
+                "feedback": "Correct. The later layer builds a more complex feature from simpler features learned earlier."
             },
             {
-                "answer": "Frequency-agnostic bias",
-                "correct": true,
-                "feedback": "Correct. There is no well-established 'frequency-agnostic bias' in the context of deep learning inductive biases."
+                "answer": "Physics-informed bias",
+                "correct": false,
+                "feedback": "Incorrect. A physics-informed bias incorporates knowledge such as a conservation law into the model."
             }
         ]
-    }   
+    }
 ]

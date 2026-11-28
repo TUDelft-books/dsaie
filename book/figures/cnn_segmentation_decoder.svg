@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="544" height="264" viewBox="0 0 544 264" role="img" aria-labelledby="title desc">
+  <title id="title">From a street patch to a class label at each pixel</title>
+  <desc id="desc">The encoder reduces a 32 by 32 image to feature maps of 16 by 16 and
+    then 8 by 8. The decoder returns through 16 by 16 to the original resolution.
+    The class mask assigns one colour to each of car, road and background. A small
+    square marks the same road pixel in the street patch and the mask. Its three
+    example scores are car 0.1, road 2.4 and background minus 0.6. Road wins.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8 2 4Z" fill="#425565"/>
+    </marker>
+    <!-- A pixelated silhouette on the patch's 32 by 32 lattice. -->
+    <path id="car" d="M3 17h3v-1h2v-2h2v-2h8v1h2v2h2v1h4v1h2v4h-3v2h-3v-2H11v2H8v-2H3Z"/>
+    <g id="pixel">
+      <rect x="-1.5" y="-1.5" width="3" height="3" fill="none" stroke="#243340" stroke-width=".7"/>
+      <path d="M-5 -2v-3h3m4 0h3v3m0 4v3H2m-4 0h-3V2" fill="none" stroke="white" stroke-width="3"/>
+      <path d="M-5 -2v-3h3m4 0h3v3m0 4v3H2m-4 0h-3V2" fill="none" stroke="#243340" stroke-width="1.4"/>
+    </g>
+  </defs>
+
+  <rect width="544" height="264" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#203442">
+    <g font-size="18" font-weight="bold" text-anchor="middle">
+      <text x="57" y="25">Street patch</text>
+      <text x="180" y="25">Encoder</text>
+      <text x="362" y="25">Decoder</text>
+      <text x="485" y="25">Class mask</text>
+    </g>
+
+    <g transform="translate(9 48) scale(3)">
+      <rect width="32" height="32" fill="#e9f3f7"/>
+      <path d="M0 11h3V6h5v3h3v-6h6v5h2V5h6v6h2V8h5v10H0Z" fill="#b6cbd5"/>
+      <path d="M4 7h2v1H4ZM12 5h2v2h-2Zm9 1h2v2h-2Zm7 4h2v1h-2Z" fill="#f7fafb"/>
+      <rect y="18" width="32" height="14" fill="#a4aeb7"/>
+      <path d="M0 28h6m3 0h7m3 0h7m3 0h3" stroke="#f7f6ed" stroke-width="1"/>
+      <use xlink:href="#car" fill="#c38158"/>
+      <path d="M9 16v-1h2v-2h3v3Zm6 0v-3h2v1h2v2Z" fill="#e5f3f6"/>
+      <path d="M8 20h3v3H8Zm14 0h3v3h-3Z" fill="#344955"/>
+      <rect width="32" height="32" fill="none" stroke="#7c8e98" stroke-width=".5"/>
+    </g>
+    <use xlink:href="#pixel" x="82.5" y="124.5"/>
+
+    <!-- Sheets represent channels. Their sides scale with map resolution. -->
+    <g stroke="#47768a" stroke-linejoin="round">
+      <path d="M154 76l8-5h48v48l-8 5" fill="#d5e7ee"/>
+      <rect x="154" y="76" width="48" height="48" fill="#a9d1e1"/>
+      <path d="M154 104h10v-3h6v-8h12v3h9v8h11" fill="none" stroke="#447d94" stroke-width="3"/>
+      <path d="M256 87l6-4h24v24l-6 4" fill="#d5e7ee"/>
+      <rect x="256" y="87" width="24" height="24" fill="#83b8cd"/>
+      <path d="M257 103h6v-7h10v5h6" fill="none" stroke="#47768a" stroke-width="3"/>
+    </g>
+    <g stroke="#87678c" stroke-linejoin="round">
+      <path d="M332 76l8-5h48v48l-8 5" fill="#e7daea"/>
+      <rect x="332" y="76" width="48" height="48" fill="#d7bed9"/>
+      <path d="M333 105h10v-7h7v-6h9v4h8v7h12" fill="none" stroke="#916b95" stroke-width="3"/>
+    </g>
+    <g fill="none" stroke="#425565" stroke-width="1.7" marker-end="url(#arrow)">
+      <path d="M111 99h35"/><path d="M215 99h33"/>
+      <path d="M291 99h33"/><path d="M393 99h36"/>
+    </g>
+    <g transform="translate(437 48) scale(3)">
+      <rect width="32" height="32" fill="#f1e5d0"/>
+      <rect y="18" width="32" height="14" fill="#adb8c4"/>
+      <use xlink:href="#car" fill="#0076c2"/>
+      <rect width="32" height="32" fill="none" stroke="#7c8e98" stroke-width=".5"/>
+    </g>
+    <use xlink:href="#pixel" x="510.5" y="124.5"/>
+    <g font-size="17" text-anchor="middle">
+      <text x="57" y="168">32 × 32</text><text x="181" y="168">16 × 16</text>
+      <text x="271" y="168">8 × 8</text><text x="361" y="168">16 × 16</text>
+      <text x="485" y="168">32 × 32</text>
+    </g>
+
+    <path d="M9 185h524" stroke="#cbd6db"/>
+    <use xlink:href="#pixel" x="18" y="207"/>
+    <text x="35" y="213" font-size="18" font-weight="bold">Class scores at the marked pixel</text>
+    <g font-size="18">
+      <rect x="10" y="234" width="14" height="14" fill="#0076c2"/>
+      <text x="33" y="247">Car 0.1</text>
+      <rect x="137" y="225" width="128" height="33" rx="4" fill="none" stroke="#374953" stroke-width="2"/>
+      <rect x="148" y="234" width="14" height="14" fill="#adb8c4" stroke="#647683"/>
+      <text x="171" y="247" font-weight="bold">Road 2.4</text>
+      <rect x="298" y="234" width="14" height="14" fill="#f1e5d0" stroke="#a99e8c"/>
+      <text x="321" y="247">Background −0.6</text>
+    </g>
+  </g>
+</svg>

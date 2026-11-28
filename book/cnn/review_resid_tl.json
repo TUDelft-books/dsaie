@@ -1,105 +1,105 @@
 [
     {
-        "question": "What is the 'shattered gradients' problem in the context of training deep neural networks, and how does it affect the learning process?",
+        "question": "You plot the gradient of a deep network's output with respect to a scalar input at many nearby input values. Which pattern is characteristic of shattered gradients? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "The shattered gradients problem refers to the situation where gradients become unstable, causing the network's weights to update in non-productive ways, which can lead to poor convergence during training.",
+                "answer": "The gradient changes so erratically that its values at nearby inputs have little correlation.",
                 "correct": true,
-                "feedback": "Correct. Shattered gradients can destabilize learning by causing erratic weight updates."
+                "feedback": "Correct. A small change in the input can give a very different gradient. This loss of correlation is called gradient shattering."
             },
             {
-                "answer": "Shattered gradients occur when the activation functions are not differentiable at certain points, resulting in undefined gradients that halt the training process.",
+                "answer": "The gradient stays close to zero throughout the interval.",
                 "correct": false,
-                "feedback": "Incorrect. While non-differentiable points can pose problems, shattered gradients typically refer to the issue of vanishing or exploding gradients, not undefined gradients."
+                "feedback": "Incorrect. This observation describes the size of the gradient. Shattering concerns the relationship between gradients at nearby inputs."
             },
             {
-                "answer": "Shattered gradients are a result of overfitting, where the gradients reflect noise in the training data rather than the underlying data distribution.",
+                "answer": "The gradient has a large magnitude and changes smoothly across the interval.",
                 "correct": false,
-                "feedback": "Incorrect. Shattered gradients are more related to the instability in the optimization process, not overfitting."
+                "feedback": "Incorrect. A large gradient can still be highly correlated with the gradients at nearby inputs."
             },
             {
-                "answer": "The problem arises when there is a mismatch between the batch-normalized gradients and the actual gradients needed for the optimization, causing ineffective weight updates.",
+                "answer": "The gradient is constant on either side of a single sharp change.",
                 "correct": false,
-                "feedback": "Incorrect. Shattered gradients refer to the issue with the gradients themselves becoming unstable, not a mismatch with batch normalization."
+                "feedback": "Incorrect. A single change can occur at a ReLU threshold. Shattering produces rapid decorrelation across nearby inputs."
             }
         ]
     },
     {
-        "question": "What is the primary purpose of incorporating residual connections in deep neural network architectures, such as those seen in ResNet models?",
+        "question": "Why can an identity shortcut in a ResNet block make a deep network easier to train? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "Residual connections facilitate the training of deeper networks by alleviating gradient problems, allowing gradients to flow through the network more effectively.",
+                "answer": "The shortcut gives gradients a direct path through the block during backpropagation.",
                 "correct": true,
-                "feedback": "Correct. Residual connections help in training deeper networks by enabling a direct path for gradients, thus reducing gradient issues."
+                "feedback": "Correct. At the addition, a gradient can reach the block input along the shortcut as well as through the learned branch."
             },
             {
-                "answer": "They primarily reduce the computational complexity of the network, allowing for faster training and inference.",
+                "answer": "The shortcut reduces the number of convolutions the block evaluates during training.",
                 "correct": false,
-                "feedback": "Incorrect. While residual connections might have some impact on computational efficiency, their primary purpose is to facilitate training deeper models, not necessarily to reduce computational complexity."
+                "feedback": "Incorrect. The block evaluates the convolutions in the learned branch before adding the shortcut."
             },
             {
                 "answer": "Residual connections are used to compress the model size by sharing weights between layers.",
                 "correct": false,
-                "feedback": "Incorrect. Residual connections do not involve weight sharing for model compression; they are designed to improve gradient flow in deep networks."
+                "feedback": "Incorrect. Each convolution in the learned branch still has its own weights."
             },
             {
-                "answer": "Their main purpose is to automatically detect and skip irrelevant layers during training for more efficient learning.",
+                "answer": "The shortcut detects which layers are irrelevant for each input and skips them.",
                 "correct": false,
-                "feedback": "Incorrect. While residual connections can enable the network to 'skip' layers, their main purpose is to preserve gradient flow, not to determine layer relevance."
+                "feedback": "Incorrect. The identity shortcut passes the input through on every example. Both branches contribute to the sum."
             },
             {
                 "answer": "Residual connections are designed to replace traditional activation functions to increase non-linearity in the network.",
                 "correct": false,
-                "feedback": "Incorrect. Residual connections are not a replacement for activation functions; they are a structural feature to enhance gradient flow in deep networks."
+                "feedback": "Incorrect. The addition combines two branches. Activation functions in the learned branch can still introduce nonlinearity."
             }
         ]
     },
     {
-        "question": "Which of the following statements is true about residual blocks?",
+        "question": "A residual block adds a learned change to its input. How does the sign of that change depend on whether the residual branch ends with ReLU or with a linear transformation? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "Placing ReLU before linear transformations allows for the normalization of inputs, which stabilizes the learning process.",
+                "answer": "Either ending restricts the change to non-negative values.",
                 "correct": false,
-                "feedback": "Incorrect. ReLU is not typically used for normalization; it is used to introduce non-linearity into the model."
+                "feedback": "Incorrect. A final linear transformation can have negative weights and produce a negative change."
             },
             {
-                "answer": "The ReLU activation before linear transformations helps to prevent unbounded increases in the activations, which can be beneficial for training stability.",
+                "answer": "A final ReLU permits only non-negative changes. A final linear transformation can produce changes of either sign.",
                 "correct": true,
-                "feedback": "Correct. By using a ReLU before linear layers, the network can prevent unbounded increases in activation values, which contributes to more stable training."
+                "feedback": "Correct. ReLU clips a negative branch output to zero. A final linear transformation can produce a negative value, allowing the block to subtract from an input component."
             },
             {
-                "answer": "Placing ReLU first is meant to reduce the computational cost by eliminating negative values before further processing.",
+                "answer": "A final ReLU permits changes of either sign because the shortcut can carry negative values.",
                 "correct": false,
-                "feedback": "Incorrect. While ReLU does set negative values to zero, the main purpose of its placement before linear layers is not to reduce computational cost but to manage activation magnitudes."
+                "feedback": "Incorrect. The shortcut carries the original input. The question asks about the change contributed by the residual branch."
             },
             {
-                "answer": "ReLU is positioned before linear layers to ensure that all inputs to the network are non-negative, which is a requirement for certain types of data.",
+                "answer": "A final linear transformation permits only non-positive changes.",
                 "correct": false,
-                "feedback": "Incorrect. ReLU's role is not to enforce non-negative inputs for the entire network but to introduce non-linearity."
+                "feedback": "Incorrect. The learned weights determine the sign of the change. A linear transformation can also give a positive output."
             }
         ]
     },
     {
-        "question": "What is the primary purpose of using 1x1 convolutions in convolutional neural networks?",
+        "question": "In a ResNet bottleneck block, what is the purpose of a 1×1 convolution with stride 1 and no padding? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
                 "answer": "To change the number of channels in feature maps without changing their spatial dimensions.",
                 "correct": true,
-                "feedback": "Correct. 1x1 convolutions are often used to adjust the depth of feature maps while keeping spatial dimensions intact."
+                "feedback": "Correct. Each filter combines channels at the same location. The number of filters determines the output channel count."
             },
             {
                 "answer": "To reduce the spatial dimensions of feature maps and preserve the depth.",
                 "correct": false,
-                "feedback": "Incorrect. 1x1 convolutions typically maintain spatial dimensions while altering depth."
+                "feedback": "Incorrect. At stride 1 with no padding, a 1×1 kernel visits every input position and produces one output there."
             },
             {
                 "answer": "To increase both the depth and spatial dimensions of feature maps.",
                 "correct": false,
-                "feedback": "Incorrect. The primary purpose of 1x1 convolutions is to adjust depth while preserving spatial dimensions."
+                "feedback": "Incorrect. Extra filters increase the channel count. The settings in this block preserve the spatial grid."
             },
             {
                 "answer": "To apply global average pooling to feature maps.",
@@ -107,155 +107,135 @@
                 "feedback": "Incorrect. Global average pooling is a different operation and not the primary use of 1x1 convolutions."
             }
         ]
-    },    
+    },
     {
-        "question": "How is Batch Normalization typically computed for a given mini-batch during training?",
+        "question": "During training, which activations does a convolutional batch normalization layer use to compute the mean and variance for one channel? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "Batch Normalization involves normalizing each input feature to have a mean of zero and a standard deviation of one based on the statistics of the current mini-batch.",
+                "answer": "All spatial positions in that channel, across all images in the current mini-batch.",
                 "correct": true,
-                "feedback": "Correct. Batch Normalization normalizes the activations of a layer for each mini-batch to have a mean of zero and a standard deviation of one."
+                "feedback": "Correct. These values provide one mean and variance for the channel. The layer standardizes its activations before applying the learned scale and offset."
             },
             {
-                "answer": "It is computed by dividing each input feature by the maximum value of the feature in the mini-batch.",
+                "answer": "All channels at one spatial position in one image.",
                 "correct": false,
-                "feedback": "Incorrect. Batch Normalization involves normalizing based on the mean and variance of the features, not by the maximum value."
+                "feedback": "Incorrect. Convolutional batch normalization keeps separate statistics for each channel."
             },
             {
-                "answer": "Batch Normalization applies a fixed standardization based on the entire training set, not the mini-batch.",
+                "answer": "All spatial positions in that channel in one image, with separate statistics for every image.",
                 "correct": false,
-                "feedback": "Incorrect. Batch Normalization uses the statistics (mean and variance) of the current mini-batch, not the entire training set."
+                "feedback": "Incorrect. The channel statistics also include the other images in the mini-batch."
             },
             {
-                "answer": "It involves scaling the input features by a factor determined at the beginning of training and fixed throughout.",
+                "answer": "That channel across the entire training set, computed once before training.",
                 "correct": false,
-                "feedback": "Incorrect. Batch Normalization dynamically computes scaling factors based on the mini-batch statistics during training."
-            },
-            {
-                "answer": "Batch Normalization is the process of smoothing out the loss landscape by averaging the gradients over a mini-batch.",
-                "correct": false,
-                "feedback": "Incorrect. Batch Normalization normalizes features, not gradients, and it does not average gradients over a mini-batch."
+                "feedback": "Incorrect. Training uses statistics from the current mini-batch. Stored running statistics are typically used at inference."
             }
         ]
     },
     {
-        "question": "How does Batch Normalization help in preventing the exploding variance problem in residual blocks within deep neural networks?",
+        "question": "You measure the variance of one feature channel across a batch of inputs at successive residual blocks. Which observations are evidence of exploding activation variance? (Select 2 answers.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "Batch Normalization standardizes the output of each layer, which helps to keep the variance in check and prevent the gradients from becoming too large during the training process.",
+                "answer": "The measured variance roughly doubles from block to block over many successive blocks.",
                 "correct": true,
-                "feedback": "Correct. By normalizing the layer outputs, Batch Normalization controls the scale of the activations and gradients, mitigating the risk of exploding variance."
+                "feedback": "Correct. Repeated doubling is exponential growth with depth."
             },
             {
-                "answer": "Batch Normalization increases the variance of activations deliberately to ensure that the gradients explode, which accelerates the training process.",
+                "answer": "The weights in the last block have a larger variance than the weights in the first block.",
                 "correct": false,
-                "feedback": "Incorrect. Batch Normalization does not aim to increase variance or cause gradients to explode; it seeks to stabilize training by maintaining controlled activation scales."
+                "feedback": "Incorrect. This measures a property of the weights. To diagnose exploding activation variance, examine the activations at successive depths."
             },
             {
-                "answer": "It adds a regularization effect by randomly dropping out nodes from the neural network, thus preventing exploding variance.",
+                "answer": "The variance rises slightly at one block and then stays at that level for the rest of the network.",
                 "correct": false,
-                "feedback": "Incorrect. Batch Normalization's primary function is not to drop out nodes (which is dropout regularization) but to standardize the outputs of a network layer."
+                "feedback": "Incorrect. A single increase followed by a stable scale gives no evidence of continued rapid growth."
             },
             {
-                "answer": "Batch Normalization eliminates the need for residual connections by normalizing the inputs to each block, thus avoiding the problem entirely.",
-                "correct": false,
-                "feedback": "Incorrect. Batch Normalization does not eliminate the need for residual connections; it complements them by stabilizing the training of deep networks."
-            },
-            {
-                "answer": "The technique reduces variance by pooling the activations, similar to max pooling layers in convolutional networks.",
-                "correct": false,
-                "feedback": "Incorrect. Batch Normalization works by normalizing activations, not by pooling, which is a separate operation."
+                "answer": "Across many blocks, a plot of log activation variance against depth follows a steep, upward straight line.",
+                "correct": true,
+                "feedback": "Correct. A linear increase on the log scale corresponds to repeated multiplicative increases in variance."
             }
         ]
     },
     {
-        "question": "Which of the following statements is correct about the exploding variance problem of residual blocks?",
+        "question": "How can batch normalization in the learned branch of a residual block help control growth in activation variance? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "Exploding variance refers to the issue where the variance increases exponentially with depth, potentially leading to numerical instability.",
+                "answer": "It standardizes each channel and applies a learned scale and offset, helping control the scale of the branch's activations.",
                 "correct": true,
-                "feedback": "Correct. The exploding variance problem occurs when the activations within deep residual blocks amplify, causing instability in the network's training process."
+                "feedback": "Correct. The branch can build on activations with a controlled scale as signals pass through successive blocks."
             },
             {
-                "answer": "Exploding variance in residual blocks is the problem where the variance of the weights, not the activations, becomes too large due to repeated residual connections.",
+                "answer": "It rescales the gradient after backpropagation whenever the gradient exceeds a threshold.",
                 "correct": false,
-                "feedback": "Incorrect. Exploding variance typically refers to the activations rather than the weights within the network."
+                "feedback": "Incorrect. That operation is gradient clipping. Batch normalization acts on activations in the forward pass."
             },
             {
-                "answer": "The exploding variance problem happens when the output variance of a residual block exceeds the variance of the input, compromising the identity mapping.",
+                "answer": "It divides the shortcut by the number of preceding blocks before each addition.",
                 "correct": false,
-                "feedback": "Incorrect. While an increase in output variance over input variance could be a symptom, the problem refers to the exponential increase of activation variance with depth."
+                "feedback": "Incorrect. The identity shortcut passes its input directly to the addition. Batch normalization in this example acts within the learned branch."
             },
             {
-                "answer": "Applying Batch Normalization mitigates the problem of exploding variance.",
-                "correct": true,
-                "feedback": "Correct. Batch Normalization is effective at addressing the exploding variance problem by normalizing the outputs of layers and thus keeping the forward pass activations within a stable range."
+                "answer": "It averages each feature map into a single value before adding the two branches.",
+                "correct": false,
+                "feedback": "Incorrect. A channel mean helps standardize the individual activations, which retain their spatial positions."
             }
         ]
     },
     {
-        "question": "What of the following statements is true about transfer learning?",
+        "question": "You have a CNN pretrained on ImageNet and a small set of labelled aerial images. Which plans train a land-use classifier using features learned on ImageNet? (Select 2 answers.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "Transfer learning involves taking a pre-trained model from one domain and retraining it on a new dataset from a different domain to leverage learned features.",
+                "answer": "Replace the classifier, freeze the pretrained feature extractor, and train the new classifier on the aerial images.",
                 "correct": true,
-                "feedback": "Correct. Transfer learning leverages the knowledge a model has gained from one task to improve learning in another task."
+                "feedback": "Correct. The new head learns how to use the existing features to distinguish land-use classes."
             },
             {
-                "answer": "Transfer Learning involves the entire dataset from one domain to another to improve the model's performance.",
+                "answer": "Copy the architecture, randomly initialize every weight, and train it on the labelled aerial images.",
                 "correct": false,
-                "feedback": "Incorrect. Transfer learning focuses on transferring learned model features, not datasets."
+                "feedback": "Incorrect. Random initialization discards the feature representations learned from ImageNet."
             },
             {
-                "answer": "Fine-tuning all layers allows the model to adjust all the learned features for the new task, whereas fine-tuning only the classifier adjusts the final decision-making layer.",
+                "answer": "Replace the classifier and train it along with the last few pretrained layers on the aerial images.",
                 "correct": true,
-                "feedback": "Correct. Fine-tuning all layers adapts the entire model to the new task, while fine-tuning only the classifier relies on the generic features learned previously."
+                "feedback": "Correct. This keeps the starting representations and lets the later layers adapt to the land-use classes."
             },
             {
-                "answer": "Transfer Learning involves transferring the model architecture but not the weights, starting training from scratch on a new task.",
+                "answer": "Keep the pretrained weights frozen, replace the classifier with a randomly initialized head, and deploy it without training the head.",
                 "correct": false,
-                "feedback": "Incorrect. While transferring architectures is part of the process, the key aspect of transfer learning is leveraging the pre-trained weights."
-            },
-            {
-                "answer": "Only fine-tuning the classifier is recommended when the new task is very different from the original task the model was trained on.",
-                "correct": false,
-                "feedback": "Incorrect. When the new task is very different, it might be beneficial to fine-tune more layers or even retrain the model."
-            },
-            {
-                "answer": "Transfer learning is restricted to architectures solving the same type of computer vision tasks; for instance, a model pre-trained on an image classification dataset cannot be repurposed for object detection.",
-                "correct": false,
-                "feedback": "Incorrect. Transfer learning can be applied across different computer vision tasks. Models pre-trained on image classification datasets are often used as a starting point for object detection tasks."
-            }       
+                "feedback": "Incorrect. The random head still needs to learn how the pretrained features relate to the land-use labels."
+            }
         ]
     },
     {
-        "question": "In transfer learning, when transferring knowledge from task A to task B, under what circumstance is the transfer most likely to be successful?",
+        "question": "You want to classify land use from aerial photographs. Four CNNs have the same architecture and comparable pretraining data sizes. Which source task gives the strongest reason to expect useful features for your classifier? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "Transfer is most successful when task A and task B are closely related, allowing for more relevant feature reuse.",
+                "answer": "Classifying aerial scenes from another region into categories such as forest, runway and residential area.",
                 "correct": true,
-                "feedback": "Correct. The closer the tasks are, the more likely the features learned from one will be beneficial to the other."
+                "feedback": "Correct. The source data share the aerial viewpoint and the source labels encourage features for the same kinds of land use."
             },
             {
-                "answer": "The transfer is most effective when task A and task B are completely unrelated, providing maximum diversity in the learned features.",
+                "answer": "Predicting the compass orientation of isolated map symbols on a blank background.",
                 "correct": false,
-                "feedback": "Incorrect. Transfer learning typically works best when the tasks are related, as unrelated tasks may not benefit from the same features."
+                "feedback": "Incorrect. Map symbols describe geographic features, but their line drawings contain little of the texture and layout visible in aerial photographs."
             },
             {
-                "answer": "The success of the transfer is independent of the relationship between tasks; it is more about the size of the datasets.",
+                "answer": "Recognizing place names in photographs of street signs.",
                 "correct": false,
-                "feedback": "Incorrect. While dataset size matters, the relatedness of the tasks plays a crucial role in the success of transfer learning."
+                "feedback": "Incorrect. Learning to read letters emphasizes shapes that provide little direct information about land-use patterns."
             },
             {
-                "answer": "Transfer is most successful when task A is more complex than task B, regardless of the domain.",
+                "answer": "Classifying camera models from sensor noise in photographic images.",
                 "correct": false,
-                "feedback": "Incorrect. The complexity of tasks does not inherently guarantee successful transfer; relevance and relatedness of the tasks are more important factors."
+                "feedback": "Incorrect. Sensor noise can identify the device even when the scene content changes. That task gives little incentive to learn features that distinguish land use."
             }
         ]
-    }    
+    }
 ]
