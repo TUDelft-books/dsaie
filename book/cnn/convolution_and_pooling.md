@@ -310,6 +310,15 @@ A convolutional layer learns filters that respond to local patterns in its input
 
 Kernel size and dilation determine which input values contribute to each response. Padding determines how the filter handles boundaries, and stride sets the spacing between outputs. Pooling can reduce the resolution further by summarizing nearby responses. When a later layer needs a finer grid, upsampling increases the resolution using the information the network has retained.
 
+```{admonition} Exam questions
+:class: danger
+You do not need to memorize the formal equations for convolutional layers, but you should be able to carry out basic calculations by hand. For example, you should be able to count the learnable parameters of a 1D or 2D convolutional layer from its kernel size and its numbers of input and output channels. As in the chapter's example, you can work this out by counting the weights and bias of one filter and multiplying by the number of filters.
+
+More generally, you should understand how a filter slides over its input to produce a feature map, and how kernel size, stride, dilation and padding affect the output and the receptive field. You should also be able to explain how a filter combines several input channels, why each filter produces one output channel, and how average and max pooling summarize a feature map. Finally, you should be able to compare the ways of increasing resolution: nearest neighbour, max unpooling, bilinear interpolation and transposed convolution.
++++
+{bdg-primary}`written-exam`
+```
+
 ## References
 
 ```{bibliography}

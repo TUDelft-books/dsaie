@@ -271,3 +271,12 @@ For an aerial image labelled *tennis court*, the frozen extractor provides the f
 ## Summary
 
 A residual block adds a learned change to its input. The shortcut carries features forward and gives gradients a direct path back through the block, which helps train deeper networks. Batch normalization uses mini-batch statistics during training and stored statistics at inference to control the scale of each feature channel. Transfer learning uses what a model has learned on one task as a starting point for another. We can keep the pretrained weights fixed or fine-tune some or all of them on the new task.
+
+```{admonition} Exam questions
+:class: danger
+You do not need to memorize the equations or specific architectures. You should be able to explain why deeper sequential networks can be harder to train, including the idea of shattered gradients, and why residual connections give gradients shorter, more stable paths. You should also be able to describe the steps of batch normalization with its benefits and drawbacks, explain what a $1\times1$ convolution does and why bottleneck blocks reduce the number of parameters.
+
+For transfer learning, you should be able to explain how a network pretrained on a large dataset is reused for a new task, and why this helps when labelled data are limited. In practice, this means replacing the original classification head and deciding which pretrained weights to update. Be ready to compare training only the new head, fine-tuning the later layers and fine-tuning the whole network, and to explain how validation performance can guide the choice.
++++
+{bdg-primary}`written-exam`
+```

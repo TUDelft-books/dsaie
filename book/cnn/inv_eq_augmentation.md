@@ -132,6 +132,15 @@ When an object moves across an image, its class label should stay the same (tran
 
 Data augmentation exposes a model to changes in orientation, scale or lighting during training. For classification, we can reuse the original label if it still describes the transformed image. For segmentation, we apply the same geometric transformation to the image and its mask so that each region stays aligned with the object it labels.
 
+```{admonition} Exam questions
+:class: danger
+You do not need to memorize the formal definitions. You should be able to explain the difference between translational invariance and equivariance, and give an example of a task that needs each one. You should also be able to explain why standard CNNs are not invariant to rotation or scaling, and how data augmentation can help.
+
+You should be able to describe common geometric and photometric augmentations and discuss the benefits and risks of augmentation. You should also be able to explain two practical points: each transformation must keep the label valid, and augmentation adds computational cost.
++++
+{bdg-primary}`written-exam`
+```
+
 ## Resources
 
 Chapter 10.1 {bdg-warning}`prince-udl`
