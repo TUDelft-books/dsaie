@@ -172,7 +172,7 @@
             {
                 "answer": "45",
                 "correct": false,
-                "feedback": "Incorrect."
+                "feedback": "Incorrect. This counts the 45 weights but leaves out the 5 biases, one for each output channel."
             },
             {
                 "answer": "50",
@@ -182,12 +182,12 @@
             {
                 "answer": "46",
                 "correct": false,
-                "feedback": "Incorrect."
+                "feedback": "Incorrect. This adds a single bias for the whole layer. Each of the 5 filters has its own bias."
             },
             {
                 "answer": "35",
                 "correct": false,
-                "feedback": "Incorrect."
+                "feedback": "Incorrect. This adds the kernel width and the input channels instead of multiplying them: 5 × (3 + 3 + 1) = 35. Each filter has 3 × 3 = 9 weights plus a bias."
             }
         ]
     },
@@ -203,7 +203,7 @@
             {
                 "answer": "5",
                 "correct": true,
-                "feedback": "Correct. The second-layer output combines five first-layer windows. The first covers readings 1 to 5 and the last covers readings 5 to 9."
+                "feedback": "Correct. The first layer produces five outputs, covering readings 1–5, 2–6, 3–7, 4–8 and 5–9. The second layer combines all five, so its output depends on readings 1 to 9."
             },
             {
                 "answer": "4",

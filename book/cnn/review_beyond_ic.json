@@ -1,32 +1,27 @@
 [
     {
-        "question": "A car spans several grid cells in the original YOLO detector. Which statements describe how the network predicts candidate boxes for this image? (Select 2 answers.)",
+        "question": "An original YOLO detector for road traffic divides each image into a 7 × 7 grid. Each grid cell predicts 2 candidate boxes, and the task has 3 classes: car, truck and bus. What is the shape of the network's output tensor? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "A single forward pass over the whole image produces candidate boxes and class probabilities across the grid.",
+                "answer": "7 × 7 × 13",
                 "correct": true,
-                "feedback": "Correct. YOLO processes the image once and arranges the network output by grid cell."
+                "feedback": "Correct. Each box has five values (x, y, w, h and confidence), and each cell adds one set of 3 class probabilities: 5 × 2 + 3 = 13 values per cell."
             },
             {
-                "answer": "The network evaluates a separate cropped image for each grid cell.",
+                "answer": "7 × 7 × 8",
                 "correct": false,
-                "feedback": "Incorrect. The grid organizes predictions from one evaluation of the whole image."
+                "feedback": "Incorrect. This counts the five values of only one box. Each cell predicts 2 boxes, so it needs 5 × 2 = 10 box values plus 3 class probabilities."
             },
             {
-                "answer": "Each cell that the car overlaps is trained to predict only the part of the car inside that cell.",
+                "answer": "7 × 7 × 16",
                 "correct": false,
-                "feedback": "Incorrect. During training, the centre of the labelled box determines the responsible cell."
+                "feedback": "Incorrect. This gives each box its own class probabilities. The 3 class probabilities are shared by both boxes in a cell, so each cell has 5 × 2 + 3 = 13 values."
             },
             {
-                "answer": "A candidate box must fit within its cell's borders.",
+                "answer": "7 × 7 × 11",
                 "correct": false,
-                "feedback": "Incorrect. A box can extend across cells. Its width and height are expressed relative to the whole image."
-            },
-            {
-                "answer": "The cell containing the centre of the labelled car box is trained to predict the whole box.",
-                "correct": true,
-                "feedback": "Correct. The centre assigns responsibility to one cell even when the car extends beyond it."
+                "feedback": "Incorrect. This counts four values per box and leaves out the box confidence. Each box has five values: x, y, w, h and confidence."
             }
         ]
     },

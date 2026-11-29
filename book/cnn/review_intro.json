@@ -26,28 +26,28 @@
         ]
     },
     {
-        "question": "Suppose we add more input features, and each can vary independently. How does the curse of dimensionality affect the number of training examples needed to cover the input space at the same resolution? (Select 1 answer.)",
+        "question": "We divide the range of each input feature into 5 intervals and want at least one training example in every cell of the resulting grid. How does the number of examples we need change as we add input features that vary independently? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "It decreases because each example now contains more measurements.",
+                "answer": "It decreases, because each example contains more measurements.",
                 "correct": false,
-                "feedback": "Incorrect. Each example still represents one combination of feature values."
+                "feedback": "Incorrect. Each example still fills only one cell, and the grid now has more cells."
             },
             {
-                "answer": "It stays the same because the number of target variables has not changed.",
+                "answer": "It stays the same, because the number of target variables has not changed.",
                 "correct": false,
-                "feedback": "Incorrect. Adding independently varying input features introduces new combinations of feature values to cover."
+                "feedback": "Incorrect. The number of cells depends on the input features, not on the targets."
             },
             {
-                "answer": "It can grow exponentially because each new feature adds another range of values to cover for every existing combination.",
+                "answer": "It is multiplied by 5 for each added feature, so it grows exponentially with the number of features.",
                 "correct": true,
-                "feedback": "Correct. If we divide each feature's range into ten intervals, adding one feature multiplies the number of cells in the input grid by ten."
+                "feedback": "Correct. With $d$ features the grid has $5^d$ cells. Going from two features to three raises the count from 25 to 125."
             },
             {
-                "answer": "It grows by a fixed number of examples for each new feature.",
+                "answer": "It increases by 5 for each added feature, so it grows linearly with the number of features.",
                 "correct": false,
-                "feedback": "Incorrect. Each interval of a new feature can occur with every combination of intervals on the existing features."
+                "feedback": "Incorrect. Each of the 5 intervals of the new feature pairs with every existing cell, so the count is multiplied by 5, not increased by 5."
             }
         ]
     },

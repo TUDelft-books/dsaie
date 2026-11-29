@@ -135,13 +135,13 @@
         ]
     },
     {
-        "question": "You measure the variance of one feature channel across a batch of inputs at successive residual blocks. Which observations are evidence of exploding activation variance? (Select 2 answers.)",
+        "question": "You measure the variance of one feature channel's activations across a batch of inputs, at the output of each successive residual block. Which observation is evidence of exploding activation variance? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "The measured variance roughly doubles from block to block over many successive blocks.",
+                "answer": "The channel's activation variance roughly doubles from one block to the next over many successive blocks.",
                 "correct": true,
-                "feedback": "Correct. Repeated doubling is exponential growth with depth."
+                "feedback": "Correct. Repeated doubling of the channel's activation variance is exponential growth with depth."
             },
             {
                 "answer": "The weights in the last block have a larger variance than the weights in the first block.",
@@ -149,14 +149,14 @@
                 "feedback": "Incorrect. This measures a property of the weights. To diagnose exploding activation variance, examine the activations at successive depths."
             },
             {
-                "answer": "The variance rises slightly at one block and then stays at that level for the rest of the network.",
+                "answer": "The channel's activation variance rises slightly at one block and then stays at that level for the rest of the network.",
                 "correct": false,
                 "feedback": "Incorrect. A single increase followed by a stable scale gives no evidence of continued rapid growth."
             },
             {
-                "answer": "Across many blocks, a plot of log activation variance against depth follows a steep, upward straight line.",
-                "correct": true,
-                "feedback": "Correct. A linear increase on the log scale corresponds to repeated multiplicative increases in variance."
+                "answer": "At one block, the channel's activation variance is much larger than that of the other channels.",
+                "correct": false,
+                "feedback": "Incorrect. This compares channels at a single depth. Exploding variance describes growth as the signal passes through successive blocks."
             }
         ]
     },
@@ -213,26 +213,26 @@
         ]
     },
     {
-        "question": "You want to classify land use from aerial photographs. Four CNNs have the same architecture and comparable pretraining data sizes. Which source task gives the strongest reason to expect useful features for your classifier? (Select 1 answer.)",
+        "question": "You want to use transfer learning to build a land-use classifier for aerial photographs. Four pretrained CNNs are available. They have the same architecture and were trained on datasets of similar size, but each was trained for a different task. Which network's features are most likely to be useful for your classifier? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "Classifying aerial scenes from another region into categories such as forest, runway and residential area.",
+                "answer": "The network trained to classify aerial scenes from another region into categories such as forest, runway and residential area.",
                 "correct": true,
-                "feedback": "Correct. The source data share the aerial viewpoint and the source labels encourage features for the same kinds of land use."
+                "feedback": "Correct. Its training images share the aerial viewpoint, and its labels encourage features for the same kinds of land use."
             },
             {
-                "answer": "Predicting the compass orientation of isolated map symbols on a blank background.",
+                "answer": "The network trained to predict the compass orientation of isolated map symbols on a blank background.",
                 "correct": false,
                 "feedback": "Incorrect. Map symbols describe geographic features, but their line drawings contain little of the texture and layout visible in aerial photographs."
             },
             {
-                "answer": "Recognizing place names in photographs of street signs.",
+                "answer": "The network trained to recognize place names in photographs of street signs.",
                 "correct": false,
                 "feedback": "Incorrect. Learning to read letters emphasizes shapes that provide little direct information about land-use patterns."
             },
             {
-                "answer": "Classifying camera models from sensor noise in photographic images.",
+                "answer": "The network trained to identify camera models from sensor noise in photographic images.",
                 "correct": false,
                 "feedback": "Incorrect. Sensor noise can identify the device even when the scene content changes. That task gives little incentive to learn features that distinguish land use."
             }

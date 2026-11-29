@@ -45,9 +45,9 @@
                 "feedback": "Incorrect. Scenario 1 is binary (two classes), Scenario 2 is multiclass (multiple exclusive classes), and Scenario 3 is multilabel (multiple labels per image)."
             },
             {
-                "answer": "All three scenarios exemplify multilabel classification, as they involve labeling images with multiple features.",
+                "answer": "All three scenarios exemplify multilabel classification, as they involve labeling images with multiple labels.",
                 "correct": false,
-                "feedback": "Incorrect. Only Scenario 3 involves labeling images with multiple features. Scenario 1 is binary, and Scenario 2 is multiclass."
+                "feedback": "Incorrect. Only Scenario 3 can assign several labels to the same image. Scenario 1 is binary, and Scenario 2 is multiclass."
             }
         ]
     },
@@ -78,13 +78,13 @@
         ]
     },
     {
-        "question": "A CNN flattens eight feature maps of four rows and four columns each before its fully connected layer. What does flattening do, and what does one entry in the resulting vector represent? (Select 1 answer.)",
+        "question": "A CNN flattens its final feature maps before passing them to a fully connected layer. What does flattening do, and what does one entry in the resulting vector represent? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "It arranges the 128 activations in a vector. Each entry is the response of one channel at one spatial position.",
+                "answer": "It arranges all the activations of the feature maps in a single vector. Each entry is the response of one channel at one spatial position.",
                 "correct": true,
-                "feedback": "Correct. Each of the eight maps contributes its 16 values in a fixed order."
+                "feedback": "Correct. Every value in every map gets its own entry, in a fixed order. Nothing is learned, combined or discarded."
             },
             {
                 "answer": "It learns a new set of filters. Each entry represents a feature created by one of those filters.",
@@ -99,7 +99,7 @@
             {
                 "answer": "It compresses the maps into one value per position. Each entry is an average across channels.",
                 "correct": false,
-                "feedback": "Incorrect. All eight channel responses at a given position retain their own entries."
+                "feedback": "Incorrect. Each channel's response at a given position keeps its own entry."
             }
         ]
     },
