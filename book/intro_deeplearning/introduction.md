@@ -95,25 +95,21 @@ Continuing, we will discuss some interesting inductive biases that are used in *
 Spatial inductive bias refers to built-in assumptions about how spatial relationships in data should influence learning and predictions. Two key principles are:
 
 1. **Locality**: Nearby points are more likely to influence one another than distant points, reflecting how spatial relationships typically work in reality.
-2. **Weight sharing**: The same learned weights are used at every spatial position. Think of sliding a small edge detector across an image: it checks for the same pattern wherever it is applied, so the network can learn the detector once and reuse it throughout the image.
-
-Sharing weights makes convolution **translation equivariant**: when an edge moves, the detector responds at its new location. The grid of responses, called a **feature map**, therefore shifts with the input.
-
-For image classification, we often want **translation invariance**: a cat should be recognized whether it appears in the centre or the bottom-right corner of an image. **Pooling and aggregation** can help achieve this property; we will discuss them in greater detail in upcoming lectures.
+2. **Repeating spatial patterns**: Similar patterns can occur at different locations. For example, crop rows can form characteristic patterns that recur across fields in a satellite image. A pattern that helps identify crops in one region can therefore be useful elsewhere in the image.
 
 #### The Problem with Fully Connected Networks
-Fully Connected Networks (e.g., MLPs) can learn relationships between pixels, but do not build in **locality** or **share weights across spatial positions**. A shift of an object changes which input weights act on its pixels, so the network may need to learn similar feature detectors at different positions. This can be inefficient, as illustrated below:
+Fully connected networks (e.g., MLPs) can learn relationships between pixels, but their architecture does not explicitly exploit **spatial relationships**. Nearby pixels are not treated as a local group, and a recurring pattern involves different inputs at each position. Different hidden neurons must therefore learn similar feature detectors independently for different spatial positions, making learning inefficient, as illustrated below:
 
 ```{figure} ../figures/starry_night_01.png
 :scale: 50%
 :name: starrymlp
 :alt: Image pixels connected to an MLP, with different input weights acting on features at different spatial positions.
 
-MLPs combine information across pixels but lack built-in locality and weight sharing across positions, so similar feature detectors may need to be learned at different positions.
+MLPs do not explicitly exploit the spatial relationships between pixels. Different hidden neurons must learn similar feature detectors independently for patterns that recur at different positions.
 ```
 
 #### Convolutional Layers
-Convolutional layers implement these principles by applying learned **filters** to small, overlapping regions of an image. Each filter is a set of weights that acts as a local detector for a pattern, such as an edge. These weights are **shared across spatial positions**, so the same filter produces a feature map of its responses across the image:
+Convolutional layers address these limitations of fully connected networks by exploiting both **locality** and **repeating spatial patterns**. They apply learned **filters** to small, overlapping regions of an image. Each filter is a set of weights that acts as a local detector for a pattern, such as an edge. These weights are **shared across spatial positions**, allowing the network to learn a detector once and reuse it wherever the pattern occurs. Applying the same filter across the image produces a **feature map** of its responses:
 
 ```{figure} ../figures/starry_night_0203.png
 :scale: 40%
@@ -125,7 +121,7 @@ Left: A convolutional layer learns multiple filters, each focusing on different 
 
 
 #### Convolutional Neural Networks (CNNs)
-Convolutional Neural Networks (CNNs) build on the principles of convolutional layers to efficiently process structured grid data. By stacking multiple convolutional layers, CNNs create a hierarchical representation of features, capturing increasingly abstract patterns as the network depth increases. This architecture, combined with the spatial inductive biases of locality and translation equivariance, enables CNNs to achieve remarkable performance in tasks like image recognition while using far fewer parameters than traditional neural networks ({ref}`LeCun et al., 1998 <introdl-ref-lecun>`).
+Convolutional Neural Networks (CNNs) build on the principles of convolutional layers to efficiently process structured grid data. By stacking multiple convolutional layers, CNNs create a hierarchical representation of features, capturing increasingly abstract patterns as the network depth increases. By exploiting local spatial relationships and reusing filters for recurring patterns, this architecture learns features efficiently for tasks such as image recognition, typically using far fewer parameters than a fully connected network on the same images ({ref}`LeCun et al., 1998 <introdl-ref-lecun>`).
 
 ```{figure} ../figures/cnn.svg
 :scale: 60%
@@ -186,13 +182,19 @@ A loss-based approach to physics-informed learning. Predictions and their deriva
 Unlike Euclidean data (e.g., images and sequences that exist in regular grids), graphs consist of nodes connected by edges, making their **relationships complex and irregular**. Graph-based inductive bias helps models understand local connectivity and **node relationships**, enabling them to capture patterns and interactions within graph structures ({ref}`Battaglia et al., 2018 <introdl-ref-battaglia>`). This is particularly valuable in applications involving social networks, molecular simulations, and recommendation systems (i.e., what Amazon or Netflix use to suggest new purchases by looking at your history). In our fields, graphs are particularly useful to model infrastructure networks or irregular meshes, typically used for computational mechanics and computational fluid dynamics.
 
 ##### Transformer Networks
-Transformers process inputs as **tokens**, such as words, subwords or image patches, each represented numerically. The **attention mechanism** lets each token combine information from other tokens according to their relevance, while **positional encodings** provide information about order or location ({ref}`Vaswani et al., 2017 <introdl-ref-vaswani>`).
+CNNs build up context gradually: each layer looks at a small neighbourhood, and information from distant positions is combined only after several layers. RNNs pass information along a sequence one step at a time through their hidden state. **Transformers** take a different approach: within a single layer, every part of the input can interact directly with every other part ({ref}`Vaswani et al., 2017 <introdl-ref-vaswani>`).
 
-These mechanisms introduce inductive biases, but standard transformers impose less fixed spatial locality than CNNs and do not require the recurrent processing of RNNs. This flexibility allows them to learn complex relationships from data. Their ability to scale to large models and datasets has helped make them central to modern AI, particularly large language models used in systems such as ChatGPT ({ref}`OpenAI, 2023 <introdl-ref-openai>`). The strength and form of these biases vary across transformer designs.
+A transformer splits its input into **tokens**, such as words, parts of words or image patches, and represents each one as a vector of numbers. The **attention mechanism** then lets each token gather information from every other token, weighted by how relevant that token is. Because attention on its own ignores order, **positional encodings** add information about where each token sits in the sequence or image.
 
-In Civil Engineering, Environmental Engineering, and Applied Earth Sciences, we often work with much smaller datasets than those used to train large **foundation models**, which are pretrained on broad datasets for reuse across tasks. Remote sensing is an important exception, where large image archives can be available. With limited data, stronger inductive biases that match the problem can help models learn efficiently by incorporating relevant assumptions.
+Compared with CNNs and RNNs, standard transformers build in fewer assumptions: they do not restrict attention to nearby positions or require step-by-step processing. This flexibility lets them learn complex relationships, but it also means they need more data to learn what other architectures assume from the start. The same flexibility supports **multimodality**: combining data types such as images and text in one model. Attention can learn relationships between tokens from these different inputs.
 
-This is one reason why the course focuses primarily on CNNs and RNNs: they offer useful assumptions for our applications and a foundation for understanding deep learning. **Transformers will also be covered in the course.** No architecture is inherently superior; the choice depends on the problem, available data and appropriate assumptions.
+Transformers also scale well to very large models and datasets. This has helped drive the development of **foundation models**: large models pretrained on broad data and then adapted, or **fine-tuned**, for specific tasks. The GPT (Generative Pre-trained Transformer) models from OpenAI are a well-known example. They are pretrained on large collections of text to predict the next token, and ChatGPT is a version fine-tuned to follow instructions and hold a conversation ({ref}`OpenAI, 2023 <introdl-ref-openai>`). The latest versions are also proficient at writing code and supporting other kinds of knowledge work, such as summarising documents and analysing data. Similar models are developed by many other providers, including Anthropic (Claude), Google DeepMind (Gemini) and several Chinese companies, such as DeepSeek and Alibaba (Qwen).
+
+In Civil Engineering, Environmental Engineering, and Applied Earth Sciences, we usually work with much smaller datasets than those used to train foundation models. With limited data, stronger inductive biases that match the problem can help models learn efficiently by incorporating relevant assumptions.
+
+There are exceptions. Remote sensing can draw on large archives of satellite imagery, and weather forecasting can draw on decades of reanalysis data, which combine past observations with weather models to reconstruct historical atmospheric conditions. Archives of this size make it possible to train large transformer-based models for weather and climate. Google DeepMind's [GenCast](https://www.nature.com/articles/s41586-024-08252-9) uses a graph transformer to generate a range of possible weather forecasts. Microsoft's [Aurora](https://www.nature.com/articles/s41586-025-09005-y) and NASA and IBM's [Prithvi WxC](https://research.ibm.com/blog/foundation-model-weather-climate) are foundation models that can be adapted to different weather and climate tasks. Foundation models for remote sensing and Earth observation include Google DeepMind's [AlphaEarth Foundations](https://deepmind.google/blog/alphaearth-foundations-helps-map-our-planet-in-unprecedented-detail/), [Prithvi-EO](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-600M), and [TerraMind](https://huggingface.co/ibm-esa-geospatial/TerraMind-1.0-base). Specialized PyTorch libraries such as [TorchGeo](https://docs.torchgeo.org/en/stable/api/models.html) provide access to pretrained geospatial models and tools for using them in Earth observation applications.
+
+Most of our applications are closer to the limited-data case. This is one reason why the course focuses primarily on CNNs and RNNs: they offer useful assumptions for our applications and a foundation for understanding deep learning. **Transformers will also be covered in the course.** No architecture is inherently superior; the choice depends on the problem, available data and appropriate assumptions.
 
 ##### Combining Inductive Biases
 Combining inductive biases is already common in deep learning. A sufficiently deep CNN combines **spatial inductive bias** through convolution with **hierarchical inductive bias** through successive layers of learned representations.
@@ -214,7 +216,7 @@ In this lecture, we explored how the **curse of dimensionality** poses fundament
 
 ```{admonition} Exam questions    
 :class: danger    
-The curse of dimensionality and inductive biases are foundational concepts in deep learning that you need to understand for the exam. You should be able to explain how the curse of dimensionality affects learning in high dimensions and why inductive biases are necessary for effective generalization. You do not need to memorize specific definitions or formulas, but should understand the key principles and their implications for machine learning models.
+The curse of dimensionality and inductive biases are foundational concepts in deep learning that you need to understand for the exam. You should be able to explain how the curse of dimensionality affects learning in high dimensions and why inductive biases are necessary for effective generalization. You should also be able to distinguish between the different types of neural networks and explain their main characteristics. As these architectures are covered in greater depth throughout the remainder of the course, you will also be expected to understand their key components and how they work.
 +++    
 {bdg-primary}`written-exam`    
 ```

@@ -1,6 +1,6 @@
 # Invariance, Equivariance and Data Augmentation
 
-## Summary
+## Introduction
 
 This lecture will try to unpack the concepts of **translational invariance** and **translational equivariance** — key properties that enable CNNs to understand images consistently, regardless of object placement. We'll explore why these properties are crucial for CNNs to function effectively. Despite their strengths, we'll see how basic CNN models lack inherent invariance and equivariance to transformations like *rotation* and *scaling*. To partially address this issue — without designing sophisticated CNNs that inherently account for such transformations — we can resort using to *data augmentation*.
 
@@ -8,49 +8,61 @@ Diving into **image augmentation**, we'll review the main *geometric* and *photo
 
 ## Translational Invariance
 
-CNNs are usually known as the **translational invariant** neural networks, due to their shared-weight architecture of the convolutional layers. Yet, what does translational invariance mean?
+Suppose a classifier labels a photograph “plastic bottle.” If the bottle appears elsewhere in the image, we still want the classifier to call it a plastic bottle. When the predicted label stays the same under a shift, we call this **translational invariance**.
 
-It's a property which ensures that the ability of a model to **recognize patterns or features** is **not affected by their location in the input space**. This property is crucial for generalizing learned knownledge across different spatial contexts.
-
-````{admonition} Example
-:class: tip
-
-In image classification, if an object is in the corner or center of an image, the model will identify it correctly. {numref}`translational_invariance` illustrates this concept. Moreover, we can define this relation mathematically as follows:
+In {numref}`translational_invariance`, let $x$ be the original image, $t(x)$ the shifted image and $f(x)$ the predicted class label. The two images receive the same label, so
 
 ```{math}
 :label: translational_invariance_formula
-f(t(x)) = f(x),
-```
 
-where $x$ is the input, $f$ is the classifier (as a function) and $t$ is the applied translation.
+f(t(x)) = f(x).
+```
 
 ```{figure} ../figures/translational_invariance.svg
 :scale: 40%
 :name: translational_invariance
 
-In the image on the left, the model correctly classifies the object as a "Plastic bottle". If we apply a translation to the object, the model classifies it again to the same class (right). Adapted from Bernhard Kainz – Deep Learning, https://www.youtube.com/watch?v=a4Quhf9NhMY.
+The bottle moves toward the upper right. Both images receive the label “Plastic Bottle.” Adapted from [Bernhard Kainz, *Deep Learning*](https://www.youtube.com/watch?v=a4Quhf9NhMY).
 ```
-````
 
 ## Translational Equivariance
 
-Using the notions introduced for translational invariance, equivariance means **if the input is translated, the output shifts in the same way**. It is particularly important in several tasks, including image segmentation, where the model must maintain the spatial relationship between the input and output. This allows the model to preserve the geometric structure of the input data, ensuring accurate and consistent mapping of the features, no matter their position.
+Now suppose we want to mark the part of the image covered by the bottle. The marked region is the **segmentation mask**. If the bottle moves, the mask should move in the same direction and by the same amount so that it still covers the bottle. When a shift in the input produces the same shift in the output, we call this **translational equivariance**.
 
-Let's consider again the example with the plastic bottle, illustrated in {numref}`translational_equivariance`. When the bottle is shifted to a different position in the image, the segmentation function should also adjust its output correspondingly, ensuring that the segment representing the bottle moves to the same location as the bottle itself. In other words, we can write it as follows:
+Follow the arrows in {numref}`translational_equivariance` from the original image at the top left. Going across and then down, we shift the image and predict its mask, $f(t(x))$. Going down and then across, we predict the mask first and then shift it, $t(f(x))$. Both paths should give the same mask, so
 
 ```{math}
-:label: translational_equivariance_formula 
+:label: translational_equivariance_formula
 
-f(t(x)) = t(f(x)),
+f(t(x)) = t(f(x)).
 ```
-where $x$ is the input, $f$ is the classifier (as a function) and $t$ is the applied translation.
 
 ```{figure} ../figures/translational_equivariance.svg
 :scale: 40%
 :name: translational_equivariance
 
-The output of the function $f$ changes in the same way of the transformed input $x$. Adapted from Bernhard Kainz – Deep Learning, https://www.youtube.com/watch?v=a4Quhf9NhMY.
+The black silhouette is the predicted mask. It follows the bottle toward the upper right. Adapted from [Bernhard Kainz, *Deep Learning*](https://www.youtube.com/watch?v=a4Quhf9NhMY).
 ```
+
+## How convolution and pooling respond to translations
+
+### Why convolution is equivariant
+
+Suppose a filter has learned to recognise the cap of the bottle in {numref}`translational_equivariance`. How can it find the cap when the bottle moves? A convolutional layer learns one set of weights for the filter and reuses it at every position. This **weight sharing** is the key to translational equivariance. When the filter sees the cap at its new location, it multiplies the same image values by the same weights and produces the same score. If each position had its own weights, the very same patch could receive a different score simply because it moved.
+
+### Why pooling can make a classifier approximately invariant
+
+For classification, a high score for the cap can help identify the bottle wherever the cap falls within a small region. **Max pooling** keeps the largest score in each region, as in {numref}`max_pooling`. To see what happens when the cap moves, take one row of the feature map and pool adjacent pairs. In the table, each pair in parentheses is one pooling window. The cap gives a score of 8 and the background gives 0. For this example, suppose the classifier takes just the two pooled values as input.
+
+| Position of the cap response | Feature map grouped into pairs | Maximum of each pair |
+| --- | --- | --- |
+| First position | (8, 0) (0, 0) | 8, 0 |
+| Second position | (0, 8) (0, 0) | 8, 0 |
+| Third position | (0, 0) (8, 0) | 0, 8 |
+
+Compare the first two rows. In both cases the classifier receives $(8, 0)$, so it gives the same prediction. Pooling has discarded the cap’s position *within* the first window. The order of the two values still tells the classifier *which window* contains the cap. In the third row, the cap crosses into the second window and the classifier receives $(0, 8)$.
+
+Would it still predict “plastic bottle”? A classifier that treats a high score in either window as evidence of a bottle could give the same label in all three cases. One that relies more on the first window could change its prediction in the third case. Exact translational invariance would require the label to stay the same for every shift that keeps the bottle in view. Local pooling makes some shifts invisible to the classifier, which is why it supports **approximate translational invariance**.
 
 ## Translational Invariance and Equivariance in different fields
 
@@ -79,7 +91,7 @@ We've seen so far the theory behind these two concepts, but it's also imperative
 
 ## Are CNNs rotation and scale invariant?
 
-Until now, the discussion only included the **translation** invariant property of CNNs. What happens if we rotate or scale an object? Will the CNN still be able to accurately recognize or classify it?
+So far we have considered translations. What happens if we rotate or scale an object? Will the CNN still be able to accurately recognize or classify it?
 
 However, the answer is ***no***. **CNNs are not scale or rotation invariant** (or we can say that **CNNs are scale and rotation variant**) because they rely on fixed filters that are trained on specific sizes and orientations, leading to difficulties in recognizing scaled or rotated objects due to the changed spatial relationships and potential loss of important features.
 
@@ -95,7 +107,7 @@ For images, we usually employ **geometric** and **photometric** (i.e. changes ma
 :scale: 60%
 :name: data_augmentation
 
-The output of the function $f$ changes in the same way of the transformed input $x$. Adapted from https://pranjal-ostwal.medium.com/data-augmentation-for-computer-vision-b88b818b6010.
+Flipping, rotating or brightening the image gives us several training examples with the same “cat” label. For segmentation, apply the same flip or rotation to the mask so it still covers the cat. Adapted from [Pranjal Ostwal](https://pranjal-ostwal.medium.com/data-augmentation-for-computer-vision-b88b818b6010).
 ```
 
 ### Benefits of Image Augmentation
@@ -114,35 +126,21 @@ It **enhances model robustness to translation, scaling, rotation or other transf
 Cropping compromises the correctness of the original label.
 ```
 
-## Takeaways
-- **Convolutional layers** facilitate feature detection regardless of location, providing **translational (or shift) equivariance**.
+## Summary
 
-- **Pooling layers** reduce data size, offering robustness to changes in feature locations and approximating **translational (or shift) invariance**.
+When an object moves across an image, its class label should stay the same (translational invariance) and its segmentation mask should move with it (translational equivariance). A convolutional filter shares its weights across positions, so the same patch produces the same response at its new location. Max pooling keeps only the highest score in each small region. A feature can move within a region and still give the classifier the same score. This helps the classifier keep the same label for small shifts (approximate translational invariance). A shift into another region can still change the prediction.
 
-- **Equivariance** ensures that output changes predictably with translations, which is vital for **consistent pattern recognition** across different images.
+Data augmentation exposes a model to changes in orientation, scale or lighting during training. For classification, we can reuse the original label if it still describes the transformed image. For segmentation, we apply the same geometric transformation to the image and its mask so that each region stays aligned with the object it labels.
 
-- **Invariance** allows for reliable recognition despite shifts in object placement, making it crucial for **stable image classification**.
+```{admonition} Exam questions
+:class: danger
+You do not need to memorize the formal definitions. You should be able to explain the difference between translational invariance and equivariance, and give an example of a task that needs each one. You should also be able to explain why standard CNNs are not invariant to rotation or scaling, and how data augmentation can help.
 
-- Together, these properties enhance the **reliability** of CNNs across various visual scenarios.
-
-- CNNs do not naturally maintain **invariance and equivariance** to other transformations, such as **rotations and scaling**.
-
-- Some advanced models are designed to manage these transformations but tend to be **more complex**.
-
-- **Image augmentation** can artificially introduce variations in rotation and scaling to help train traditional CNNs effectively.
-
-- By applying augmentation techniques, CNNs can learn to recognize features across these transformations, overcoming their initial limitations.
-
-- Augmentations typically fall into two categories: **geometric** (e.g., rotations, scaling, translations, cropping) and **photometric** (e.g. adjusting brightness, contrast).
-
-- These augmentations **diversify** the dataset and expose CNNs to a variety of conditions, reducing **overfitting** and improving **generalization**.
-
-- However, excessive augmentation may lead to **misalignment** with original labels, diminishing data relevance.
-
-- Augmentation can introduce **biases**, increase **computational demands**, and unintentionally alter the **integrity** of the dataset.
+You should be able to describe common geometric and photometric augmentations and discuss the benefits and risks of augmentation. You should also be able to explain two practical points: each transformation must keep the label valid, and augmentation adds computational cost.
++++
+{bdg-primary}`written-exam`
+```
 
 ## Resources
-
-[Slides](https://surfdrive.surf.nl/files/index.php/s/Y78bhANWRq6IYjS)
 
 Chapter 10.1 {bdg-warning}`prince-udl`

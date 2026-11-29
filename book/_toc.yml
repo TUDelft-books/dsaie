@@ -95,51 +95,52 @@ parts:
       - file: cnn/convolution_and_pooling
       - file: cnn/exercises-clean/convolution_and_pooling
       #- file: cnn/exercises/convolution_and_pooling
-      - file: cnn/cnn
-      - file: cnn/exercises-clean/classification_metrics
-      - file: cnn/exercises-clean/landuse_cnn_part_1
-      #- file: cnn/exercises/landuse_cnn_part_1
-      - file: cnn/inv_eq_augmentation
-      - file: cnn/exercises-clean/data_augmentation
-      - file: cnn/exercises-clean/landuse_cnn_part_2
-      #- file: cnn/exercises/landuse_cnn_part_2
-      - file: cnn/resnet
-      - file: cnn/exercises-clean/landuse_cnn_part_3
-      #- file: cnn/exercises/landuse_cnn_part_3
-      - file: cnn/cnn_beyond_ic
-      - file: cnn/exercises-clean/FAT_application
-      #- file: cnn/exercises/FAT_application
-      - file: cnn/review
-    - file: pidl/overview.md
-      sections:
-      - file: pidl/pinn
-      - file: pidl/exercises-clean/pinn
-      #- file: pidl/exercises/pinn
-      - file: pidl/review
-    - file: rnn/overview.md
-      sections:
-      - file: rnn/rnn
-      - file: rnn/exercises-clean/waterdemand_rnn_part_1
-      #- file: rnn/exercises/waterdemand_rnn_part_1
-      - file: rnn/exercises-clean/waterdemand_rnn_part_2
-      #- file: rnn/exercises/waterdemand_rnn_part_2
-      - file: rnn/lstm_gru
-      - file: rnn/exercises-clean/waterdemand_rnn_part_3
-      #- file: rnn/exercises/waterdemand_rnn_part_3
-      - file: rnn/review
-    - file: probdl/overview.md
-      sections:
-      - file: probdl/dropout
-      - file: probdl/mcd
-      - file: probdl/exercises-clean/waterdemand_rnn_part_4
-      #- file: probdl/exercises/waterdemand_rnn_part_4
-      - file: probdl/review
-    - file: llm/overview.md
-      sections:
-      - file: llm/NLP_Tokenization
-      - file: llm/NLP_Word_Embeddings
-      - file: llm/agent_introduction
-      - file: llm/agent_practical
+      # Hidden until released: uncomment the lines below to publish them
+      #- file: cnn/cnn
+      #- file: cnn/exercises-clean/classification_metrics
+      #- file: cnn/exercises-clean/landuse_cnn_part_1
+      ##- file: cnn/exercises/landuse_cnn_part_1
+      #- file: cnn/inv_eq_augmentation
+      #- file: cnn/exercises-clean/data_augmentation
+      #- file: cnn/exercises-clean/landuse_cnn_part_2
+      ##- file: cnn/exercises/landuse_cnn_part_2
+      #- file: cnn/resnet
+      #- file: cnn/exercises-clean/landuse_cnn_part_3
+      ##- file: cnn/exercises/landuse_cnn_part_3
+      #- file: cnn/cnn_beyond_ic
+      #- file: cnn/exercises-clean/FAT_application
+      ##- file: cnn/exercises/FAT_application
+      #- file: cnn/review
+    #- file: pidl/overview.md
+      #sections:
+      #- file: pidl/pinn
+      #- file: pidl/exercises-clean/pinn
+      ##- file: pidl/exercises/pinn
+      #- file: pidl/review
+    #- file: rnn/overview.md
+      #sections:
+      #- file: rnn/rnn
+      #- file: rnn/exercises-clean/waterdemand_rnn_part_1
+      ##- file: rnn/exercises/waterdemand_rnn_part_1
+      #- file: rnn/exercises-clean/waterdemand_rnn_part_2
+      ##- file: rnn/exercises/waterdemand_rnn_part_2
+      #- file: rnn/lstm_gru
+      #- file: rnn/exercises-clean/waterdemand_rnn_part_3
+      ##- file: rnn/exercises/waterdemand_rnn_part_3
+      #- file: rnn/review
+    #- file: probdl/overview.md
+      #sections:
+      #- file: probdl/dropout
+      #- file: probdl/mcd
+      #- file: probdl/exercises-clean/waterdemand_rnn_part_4
+      ##- file: probdl/exercises/waterdemand_rnn_part_4
+      #- file: probdl/review
+    #- file: llm/overview.md
+      #sections:
+      #- file: llm/NLP_Tokenization
+      #- file: llm/NLP_Word_Embeddings
+      #- file: llm/agent_introduction
+      #- file: llm/agent_practical
   - caption: Optional Topics
     chapters:
     - file: pair/overview.md

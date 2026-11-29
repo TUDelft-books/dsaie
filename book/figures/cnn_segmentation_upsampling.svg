@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="502" height="510" viewBox="0 0 502 510" role="img" aria-labelledby="title description">
+  <title id="title">Three ways to upsample one feature map</title>
+  <desc id="description">The pooled input has rows 1, 4 and 7, 10. Each number has a miniature window marking the position of its maximum. Nearest neighbour copies each number into four cells. Max unpooling places 1 at row 1, column 2, 4 at row 2, column 3, 7 at row 3, column 1 and 10 at row 4, column 4. The other cells contain zero. For bilinear interpolation, the corner cell centres align with the four input samples. Values increase by one across columns and by two down rows.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; fill: #16324a; }
+    .heading { font-size: 21px; font-weight: bold; }
+    .note { font-size: 17px; }
+    .value { font-size: 23px; }
+    .grid { fill: none; stroke: #a4b6c2; stroke-width: 1; }
+    .window { fill: none; stroke: #4c6b80; stroke-width: 2; }
+  </style>
+  <rect width="502" height="510" fill="#fff"/>
+  <text class="heading" x="126" y="30">Pooled feature map</text>
+  <g id="coarse" transform="translate(46 44)">
+    <rect x="0" y="0" width="80" height="80" fill="#e8f3fa"/>
+    <rect x="80" y="0" width="80" height="80" fill="#cde5f2"/>
+    <rect x="0" y="80" width="80" height="80" fill="#b1d8eb"/>
+    <rect x="80" y="80" width="80" height="80" fill="#90c8e3"/>
+    <path class="grid" d="M80 0v160 M0 80h160"/>
+    <rect class="window" width="160" height="160"/>
+    <path class="window" d="M80 0v160 M0 80h160"/>
+    <text class="value" x="40" y="31">1</text>
+    <g transform="translate(27 42)">
+      <rect width="26" height="26" fill="#fff" stroke="#647f90"/>
+      <rect x="13" y="0" width="13" height="13" fill="#315772"/>
+      <path d="M13 0v26 M0 13h26" fill="none" stroke="#647f90"/>
+    </g>
+    <text class="value" x="120" y="31">4</text>
+    <g transform="translate(107 42)">
+      <rect width="26" height="26" fill="#fff" stroke="#647f90"/>
+      <rect x="0" y="13" width="13" height="13" fill="#315772"/>
+      <path d="M13 0v26 M0 13h26" fill="none" stroke="#647f90"/>
+    </g>
+    <text class="value" x="40" y="111">7</text>
+    <g transform="translate(27 122)">
+      <rect width="26" height="26" fill="#fff" stroke="#647f90"/>
+      <rect x="0" y="0" width="13" height="13" fill="#315772"/>
+      <path d="M13 0v26 M0 13h26" fill="none" stroke="#647f90"/>
+    </g>
+    <text class="value" x="120" y="111">10</text>
+    <g transform="translate(107 122)">
+      <rect width="26" height="26" fill="#fff" stroke="#647f90"/>
+      <rect x="13" y="13" width="13" height="13" fill="#315772"/>
+      <path d="M13 0v26 M0 13h26" fill="none" stroke="#647f90"/>
+    </g>
+  </g>
+  <text class="note" x="126" y="227">Filled squares mark where<tspan x="126" dy="21">each maximum occurred.</tspan></text>
+  <text class="heading" x="376" y="30">Nearest neighbour</text>
+  <g id="nearest" transform="translate(296 44)">
+    <rect x="0" y="0" width="40" height="40" fill="#e8f3fa"/>
+    <rect x="40" y="0" width="40" height="40" fill="#e8f3fa"/>
+    <rect x="80" y="0" width="40" height="40" fill="#cde5f2"/>
+    <rect x="120" y="0" width="40" height="40" fill="#cde5f2"/>
+    <rect x="0" y="40" width="40" height="40" fill="#e8f3fa"/>
+    <rect x="40" y="40" width="40" height="40" fill="#e8f3fa"/>
+    <rect x="80" y="40" width="40" height="40" fill="#cde5f2"/>
+    <rect x="120" y="40" width="40" height="40" fill="#cde5f2"/>
+    <rect x="0" y="80" width="40" height="40" fill="#b1d8eb"/>
+    <rect x="40" y="80" width="40" height="40" fill="#b1d8eb"/>
+    <rect x="80" y="80" width="40" height="40" fill="#90c8e3"/>
+    <rect x="120" y="80" width="40" height="40" fill="#90c8e3"/>
+    <rect x="0" y="120" width="40" height="40" fill="#b1d8eb"/>
+    <rect x="40" y="120" width="40" height="40" fill="#b1d8eb"/>
+    <rect x="80" y="120" width="40" height="40" fill="#90c8e3"/>
+    <rect x="120" y="120" width="40" height="40" fill="#90c8e3"/>
+    <path class="grid" d="M40 0v160 M0 40h160 M80 0v160 M0 80h160 M120 0v160 M0 120h160"/>
+    <rect class="window" width="160" height="160"/>
+    <path class="window" d="M80 0v160 M0 80h160"/>
+    <text class="value" x="20" y="28">1</text>
+    <text class="value" x="60" y="28">1</text>
+    <text class="value" x="100" y="28">4</text>
+    <text class="value" x="140" y="28">4</text>
+    <text class="value" x="20" y="68">1</text>
+    <text class="value" x="60" y="68">1</text>
+    <text class="value" x="100" y="68">4</text>
+    <text class="value" x="140" y="68">4</text>
+    <text class="value" x="20" y="108">7</text>
+    <text class="value" x="60" y="108">7</text>
+    <text class="value" x="100" y="108">10</text>
+    <text class="value" x="140" y="108">10</text>
+    <text class="value" x="20" y="148">7</text>
+    <text class="value" x="60" y="148">7</text>
+    <text class="value" x="100" y="148">10</text>
+    <text class="value" x="140" y="148">10</text>
+  </g>
+  <text class="note" x="376" y="227">Repeat each value across<tspan x="376" dy="21">its 2 × 2 block.</tspan></text>
+  <text class="heading" x="126" y="281">Max unpooling</text>
+  <g id="unpool" transform="translate(46 295)">
+    <rect x="0" y="0" width="40" height="40" fill="#f8fbfd"/>
+    <rect x="40" y="0" width="40" height="40" fill="#e8f3fa"/>
+    <rect x="80" y="0" width="40" height="40" fill="#f8fbfd"/>
+    <rect x="120" y="0" width="40" height="40" fill="#f8fbfd"/>
+    <rect x="0" y="40" width="40" height="40" fill="#f8fbfd"/>
+    <rect x="40" y="40" width="40" height="40" fill="#f8fbfd"/>
+    <rect x="80" y="40" width="40" height="40" fill="#cde5f2"/>
+    <rect x="120" y="40" width="40" height="40" fill="#f8fbfd"/>
+    <rect x="0" y="80" width="40" height="40" fill="#b1d8eb"/>
+    <rect x="40" y="80" width="40" height="40" fill="#f8fbfd"/>
+    <rect x="80" y="80" width="40" height="40" fill="#f8fbfd"/>
+    <rect x="120" y="80" width="40" height="40" fill="#f8fbfd"/>
+    <rect x="0" y="120" width="40" height="40" fill="#f8fbfd"/>
+    <rect x="40" y="120" width="40" height="40" fill="#f8fbfd"/>
+    <rect x="80" y="120" width="40" height="40" fill="#f8fbfd"/>
+    <rect x="120" y="120" width="40" height="40" fill="#90c8e3"/>
+    <path class="grid" d="M40 0v160 M0 40h160 M80 0v160 M0 80h160 M120 0v160 M0 120h160"/>
+    <rect class="window" width="160" height="160"/>
+    <path class="window" d="M80 0v160 M0 80h160"/>
+    <text class="value" x="20" y="28">0</text>
+    <text class="value" x="60" y="28">1</text>
+    <text class="value" x="100" y="28">0</text>
+    <text class="value" x="140" y="28">0</text>
+    <text class="value" x="20" y="68">0</text>
+    <text class="value" x="60" y="68">0</text>
+    <text class="value" x="100" y="68">4</text>
+    <text class="value" x="140" y="68">0</text>
+    <text class="value" x="20" y="108">7</text>
+    <text class="value" x="60" y="108">0</text>
+    <text class="value" x="100" y="108">0</text>
+    <text class="value" x="140" y="108">0</text>
+    <text class="value" x="20" y="148">0</text>
+    <text class="value" x="60" y="148">0</text>
+    <text class="value" x="100" y="148">0</text>
+    <text class="value" x="140" y="148">10</text>
+  </g>
+  <text class="note" x="126" y="478">Return each maximum<tspan x="126" dy="21">to its saved position.</tspan></text>
+  <text class="heading" x="376" y="281">Bilinear interpolation</text>
+  <g id="bilinear" transform="translate(296 295)">
+    <rect x="0" y="0" width="40" height="40" fill="#e8f3fa"/>
+    <rect x="40" y="0" width="40" height="40" fill="#dfeff7"/>
+    <rect x="80" y="0" width="40" height="40" fill="#d7eaf5"/>
+    <rect x="120" y="0" width="40" height="40" fill="#cde5f2"/>
+    <rect x="0" y="40" width="40" height="40" fill="#d7eaf5"/>
+    <rect x="40" y="40" width="40" height="40" fill="#cde5f2"/>
+    <rect x="80" y="40" width="40" height="40" fill="#c4e1f0"/>
+    <rect x="120" y="40" width="40" height="40" fill="#baddEE"/>
+    <rect x="0" y="80" width="40" height="40" fill="#c4e1f0"/>
+    <rect x="40" y="80" width="40" height="40" fill="#baddEE"/>
+    <rect x="80" y="80" width="40" height="40" fill="#b1d8eb"/>
+    <rect x="120" y="80" width="40" height="40" fill="#a6d2e9"/>
+    <rect x="0" y="120" width="40" height="40" fill="#b1d8eb"/>
+    <rect x="40" y="120" width="40" height="40" fill="#a6d2e9"/>
+    <rect x="80" y="120" width="40" height="40" fill="#9bcee6"/>
+    <rect x="120" y="120" width="40" height="40" fill="#90c8e3"/>
+    <path class="grid" d="M40 0v160 M0 40h160 M80 0v160 M0 80h160 M120 0v160 M0 120h160"/>
+    <rect class="window" width="160" height="160"/>
+    <rect x="41.5" y="1.5" width="37" height="37" fill="none" stroke="#9b4225" stroke-width="3"/>
+    <text class="value" x="20" y="28">1</text>
+    <text class="value" x="60" y="28">2</text>
+    <text class="value" x="100" y="28">3</text>
+    <text class="value" x="140" y="28">4</text>
+    <text class="value" x="20" y="68">3</text>
+    <text class="value" x="60" y="68">4</text>
+    <text class="value" x="100" y="68">5</text>
+    <text class="value" x="140" y="68">6</text>
+    <text class="value" x="20" y="108">5</text>
+    <text class="value" x="60" y="108">6</text>
+    <text class="value" x="100" y="108">7</text>
+    <text class="value" x="140" y="108">8</text>
+    <text class="value" x="20" y="148">7</text>
+    <text class="value" x="60" y="148">8</text>
+    <text class="value" x="100" y="148">9</text>
+    <text class="value" x="140" y="148">10</text>
+  </g>
+  <text class="note" x="376" y="478">One third of the way<tspan x="376" dy="21">from 1 to 4 gives 2.</tspan></text>
+</svg>

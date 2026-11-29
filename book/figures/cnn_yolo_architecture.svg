@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="294" viewBox="0 0 560 294"
+     role="img" aria-labelledby="title desc">
+  <title id="title">From one RGB image to the original YOLO prediction tensor</title>
+  <desc id="desc">A 448 by 448 RGB image passes through 24 convolutional layers and two
+    fully connected layers. The output has seven rows and seven columns. Each cell has
+    five values for box A, five for box B, and twenty class probabilities shared by both boxes.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#475565"/>
+    </marker>
+  </defs>
+  <rect width="560" height="294" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#203747" text-anchor="middle">
+    <g font-size="18" font-weight="bold">
+      <text x="58" y="22">RGB image</text>
+      <text x="498" y="22">Output grid</text>
+    </g>
+    <!-- The street and car use the same 140-unit coordinates as the detection figure. -->
+    <g transform="translate(12 35) scale(.65)">
+      <rect width="140" height="140" fill="#e9f3f7"/>
+      <path d="M0 64V48H17V55H26V35H46V63H56V45H76V53H91V32H113V60H126V48H140V84H0Z" fill="#c7d9e1"/>
+      <path d="M0 75H140V81H0Z" fill="#92a8b5"/>
+      <path d="M0 81H140V140H0Z" fill="#b8c3c9"/>
+      <path d="M0 118H140" stroke="#f8f8f7" stroke-width="3" stroke-dasharray="17 12"/>
+      <path d="M33 91Q33 87 38 86L46 84 53 76H73L81 84 93 86Q99 88 99 94V98H33Z"
+            fill="#efb078" stroke="#475565" stroke-width="1.6"/>
+      <path d="M48 84 54 78H61V84ZM64 78H72L78 84H64Z" fill="#eaf5f8"/>
+      <g fill="#354754"><circle cx="45" cy="98" r="5"/><circle cx="86" cy="98" r="5"/></g>
+      <rect width="140" height="140" fill="none" stroke="#8195a1" stroke-width="1.6"/>
+    </g>
+    <g stroke="#475565" stroke-width="1.8" fill="none" marker-end="url(#arrow)">
+      <path d="M108 81h23"/><path d="M278 81h16"/><path d="M433 81h14"/>
+    </g>
+    <g fill="#edf4f7" stroke="#7998aa" stroke-width="1.3">
+      <rect x="137" y="41" width="137" height="80" rx="4"/>
+      <rect x="299" y="41" width="130" height="80" rx="4"/>
+    </g>
+    <g font-size="17">
+      <text x="205.5" y="68" font-size="23" font-weight="bold">24</text>
+      <text x="205.5" y="90">convolutional</text><text x="205.5" y="110">layers</text>
+      <text x="364" y="68" font-size="23" font-weight="bold">2</text>
+      <text x="364" y="90">fully connected</text><text x="364" y="110">layers</text>
+    </g>
+    <g transform="translate(453 35)">
+      <rect width="91" height="91" fill="#f2f6f8" stroke="#708798" stroke-width="1.4"/>
+      <path d="M13 0v91M26 0v91M39 0v91M52 0v91M65 0v91M78 0v91
+               M0 13h91M0 26h91M0 39h91M0 52h91M0 65h91M0 78h91"
+            fill="none" stroke="#b2c3cd" stroke-width="1"/>
+      <rect x="39" y="52" width="13" height="13" fill="#0076c2" stroke="#184e70" stroke-width="1.4"/>
+    </g>
+    <g font-size="17">
+      <text x="58" y="149">448 × 448</text><text x="498" y="149">7 × 7 × 30</text>
+    </g>
+    <path d="M12 168H548" stroke="#bbc9d1"/>
+    <rect x="12" y="182" width="13" height="13" fill="#0076c2" stroke="#184e70" stroke-width="1.4"/>
+    <text x="35" y="195" text-anchor="start" font-size="18" font-weight="bold">The 30 values in one cell</text>
+    <g stroke-width="1.3">
+      <rect x="12" y="206" width="129" height="78" fill="#e7f2f8" stroke="#5595b8"/>
+      <rect x="147" y="206" width="129" height="78" fill="#e7f2f8" stroke="#5595b8"/>
+      <rect x="282" y="206" width="266" height="78" fill="#f4edf4" stroke="#b59bbb"/>
+    </g>
+    <g font-size="17">
+      <g font-weight="bold">
+        <text x="76.5" y="229">5 for box A</text><text x="211.5" y="229">5 for box B</text>
+        <text x="415" y="229">20 class probabilities</text>
+      </g>
+      <text x="76.5" y="252" font-style="italic">x, y, w, h</text>
+      <text x="211.5" y="252" font-style="italic">x, y, w, h</text>
+      <text x="76.5" y="274">and confidence</text><text x="211.5" y="274">and confidence</text>
+      <text x="415" y="258">shared by A and B</text>
+    </g>
+  </g>
+</svg>

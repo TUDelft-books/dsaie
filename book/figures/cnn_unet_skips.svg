@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="353" viewBox="0 0 544 353"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The two skip connections in a small padded U-Net</title>
+  <desc id="desc">A 32 by 32 RGB patch enters the encoder. Convolutions and pooling
+    produce 16 channels at 32 by 32, 32 at 16 by 16 and 64 at the 8 by 8 bottleneck.
+    At 16 by 16, the decoder joins 32 upsampled channels to 32 encoder channels,
+    giving 64 channels. After convolution, the decoder upsamples to 16 channels at
+    32 by 32 and joins 16 more from the encoder. The output head produces three
+    class scores per pixel.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8 2 4Z" fill="#425565"/>
+    </marker>
+    <marker id="skip-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8 2 4Z" fill="#0076a2"/>
+    </marker>
+    <linearGradient id="joined">
+      <stop offset="50%" stop-color="#d8eaf2"/>
+      <stop offset="50%" stop-color="#e8daeb"/>
+    </linearGradient>
+  </defs>
+  <rect width="544" height="353" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#203442">
+    <g text-anchor="middle" font-size="20" font-weight="bold">
+      <text x="86" y="24">Encoder</text><text x="458" y="24">Decoder</text>
+    </g>
+    <g text-anchor="middle" font-size="18">
+      <text x="86" y="53">32 × 32 RGB</text>
+      <text x="458" y="53">32 × 32 × 3 scores</text>
+    </g>
+    <!-- The solid route follows the encoder down and the decoder up. -->
+    <g fill="none" stroke="#425565" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M86 61v28"/>
+      <path d="M86 133v61"/>
+      <path d="M86 239v74h107"/>
+      <path d="M350 313h108v-74"/>
+      <path d="M458 194v-60"/>
+      <path d="M458 90V61"/>
+    </g>
+    <!-- Skip paths enter the matching decoder level from the side. -->
+    <g fill="none" stroke="#0076a2" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#skip-arrow)">
+      <path d="M165 112h211"/><path d="M165 216h211"/>
+    </g>
+    <g font-size="16" fill="#354b59">
+      <text x="97" y="80">Convolve</text>
+      <text x="97" y="169">Pool, convolve</text>
+      <text x="97" y="271">Pool, convolve</text>
+      <g text-anchor="end">
+        <text x="445" y="81">Convolve, score</text>
+        <text x="445" y="161">Convolve, then upsample</text>
+        <text x="445" y="181">to 16 channels</text>
+        <text x="445" y="268">Upsample to</text>
+        <text x="445" y="288">32 channels</text>
+      </g>
+    </g>
+    <g text-anchor="middle" font-size="17" fill="#005f86">
+      <text x="271" y="102">16 skip channels</text>
+      <text x="271" y="206">32 skip channels</text>
+    </g>
+    <g stroke-width="1.5">
+      <g fill="#d8eaf2" stroke="#58849a">
+        <rect x="10" y="92" width="152" height="39" rx="4"/>
+        <rect x="10" y="197" width="152" height="39" rx="4"/>
+        <rect x="197" y="294" width="150" height="39" rx="4"/>
+      </g>
+      <g fill="url(#joined)" stroke="#796781">
+        <rect x="382" y="92" width="152" height="39" rx="4"/>
+        <rect x="382" y="197" width="152" height="39" rx="4"/>
+      </g>
+    </g>
+    <g text-anchor="middle" font-size="19" font-weight="bold">
+      <text x="86" y="118">32 × 32 × 16</text><text x="458" y="118">32 × 32 × 32</text>
+      <text x="86" y="223">16 × 16 × 32</text><text x="458" y="223">16 × 16 × 64</text>
+      <text x="272" y="320">8 × 8 × 64</text>
+    </g>
+    <text x="272" y="285" text-anchor="middle" font-size="17">Bottleneck</text>
+  </g>
+</svg>

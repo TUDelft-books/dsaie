@@ -1,134 +1,146 @@
 # CNNs Beyond Image Classification
 
-## Summary
+## Introduction
 
-The lecture will begin with a brief overview of **object detection** and **semantic segmentation**. We will do so by describing specific architectures designed for these tasks. **YOLO** (You Only Look Once) will be introduced as an efficient and effective model for real-time object detection. In contrast, **UNet** will be presented as a powerful architecture for semantic segmentation, providing good performance when more detailed spatial understanding is needed. The lecture will further explore the versatility of UNet by introducing its application in image-to-image "transformation," where one image is transformed into another. This segment will emphasize how CNN architectures can be adept at handling tasks involving the generation of a regular grid from another image, showcasing the broader applicability of these models and leading to the following *Workshop*.
+Image classification assigns labels to an image as a whole. Many applications also require spatial information: the location of individual objects, the boundaries between regions, or the value of a physical quantity at each point on a grid. CNNs can make these predictions by combining a feature extractor with an **output head**, the final layers that produce the predictions required by the task. Building on the [image classification lecture](cnn.md), we will examine object detection, semantic segmentation and prediction of continuous spatial fields.
+
+**Resources**
+
+- Simon J. D. Prince, *Understanding Deep Learning* (MIT Press, 2023), sections 10.5.2, 10.5.3 and the discussion of U-Net in section 11.5.3. [Book website](https://udlbook.github.io/udlbook/)
 
 ## Object Detection
 
-Object detection is the field that deals with **detecting and identyfing objects** in images using **bounding boxes**. Therefore, we can see object detection as a dual-task:
-1. **Regression**: Detect the object by predicting the coordinates (x, y) of the top-left corner of the object, together with the height and width of the object.
-2. **Classification**: Identify the detected object.
+To identify individual objects in an image, a model must predict both their classes and their locations. **Object detection** combines these tasks: classification assigns a class label, and localisation estimates a **bounding box**, a rectangle enclosing the object. Predicting the box coordinates is a regression task. Each detection consists of a bounding box, a class label and a score used to rank or filter predictions. Several detections can have the same class label, and their boxes may overlap.
 
 ```{figure} ../figures/object_detection.svg
-:scale: 60%
 :name: object_detection
+:alt: Object detections on the Beatles' Abbey Road album cover, with boxes labelled person around the band members and car around vehicles in the background.
 
-Output of an object detection model. Each identified object is surrounded by a bounding box together with its confidence score and its classification. https://github.com/Deci-AI/super-gradients/blob/master/YOLONAS.md.
+Object detection applied to the Beatles' *Abbey Road* album cover. Each bounding box is annotated with a predicted class and score. Image from the [Deci YOLO-NAS example](https://github.com/Deci-AI/super-gradients/blob/master/YOLONAS.md).
 ```
 
 ## YOLO (You Only Look Once)
 
-Unlike traditional methods that separate the detection and classification tasks, YOLO treats object detection as a **single regression problem**, analyzing the entire image in one pass to predict bounding boxes and class probabilities simultaneously. This leads to significantly **faster processing speeds**, making it suitable for applications that require real-time detection, such as autonomous driving and surveillance.
+**YOLO** predicts bounding boxes and class probabilities for an entire image in a single forward pass. This avoids running a separate classifier on each candidate region and makes detection efficient. The network produces a fixed number of candidate boxes; post-processing filters these into a variable number of detections.
 
-In terms of architecture, YOLO is composed of **24 convolutional layers**, with varying number of channels, as illustrated in {numref}`YOLO_architecture`. Yet, we see a rather interesting aspect: the **output is a tensor**, rather than a scalar. We will see next why is that the case.
+Here we study the original YOLO architecture, which uses 24 convolutional layers for feature extraction and two fully connected layers for the detection head ({numref}`YOLO_architecture`). Its feature extractor was adapted from a network pretrained on ImageNet, then trained for detection {cite:p}`beyond-redmon2016yolo`.
 
-```{figure} ../figures/copyrighted/YOLO_architecture.svg
-:scale: 50%
+### Predictions on a grid
+
+The model divides the image into an $S\times S$ grid. The cell containing the centre of an object's bounding box is responsible for detecting that object. The predicted box can extend beyond the cell boundaries: the grid organises the predictions, while the network uses features from the whole image.
+
+```{figure} ../figures/cnn_yolo_architecture.svg
 :name: YOLO_architecture
+:alt: A 448 by 448 RGB image passes through 24 convolutional layers and two fully connected layers. Each of 49 grid cells has two sets of five box values and one set of 20 class probabilities.
 
-Architecture of YOLO: 24 convolutional layers followed by 2 fully connected layers. Redmon, Joseph, et al. "You only look once: Unified, real-time object detection." Proceedings of the IEEE conference on computer vision and pattern recognition. 2016:
+The original YOLO architecture and its output tensor. Each grid cell has two box predictions, each with five values, and a shared set of 20 class probabilities.
 ```
 
-We will list below the main flow of YOLO, illustrated in {numref}`YOLO_example` (based on the observations from Redmon, Joseph, et al. "You only look once: Unified, real-time object detection." Proceedings of the IEEE conference on computer vision and pattern recognition. 2016).
-1. The input **image is divided into an $\mathbf{S \times S}$ grid**. If the center of an object falls within a grid cell, that cell is assigned the responsibility of detecting the object.
+Each cell predicts $B$ candidate boxes. A box is represented by five values: its centre coordinates $(x,y)$, width $w$, height $h$ and **box confidence**. The centre coordinates are offsets from the cell's top-left corner, normalised by the cell width and height. The box width and height are normalised by the dimensions of the whole image. Box confidence combines estimated object presence with localisation accuracy; we define it more precisely below.
 
-2. Each grid cell predicts $\mathcal{B}$ **bounding boxes** along with **confidence scores** for these boxes. These confidence scores indicate the model's certainty that the box contains an object and its accuracy regarding the box's predictions. **Each bounding box consists of five predictions**: $ x $, $ y $, $ w $, $ h $, and *confidence*. The $ (x, y) $ coordinates signify the center of the box in relation to the grid cell's dimensions. The width $ w $ and height $ h $ are predicted relative to the entire image. Lastly, the confidence prediction represents the Intersection Over Union (IOU) between the predicted box and any corresponding ground truth box, combined with class probabilities for each bounding box.
+For a task with $C$ classes, each cell also predicts $C$ class probabilities, conditional on an object being present. These probabilities are shared by all $B$ boxes in that cell. There are therefore $5B+C$ values per cell, giving an output tensor of shape
 
-3. The system **predicts the most likely class at each cell** in the grid.
-
-4. After getting all the data, the system filters out low-confidence predictions with a threshold to reduct FP (False-Positives). Moreover, overlapping bounding boxes are pruned, keeping the highest confidence predictions.
-
-5. This results in an output tensor of dimension:
 ```{math}
 :label: YOLO_output_tensor
-S \times S \times (\mathcal{B} \times 5 + C),
-```
-where $S$ is the length of the grid, $\mathcal{B}$ represents the number of bounding boxes for each cell, $5$ is the number of outputs per bounding box (*(x, y) coordinates, width, height and confidence*) and $C$ represents the number of classes.
-
-```{admonition} Output tensor in our example
-:class: tip
-
-Recall {numref}`YOLO_architecture`. We see that the output tensor is of shape $7 \times 7 \times (2 \times 5 + 20) = 7 \times 7 \times 30$, since:
-- $S = 7$
-- $\mathcal{B} = 2$
-- $C$ = 20.
+S \times S \times (5B+C).
 ```
 
-```{figure} ../figures/copyrighted/YOLO_example.svg
-:scale: 60%
+For the original model's 20-class detection task, $S=7$ and $B=2$. Its $7\times7\times30$ output tensor contains 98 candidate boxes, together with the class probabilities needed to score them.
+
+### Confidence scores and post-processing
+
+The **intersection over union** (IoU) measures how closely two bounding boxes overlap:
+
+```{math}
+\operatorname{IoU} = \frac{\text{area shared by both boxes}}{\text{area covered by either box}}.
+```
+
+IoU ranges from 0 for non-overlapping boxes to 1 for identical boxes. During training, it compares a predicted box with a **ground-truth box**, the reference box supplied in the training annotations. Within the responsible grid cell, the box predictor with the highest IoU is assigned to the object, and its confidence target is that IoU. Predictors not assigned an object have a confidence target of zero. At inference, the network estimates confidence from the image without access to ground-truth boxes.
+
+For each candidate box, multiplying its confidence by the cell's conditional probability for a class gives a **class-specific detection score**. This score combines evidence for the class with the estimated quality of the box.
+
+Post-processing first removes predictions whose class scores fall below a chosen threshold. Several remaining boxes may describe the same object. **Non-maximum suppression** (NMS) reduces these duplicate detections: for each class, it keeps the highest-scoring box and removes other boxes whose IoU with it exceeds an overlap threshold. The procedure repeats with the remaining boxes. Here IoU compares two predictions, rather than a prediction and a ground-truth box.
+
+```{figure} ../figures/cnn_yolo_detections.svg
 :name: YOLO_example
+:alt: A car's centre marks its grid cell. Two overlapping boxes receive car scores of 0.72 and 0.54. Only the box scoring 0.72 appears in the final detection.
 
-The flow of YOLO. Redmon, Joseph, et al. "You only look once: Unified, real-time object detection." Proceedings of the IEEE conference on computer vision and pattern recognition. 2016.
+Filtering candidate detections. Both boxes pass a class-score threshold of 0.50. Their IoU of 0.75 exceeds an NMS overlap threshold of 0.60, so only the higher-scoring box is retained.
 ```
 
 ## Semantic Segmentation
 
-Semantic segmentation is a task that involves **classifying** each **pixel** in an image into **predefined categories** or **classes**. Unlike traditional image classification, which assigns a single label to an entire image, semantic segmentation provides a detailed understanding of the scene by labeling every pixel based on the object it belongs to. The output is typically a segmentation map where each pixel represents the class label corresponding to that part of the image.
+Tasks such as mapping land cover or delineating flooded areas require predictions that follow the boundaries of regions. **Semantic segmentation** assigns a class label to every pixel, producing a **segmentation mask**. Pixels belonging to different objects of the same class receive the same label. Distinguishing individual objects within a class is a separate task, called **instance segmentation**.
 
-### Semantic Segmentation with Encoder-Decoder
+(semantic-segmentation-with-encoder-decoder)=
+### Semantic segmentation with an encoder and decoder
 
-One of the early networks for semantic segmentation follows a similar structure to an encoder-decoder in the way that the first part of the network, the *encoder*, downsamples the data, while the second part upsamples the data, called the *decoder*, as illustrated in {numref}`semantic_segmentation_archi`.
+Classifying a pixel requires information about its surroundings. An **encoder** extracts features through successive convolutional blocks, using pooling or strided convolutions to reduce their spatial resolution. Deeper features have larger receptive fields and capture context over broader regions of the image. Downsampling makes these representations more compact, but reduces the spatial detail available for locating boundaries.
 
-```{figure} ../figures/copyrighted/semantic_segmentation_archi.svg
-:scale: 60%
+A **decoder** progressively increases the resolution of the feature maps through upsampling and applies convolutions to combine and refine the features. It produces a prediction at each location on the output grid. In {numref}`semantic_segmentation_archi`, the encoder reduces a $32\times32$ input to an $8\times8$ representation, and the decoder restores the original grid dimensions. The encoder and decoder are trained together using images and their labelled segmentation masks.
+
+```{figure} ../figures/cnn_segmentation_decoder.svg
 :name: semantic_segmentation_archi
+:alt: A street patch passes through grids of width 32, 16 and 8, then back to 16 and 32. Class scores at a marked location select road in the output mask.
 
-A proposed architecture for a semantic segmentation network. Adapted from Prince, S.J., 2023. Understanding Deep Learning. MIT PRESS.
+An encoder–decoder for semantic segmentation. The encoder reduces spatial resolution to extract contextual features; the decoder upsamples these features to produce class scores at the input resolution.
 ```
 
-The first part of the network, is responsible for encoding the input image into a feature-rich, compact representation (known as the **latent space**). It **reduces the spatial dimensions** of the input image while **increasing the depth** through convolutions and pooling. Moreover, it **extracts and compresses the features**, capturing the context of the image.
+At the output, a $1\times1$ convolution maps the decoder features to one score, or **logit**, per class at each pixel. For an image of height $H$ and width $W$ with $C$ mutually exclusive classes, the score tensor has shape $H\times W\times C$. A softmax over the class dimension converts these logits to class probabilities. Selecting the highest-scoring class at each pixel produces an $H\times W$ mask of class indices. During training, cross-entropy measures the error against the reference class at each pixel.
 
-The decoder, also called the "expensive path", reconstructs the output from the latent space. Yet, it makes use of **upsampling** (discussed next) to match the original image size.
+### Upsampling
 
-## Upsampling
+**Upsampling** increases the height and width of a feature map. It supplies values on a finer grid so that subsequent layers can make predictions at a higher spatial resolution. Common methods include:
 
-It's a technique used to **increase the spatial dimensions of feature maps**, enabling the reconstruction of output images or grids from lower-resolution inputs. There exist several methods for upsampling, including:
-- Simple duplication of pixel values, which doubles the size by repeating each input multiple times.
-- **Max unpooling**: reverses the max pooling operation by placing the maximum values back into their original positions in the output, while filling other positions with zeros to retain spatial information.
-- **Bilinear Interpolation**: estimates new pixel values by weighing contributions from neighboring pixels based on their distances, resulting in smoother and more refined upscaled images.
+- **Nearest-neighbour upsampling:** assigns each output position the value of the nearest input sample. Doubling both dimensions repeats each value in a $2\times2$ block.
+- **Max unpooling:** places each pooled value back at the position recorded by a corresponding max pooling layer and fills the other positions with zeros. It requires the saved pooling indices and cannot recover the values discarded during pooling.
+- **Bilinear interpolation:** computes output values as weighted averages of neighbouring samples along both spatial axes. The weights depend on the output position relative to the input samples.
 
-```{figure} ../figures/copyrighted/upsampling.svg
-:scale: 40%
-:name: upsampling
+```{figure} ../figures/cnn_segmentation_upsampling.svg
+:name: segmentation_upsampling
+:alt: A two-by-two map containing 1, 4, 7 and 10 expands to four-by-four maps by repetition, returning maxima to saved positions, or interpolating between the four corners.
 
-Upsampling techniques: a) duplicate each input four times, b) max unpooling and c) bilinear interpolation. Adapted from Prince, S.J., 2023. Understanding Deep Learning. MIT PRESS.
+Three ways to expand a $2\times2$ feature map to $4\times4$. Max unpooling uses the marked positions saved during pooling. The bilinear example aligns the corner sample centres of the input and output grids.
 ```
 
-## U-NET
+A **transposed convolution** with stride greater than one can also increase spatial resolution using learned weights, as shown in {numref}`transposed_conv` in the convolution and pooling lecture. Upsampling alone does not recover information lost during downsampling. Accurate boundaries also depend on the features available to the decoder, which motivates the skip connections in U-Net.
 
-The U-Net ({numref}`U-NET`) is an **encoder-decoder architecture** where the earlier representations are concatenated to the later ones. We will list below some of its important characteristics:
+## U-Net
 
-- There is a feature-rich latent space (the upsampling layer laying on the line separating the two parts of the model).
+The coarsest encoder representation, called the **bottleneck**, contains contextual features but has limited spatial resolution. Earlier encoder layers retain more detail about edges and boundaries. **U-Net** makes these earlier features available to the decoder through **skip connections** between matching spatial resolutions. Each connection concatenates encoder features with upsampled decoder features along the channel dimension. The following convolutions learn to combine spatial detail from the encoder with contextual information from the decoder {cite:p}`beyond-ronneberger2015unet`.
 
-- **Skip connections**: Transfer spatial information from *encoder* to *decoder*, preserving fine details for segmentation or image reconstruction.
-
-- **Dimension mismatch**: Original paper used valid convolutions (i.e. the spatial size decreases by $K + 1$ pixels each time a $K \times K$ convolutional layer is applied). **It can be avoided** by:
-    - Using the *same* padding in convolutions.
-    - Matching *pooling* and *upsampling* layers to reverse the dimension reduction.
-
-- It is a **Fully Convolutional Neural Network (FCN)**, so it can be ran on an image of any size.
-
-```{figure} ../figures/copyrighted/unet.svg
-:scale: 20%
+```{figure} ../figures/cnn_unet_skips.svg
 :name: U-NET
+:alt: A U-Net with two pooling steps passes encoder features across to the decoder at matching resolutions. At 16 by 16, two sets of 32 channels join to make 64.
 
-Architecture of U-Net. Ronneberger, Olaf, Philipp Fischer, and Thomas Brox. "U-net: Convolutional networks for biomedical image segmentation." Medical Image Computing and Computer-Assisted Intervention–MICCAI 2015: 18th International Conference, Munich, Germany, October 5-9, 2015, Proceedings, Part III 18. Springer International Publishing, 2015.
+A simplified U-Net with two downsampling stages. Skip connections concatenate encoder and decoder features at matching resolutions. The illustrated convolutions use padding to preserve spatial dimensions.
 ```
 
-## Takeaways
+For example, at the $16\times16$ stage in {numref}`U-NET`, the decoder has 32 channels and receives another 32 from the encoder. Concatenation produces a $16\times16\times64$ tensor: the spatial dimensions stay the same, while the numbers of channels add. The next convolution can combine all 64 input channels.
 
-- **Object Detection** identifies objects within images using bounding boxes and corresponding classifications.
+### Spatial dimensions
 
-- **Semantic Segmentation** classifies every pixel in an image, enabling a detailed understanding of the scene.
+Concatenation requires encoder and decoder features with matching heights and widths and corresponding spatial locations. The illustrated network uses padding to preserve dimensions within convolutional blocks, and its two pooling operations are matched by two upsampling operations. The original U-Net used *valid* convolutions, which reduce the feature-map dimensions. Its encoder maps therefore had to be cropped before concatenation, and its output mask covered the central part of the input image.
 
-- **YOLO** (You Only Look Once) is a fast, real-time object detection system that utilizes a single CNN for simultaneous localization and classification.
+U-Net is **fully convolutional**: it has no fully connected layers tied to a fixed input size. The same learned weights can therefore process images of different sizes, provided the pooling, upsampling and skip connections produce compatible spatial dimensions.
 
-- **Encoder-decoder networks** are frequently employed for semantic segmentation. They classify each pixel while combining context capture with precise localization for comprehensive image analysis.
+### Spatial regression: predicting flood arrival times
 
-- **U-Net** and similar encoder-decoder architectures can be applied beyond semantic segmentation, specifically whenever reconstruction of a grid from another is required.
+An encoder–decoder can also predict a continuous quantity at each grid cell. This changes the output head and training objective, while retaining the architecture for extracting and combining spatial features.
 
-## Resources
-[Slides](https://surfdrive.surf.nl/files/index.php/s/KQYkdD6UsDkUibt)
+The [flood arrival time workshop](exercises-clean/FAT_application.ipynb) uses a U-Net to predict the time elapsed between a dike breach and the arrival of floodwater at each location reached by the flood. Its inputs are three $64\times64$ maps: elevation and terrain slopes in the $x$ and $y$ directions. The simulations vary the terrain while keeping the breach location and discharge fixed.
 
-Chapter 10.5.2, 10.5.3, 11.5.3 but not the part on *Hourglass networks* {bdg-warning}`prince-udl`
+The output head produces one continuous value per grid cell, giving a $64\times64\times1$ prediction tensor. Training minimises mean squared error against simulated arrival times on a normalised scale. The predictions are converted back to hours for interpretation. This is **spatial regression**, with a continuous target at each location.
+
+## Summary
+
+Object detection predicts bounding boxes, class labels and scores for individual objects. The original YOLO produces a fixed set of candidates in a single forward pass; score thresholding and non-maximum suppression select the final detections.
+
+Semantic segmentation predicts a class at each pixel. Encoder–decoder networks combine feature extraction at coarser resolutions with upsampling to make these spatial predictions. U-Net adds skip connections that supply the decoder with detailed encoder features. Changing the output head and loss allows the same architecture to predict continuous spatial fields, such as flood arrival times.
+
+## References
+
+```{bibliography}
+:filter: docname in docnames
+:keyprefix: beyond-
+```

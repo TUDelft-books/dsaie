@@ -1,111 +1,111 @@
 [
     {
-        "question": "Which of the statements below is correct concerning the properties of translational invariance and equivariance with respect to pooling and convolution operations in neural networks?",
+        "question": "A stride-one convolution produces a feature map with a single peak on a constant background. Max pooling then takes the largest value in each non-overlapping 2 × 2 window. Ignoring effects at the image boundaries, what can happen when the input shifts horizontally by one pixel? (Select 2 answers.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "Convolution operations are translationally equivariant, meaning that if the input shifts, the output shifts in the same manner, while pooling operations contribute to translational invariance, making the network robust to small translations of the input.",
+                "answer": "The peak in the convolutional feature map moves one pixel in the same direction as the input.",
                 "correct": true,
-                "feedback": "Correct. Convolution layers are equivariant to translations, meaning they preserve the spatial shift of the input, while pooling helps the network to become invariant to small translations."
+                "feedback": "Correct. The convolution applies the same filter to the shifted patch at its new position."
             },
             {
-                "answer": "Pooling operations are translationally equivariant, allowing them to detect features regardless of their position in the input space, while convolution operations help achieve translational invariance.",
+                "answer": "If the peak crosses into the next pooling window, the pooled map keeps its peak at the original position.",
                 "correct": false,
-                "feedback": "Incorrect. Pooling operations contribute to translational invariance, not equivariance, and it's the convolution operations that are equivariant."
+                "feedback": "Incorrect. The next window now contains the peak, so the high value moves to a different entry in the pooled map."
             },
             {
-                "answer": "Both convolution and pooling operations are translationally invariant, ignoring any positional changes in the input.",
+                "answer": "The peak in the convolutional feature map stays in the same position because the filter weights are shared.",
                 "correct": false,
-                "feedback": "Incorrect. Convolution operations are not translationally invariant; they are equivariant, meaning they respond to positional changes."
+                "feedback": "Incorrect. Shared weights give the same response to the same patch at its new position."
             },
             {
-                "answer": "Pooling operations provide translational invariance, ensuring that the exact location of a feature in the input does not affect the output, whereas convolutions provide a fixed response to a feature regardless of its position.",
+                "answer": "If the peak stays within the same pooling window, the pooled map stays the same.",
                 "correct": true,
-                "feedback": "Correct. Pooling helps to achieve translational invariance by making the response of the network insensitive to small translations, whereas convolution operations respond equivariantly to the presence of features."
+                "feedback": "Correct. That window still has the same maximum, and the other windows still contain only background values."
             }
         ]
     },
     {
-        "question": "What of the following statements is correct with respect to rotational equivariance/invariance of basic CNNs?",
+        "question": "An ordinary CNN classifies an image and a rotated copy. How can the rotation affect a convolutional feature map and the final class label? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "Basic CNNs lack rotational equivariance because the convolution operation is only sensitive to the specific pattern it has learned during training, and rotating the input can change the pattern's appearance.",
+                "answer": "A filter can respond differently when a pattern rotates, so its feature map need not rotate with the image and the predicted label can change.",
                 "correct": true,
-                "feedback": "Correct. Basic CNNs are designed to detect patterns at specific orientations; when an input is rotated, the learned filters may not recognize the pattern, leading to a lack of rotational equivariance or invariance."
+                "feedback": "Correct. A filter uses the same orientation at every position. Recognising a rotated pattern can require additional learned responses."
             },
             {
-                "answer": "CNNs are rotationally equivariant by design, as the convolution filters can detect rotated versions of the same pattern.",
+                "answer": "Sharing a filter across positions ensures that rotating the image also rotates its feature map by the same angle.",
                 "correct": false,
-                "feedback": "Incorrect. Standard convolutional filters are not inherently designed to detect rotated versions of patterns unless specifically trained or augmented to do so."
+                "feedback": "Incorrect. Sharing the weights across positions does not rotate the filter when the input turns."
             },
             {
-                "answer": "While the representations learned by convolutional layers suffer from rotations, pooling layers still ensure rotational invariance, so the network can recognize objects regardless of their orientation.",
+                "answer": "Local max pooling ensures that the predicted class label stays the same for every rotation.",
                 "correct": false,
-                "feedback": "Incorrect. While pooling layers provide some level of translational invariance, they do not confer rotational invariance to the network."
+                "feedback": "Incorrect. Rotation can change the filter responses that fall within each pooling window."
             },
             {
-                "answer": "Although convolutional and pooling layers do not ensure rotational equivariance/invariance properties, the fully connected layers at the end of CNNs provide rotational invariance.",
+                "answer": "Adding a fully connected output layer ensures that the predicted class label stays the same for every rotation.",
                 "correct": false,
-                "feedback": "Incorrect. Fully connected layers do not provide rotational invariance to the network; they are used for classification based on the features extracted by previous layers."
+                "feedback": "Incorrect. A fully connected layer combines the features it receives. Its weights can give different scores to the features of a rotated image."
             }
         ]
     },
     {
-        "question": "Which of the below statements is true about using Data Augmentation in the training of deep learning models?",
+        "question": "A training set contains photos of objects in a few orientations. You add rotated versions for which the original class labels still apply. How can these examples help the classifier? (Select 2 answers.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "Data Augmentation can prevent overfitting by increasing the diversity of the training set, helping the model generalize better to unseen data.",
+                "answer": "They can reduce overfitting to the orientations that happened to appear in the original photos.",
                 "correct": true,
-                "feedback": "Correct. By expanding the dataset with variations, data augmentation reduces overfitting and improves generalization."
+                "feedback": "Correct. The classifier sees the same objects in a wider range of orientations during training."
             },
             {
-                "answer": "It simplifies the model by reducing the number of parameters needed to learn.",
+                "answer": "They build rotation equivariance into the convolution, so each filter turns with the patterns in the input.",
                 "correct": false,
-                "feedback": "Incorrect. Data augmentation does not simplify models; rather, it diversifies the training data, which can actually require the model to learn more complex patterns."
+                "feedback": "Incorrect. Augmentation changes the training data, not the convolution. Each filter keeps a fixed orientation, so the network has to learn separate responses to rotated patterns."
             },
             {
-                "answer": "Augmentation improves the accuracy of the model on the exact replicas of the training data.",
+                "answer": "They add information about new objects, much as photographing additional objects would.",
                 "correct": false,
-                "feedback": "Incorrect. The goal of data augmentation is not to improve accuracy on replicas of the training data but to enhance generalization to new, unseen data."
+                "feedback": "Incorrect. A rotated copy shows the same object, background and lighting as the original. It adds variation in orientation but no new object instances."
             },
             {
-                "answer": "It increases the amount of training data, which can be particularly beneficial when the original dataset is large.",
-                "correct": true,
-                "feedback": "Incorrect. Data augmentation is especially useful for enlarging small datasets, which helps in training more robust models."
+                "answer": "They can teach the classifier to estimate how far a new photo has been rotated.",
+                "correct": false,
+                "feedback": "Incorrect. The rotated copies keep their class labels and carry no information about the angle. Training encourages the classifier to give the same label at different orientations."
             },
             {
-                "answer": "Data Augmentation can make the model invariant or equivariant to certain transformations, improving its performance on varied data.",
+                "answer": "They can encourage the classifier to give a new photo the same label when it is rotated.",
                 "correct": true,
-                "feedback": "Correct. By introducing transformed versions of data, augmentation can teach the model to recognize invariances or equivariances related to these transformations."
+                "feedback": "Correct. Training with unchanged labels encourages consistent predictions across orientations. The learned consistency depends on the training examples and model."
             }
         ]
     },
     {
-        "question": "Which of the below statements is true about using Data Augmentation in the training of deep learning models?",
+        "question": "You are choosing augmentations for a training set with many road images and few bridge images. Which choices could worsen the class imbalance or make a training label misleading? (Select 2 answers.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "Introducing augmented data can sometimes overshadow the representation of minority classes in a dataset, exacerbating class imbalance.",
+                "answer": "Adding rotated copies only of road images gives the more common class an even larger share of the training set.",
                 "correct": true,
-                "feedback": "Correct. If data augmentation is not applied carefully across classes, it can worsen class imbalance issues."
+                "feedback": "Correct. Adding examples only to the larger class reduces the fraction of training examples that show bridges."
             },
             {
-                "answer": "Excessive or inappropriate data augmentation can distort the underlying relationship between the image and its label, leading to incorrect learning by the model.",
+                "answer": "Cropping a bridge out of an image while keeping the bridge label gives the classifier a misleading training example.",
                 "correct": true,
-                "feedback": "Correct. Overzealous or incorrectly applied data augmentation can alter images in ways that are not consistent with their labels, confusing the model."
+                "feedback": "Correct. The label now describes an object that the classifier cannot see in the crop."
             },
             {
-                "answer": "Data augmentation inevitably leads to shorter training times by providing the model with preprocessed images.",
+                "answer": "Rotating each image by 90 degrees while keeping every pixel in view makes the bridge class less frequent.",
                 "correct": false,
-                "feedback": "Incorrect. Data augmentation usually increases the size of the training set, which can lead to longer training times."
+                "feedback": "Incorrect. Applying the same augmentation once to each image preserves the relative counts of the two classes."
             },
             {
-                "answer": "Current automation techniques (like in PyTorch) force augmented data to represent real-world variations, ensuring the model learns only realistic and relevant features.",
+                "answer": "Slightly brightening a bridge image makes its bridge label misleading even when the bridge is still clearly visible.",
                 "correct": false,
-                "feedback": "Incorrect. If data augmentation is not done carefully, it can introduce features that do not correspond to realistic variations, potentially leading to poor real-world performance."
-            }   
+                "feedback": "Incorrect. The label describes the object in the image. A small change in brightness can leave that object clearly identifiable."
+            }
         ]
     }
 ]

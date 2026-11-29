@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="534" height="233" viewBox="0 0 534 233" role="img" aria-labelledby="title desc">
+  <title id="title">Selecting one detection for a car</title>
+  <desc id="desc">Three panels show the same car. A cross marks the car centre in row five,
+    column four of the seven by seven grid. Two boxes enclose the car. Box A is solid and
+    scores 0.72 for car. Box B is dashed and scores 0.54. Their intersection over union is
+    0.75. The final panel shows only the higher-scoring box A.</desc>
+  <defs>
+    <g id="street">
+      <rect width="140" height="140" fill="#e9f3f7"/>
+      <path d="M0 64V48H17V55H26V35H46V63H56V45H76V53H91V32H113V60H126V48H140V84H0Z" fill="#c7d9e1"/>
+      <path d="M0 75H140V81H0Z" fill="#92a8b5"/>
+      <path d="M0 81H140V140H0Z" fill="#b8c3c9"/>
+      <path d="M0 118H140" stroke="#f8f8f7" stroke-width="3" stroke-dasharray="17 12"/>
+      <path d="M33 91Q33 87 38 86L46 84 53 76H73L81 84 93 86Q99 88 99 94V98H33Z"
+            fill="#efb078" stroke="#475565" stroke-width="1.6"/>
+      <path d="M48 84 54 78H61V84ZM64 78H72L78 84H64Z" fill="#eaf5f8"/>
+      <g fill="#354754"><circle cx="45" cy="98" r="5"/><circle cx="86" cy="98" r="5"/></g>
+      <rect width="140" height="140" fill="none" stroke="#8195a1" stroke-width="1"/>
+    </g>
+    <rect id="box-a" x="31" y="73" width="70" height="34" fill="none" stroke="#005c92" stroke-width="2.7"/>
+    <rect id="box-b" x="41" y="73" width="70" height="34" fill="none" stroke="#8a3518"
+          stroke-width="2.7" stroke-dasharray="6 4"/>
+  </defs>
+  <rect width="534" height="233" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#203747">
+    <g font-size="18" font-weight="bold" text-anchor="middle">
+      <text x="86" y="23">Car centre</text><text x="267" y="23">Candidate boxes</text><text x="448" y="23">Detection</text>
+    </g>
+    <g transform="translate(16 35)">
+      <use xlink:href="#street"/>
+      <path d="M20 0v140M40 0v140M60 0v140M80 0v140M100 0v140M120 0v140
+               M0 20h140M0 40h140M0 60h140M0 80h140M0 100h140M0 120h140"
+            fill="none" stroke="#526a7a" stroke-width=".9"/>
+      <rect x="60" y="80" width="20" height="20" fill="none" stroke="#005c92" stroke-width="3"/>
+      <path d="M62 90h8m-4-4v8" fill="none" stroke="#fff" stroke-width="4"/>
+      <path d="M62 90h8m-4-4v8" fill="none" stroke="#182d3a" stroke-width="2"/>
+    </g>
+    <g transform="translate(197 35)">
+      <use xlink:href="#street"/><use xlink:href="#box-a"/><use xlink:href="#box-b"/>
+    </g>
+    <g transform="translate(378 35)">
+      <use xlink:href="#street"/><use xlink:href="#box-a"/>
+      <rect x="29.65" y="50" width="72" height="22" fill="#005c92"/>
+      <text x="65.65" y="66" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">car 0.72</text>
+    </g>
+    <g fill="#475565">
+      <path d="M166 103h12v-4l9 7-9 7v-4h-12Z"/>
+      <path d="M347 103h12v-4l9 7-9 7v-4h-12Z"/>
+    </g>
+    <g font-size="17" text-anchor="middle">
+      <text x="86" y="202">Row 5, column 4</text>
+      <text x="448" y="202">Keep box A</text>
+    </g>
+    <g font-size="17">
+      <path d="M205 196h23" stroke="#005c92" stroke-width="2.8"/>
+      <text x="236" y="202">A · car 0.72</text>
+      <path d="M205 220h23" stroke="#8a3518" stroke-width="2.8" stroke-dasharray="6 4"/>
+      <text x="236" y="226">B · car 0.54</text>
+    </g>
+  </g>
+</svg>

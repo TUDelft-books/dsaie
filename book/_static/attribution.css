@@ -2,3 +2,11 @@
 div.attribution > .admonition-title::after {
     content: "\f10d";
 }
+
+/* Keep the original ink and paper colours for the licensed Prince figures. */
+html[data-theme="dark"] #main-content figure img.prince-original {
+    background-color: white !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+    border-radius: 0 !important;
+}

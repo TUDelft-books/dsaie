@@ -151,11 +151,11 @@ You will find links to the slides used for each lecture.
 
 **Contents**
 
-* Lecture 4.1 - Introduction to Deep Learning ({download}`slides<https://surfdrive.surf.nl/s/3sBEZdsqdDrMP37/download>`):
+* Lecture 4.1 - Introduction to Deep Learning: <!-- ({download}`slides<https://surfdrive.surf.nl/s/3sBEZdsqdDrMP37/download>`) -->
   1. {doc}`../intro_deeplearning/introduction`
 ---
 
-* Lecture 4.2 - Convolution and Pooling ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/GXjM4zRN6NNAx9K/download>`)
+* Lecture 4.2 - Convolution and Pooling <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/GXjM4zRN6NNAx9K/download>`) -->
   1. {doc}`../cnn/convolution_and_pooling`
 ---
 
@@ -167,29 +167,29 @@ You will find links to the slides used for each lecture.
   1. {doc}`../cnn/exercises-clean/convolution_and_pooling`
 ---
 
-* Lecture 4.3 - Convolutional Neural Networks (CNNs) for Image Classification ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/Y5NiH4nFoHaZ7MQ/download>`):
-  1. {doc}`../cnn/cnn`
-  2. {doc}`../cnn/exercises-clean/classification_metrics`
+* Lecture 4.3 - Convolutional Neural Networks (CNNs) for Image Classification: <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/Y5NiH4nFoHaZ7MQ/download>`) -->
+  1. Convolutional Neural Networks (CNNs) <!-- {doc}`../cnn/cnn` -->
+  2. Classification Metrics with Scikit-Learn <!-- {doc}`../cnn/exercises-clean/classification_metrics` -->
 ---
 
 * Exercise 4.3 - CNNs for Land Use Identification (Part 1)
-  1. {doc}`../cnn/exercises-clean/landuse_cnn_part_1`
+  1. Exercise: Identify land use from aerial images using Convolutional Neural Networks - Part 1 <!-- {doc}`../cnn/exercises-clean/landuse_cnn_part_1` -->
 ---
 
-* Lecture 4.4 - Data Augmentation & Transfer Learning ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/TezGspzRCY68Woa/download>`):
-  1. {doc}`../cnn/inv_eq_augmentation`
-  2. {doc}`../cnn/resnet` 
+* Lecture 4.4 - Data Augmentation & Transfer Learning: <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/TezGspzRCY68Woa/download>`) -->
+  1. Invariance, Equivariance and Data Augmentation <!-- {doc}`../cnn/inv_eq_augmentation` -->
+  2. Residual Networks, Batch Normalization and Transfer Learning <!-- {doc}`../cnn/resnet` -->
 ---
 
 * Exercise 4.4 - CNNs for Land Use Identification (Part 2 & 3)
-  1. {doc}`../cnn/exercises-clean/data_augmentation` 
-  2. {doc}`../cnn/exercises-clean/landuse_cnn_part_2` 
-  3. {doc}`../cnn/exercises-clean/landuse_cnn_part_3`
+  1. [OPTIONAL] Data Augmentation for Computer Vision in PyTorch <!-- {doc}`../cnn/exercises-clean/data_augmentation` -->
+  2. [OPTIONAL] Exercise: Identify land use from aerial images using Convolutional Neural Networks - Part 2 <!-- {doc}`../cnn/exercises-clean/landuse_cnn_part_2` -->
+  3. Exercise: Identify land use from aerial images using Convolutional Neural Networks - Part 3 <!-- {doc}`../cnn/exercises-clean/landuse_cnn_part_3` -->
 ---
 
-* Lecture 4.5 - Residual Neural Networks & Beyond Image Classification ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/nNkYsE8sB5JfQAd/download>`):
-  1. {doc}`../cnn/resnet`
-  2. {doc}`../cnn/cnn_beyond_ic`
+* Lecture 4.5 - Residual Neural Networks & Beyond Image Classification: <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/nNkYsE8sB5JfQAd/download>`) -->
+  1. Residual Networks, Batch Normalization and Transfer Learning <!-- {doc}`../cnn/resnet` -->
+  2. CNNs Beyond Image Classification <!-- {doc}`../cnn/cnn_beyond_ic` -->
 ```
 
 ```{dropdown} Week 5 - Unsupervised Probabilistic ML
@@ -244,16 +244,16 @@ You will find links to the slides used for each lecture.
 **Contents**
 
 * Workshop - Predicting Flood Arrival Times with U-NET:
-  1. {doc}`../cnn/exercises-clean/FAT_application`
+  1. Workshop: Flood Arrival Times Estimation with Convolutional Neural Networks <!-- {doc}`../cnn/exercises-clean/FAT_application` -->
 ---
 
-* Lecture 6.1 - Physics Informed Neural Networks (PINNs) ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/iK8JDZMnzoFMw3o/download>`):
-  1. {doc}`../pidl/pinn`
+* Lecture 6.1 - Physics Informed Neural Networks (PINNs): <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/iK8JDZMnzoFMw3o/download>`) -->
+  1. Physics-Informed Neural Networks <!-- {doc}`../pidl/pinn` -->
 
 ---
 
 * Exercise 6.1 - PINNs:
-  1. {doc}`../pidl/exercises-clean/pinn`
+  1. Exercise: Physics-Informed Neural Networks (PINNs) <!-- {doc}`../pidl/exercises-clean/pinn` -->
 ```
 
 ```{dropdown} Week 7 - RNNs & Probabilistic Deep Learning 
@@ -267,30 +267,30 @@ You will find links to the slides used for each lecture.
 
 **Contents**
 
-* Lecture 7.1 - Recurrent Neural Networks (RNNs) ({download}`slides<https://surfdrive.surf.nl/s/bbmRQtK5Fp2cWFJ/download>`):
-  1. {doc}`../rnn/rnn`
+* Lecture 7.1 - Recurrent Neural Networks (RNNs): <!-- ({download}`slides<https://surfdrive.surf.nl/s/bbmRQtK5Fp2cWFJ/download>`) -->
+  1. Recurrent Neural Networks <!-- {doc}`../rnn/rnn` -->
 ---
 
 * Exercise 7.1 - Forecasting Water Demand (Part 1 and Part 2):
-  1. {doc}`../rnn/exercises-clean/waterdemand_rnn_part_1`
-  1. {doc}`../rnn/exercises-clean/waterdemand_rnn_part_2`
+  1. Drinking Water Demand Forecasting with Recurrent Neural Networks - Part 1 <!-- {doc}`../rnn/exercises-clean/waterdemand_rnn_part_1` -->
+  1. Drinking Water Demand Forecasting with Recurrent Neural Networks - Part 2 <!-- {doc}`../rnn/exercises-clean/waterdemand_rnn_part_2` -->
 ---
 
-* Lecture 7.2 - Gated RNNs: LSTMs & GRUs ({download}`slides<https://surfdrive.surf.nl/s/gN9ZTASCaDpf289/download>`):
-  1. {doc}`../rnn/lstm_gru`
+* Lecture 7.2 - Gated RNNs: LSTMs & GRUs: <!-- ({download}`slides<https://surfdrive.surf.nl/s/gN9ZTASCaDpf289/download>`) -->
+  1. Long Short-Term Memory and Gated Recurrent Units <!-- {doc}`../rnn/lstm_gru` -->
 ---
 
 * Exercise 7.2 - Forecasting Water Demand (Part 3):
-  1. {doc}`../rnn/exercises-clean/waterdemand_rnn_part_3`
+  1. Drinking Water Demand Forecasting with Recurrent Neural Networks - Part 3 <!-- {doc}`../rnn/exercises-clean/waterdemand_rnn_part_3` -->
 ---
 
-* Lecture 7.3 - Dropout Regularization and Probabilistic Deep Learning with Monte Carlo Dropout ({download}`slides<https://surfdrive.surf.nl/s/dg3xPmpB4YbLajD/download>`):
-  1. {doc}`../probdl/dropout`
-  2. {doc}`../probdl/mcd`
+* Lecture 7.3 - Dropout Regularization and Probabilistic Deep Learning with Monte Carlo Dropout: <!-- ({download}`slides<https://surfdrive.surf.nl/s/dg3xPmpB4YbLajD/download>`) -->
+  1. Dropout Regularization <!-- {doc}`../probdl/dropout` -->
+  2. Monte Carlo Dropout <!-- {doc}`../probdl/mcd` -->
 ---
 
 * Exercise 7.3 - Forecasting Water Demand (Part 4):
-  1. {doc}`../probdl/exercises-clean/waterdemand_rnn_part_4`
+  1. Drinking Water Demand Forecasting with Recurrent Neural Networks - Part 4 <!-- {doc}`../probdl/exercises-clean/waterdemand_rnn_part_4` -->
 ```
 
 ```{dropdown} Week 8 - NLPs, LLMs & Agentic AI
@@ -304,22 +304,22 @@ You will find links to the slides used for each lecture.
 
 **Contents**
 
-* Lecture 8.1 - NLP and Large Language Models (1/3){download}`slides<https://surfdrive.surf.nl/files/index.php/s/GHC6ZMtaQxGzwxD/download>`):
+* Lecture 8.1 - NLP and Large Language Models (1/3): <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/GHC6ZMtaQxGzwxD/download>`) -->
 ---
 * Exercise 8.1 - NLP Basics: Embeddings & Tokenizers
-  1. {doc}`../llm/exercises-clean/NLP_Tokenization`
-  2. {doc}`../llm/exercises-clean/NLP_Word_Embeddings`
+  1. Tokenization in Natural Language Processing (NLP) <!-- {doc}`../llm/NLP_Tokenization` -->
+  2. NLP Word Embeddings <!-- {doc}`../llm/NLP_Word_Embeddings` -->
 ---
 
-* Lecture 8.2 - NLP, Attention, Transformers and Large Language Models (2/3){download}`slides<https://surfdrive.surf.nl/files/index.php/s/cyY4RAecr4pKQp3/download>`):
+* Lecture 8.2 - NLP, Attention, Transformers and Large Language Models (2/3): <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/cyY4RAecr4pKQp3/download>`) -->
 ---
 
-* Lecture 8.3 - NLP, Attention, Transformers and Large Language Models (3/3){download}`slides<https://surfdrive.surf.nl/files/index.php/s/7aMgPHiTYkmybZY/download>`):
+* Lecture 8.3 - NLP, Attention, Transformers and Large Language Models (3/3): <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/7aMgPHiTYkmybZY/download>`) -->
 ---
 
 * Lecture 8.4 - Agentic AI:
-  1. {doc}`../llm/agent_introduction`
-  2. {doc}`../llm/agent_practical`
+  1. Introduction to AI Agents <!-- {doc}`../llm/agent_introduction` -->
+  2. Basic OpenAI Agent with Code Execution <!-- {doc}`../llm/agent_practical` -->
 ---
 
 * Exercise 8.2 - Coding and building with agents

@@ -1,6 +1,6 @@
-[    
+[
     {
-        "question": "What is the primary purpose of a convolutional layer in a convolutional neural network (CNN)?",
+        "question": "What is the primary purpose of a convolutional layer in a convolutional neural network (CNN)? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
@@ -26,153 +26,153 @@
         ]
     },
     {
-        "question": "In a CNN, how does a 'max pooling' layer work?",
+        "question": "How does a max pooling layer compute one output value from a window of a feature map? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "By summing the up all the values in the pooling window.",
+                "answer": "By summing all the values in the window.",
                 "correct": false,
                 "feedback": "Incorrect. Max pooling involves selecting the maximum value, not summing up values."
             },
             {
-                "answer": "By taking the average of all the values in the pooling window.",
+                "answer": "By taking the average of the values in the window.",
                 "correct": false,
                 "feedback": "Incorrect. This describes average pooling, not max pooling."
             },
             {
-                "answer": "By selecting the maximum value from each section of the feature map.",
+                "answer": "By selecting the largest value in the window.",
                 "correct": true,
-                "feedback": "Correct. Max pooling selects the maximum value from each section (pooling window) of the feature map."
+                "feedback": "Correct. The largest response in the window becomes the output at that position."
             },
             {
-                "answer": "By multiplying the values in the pooling window elenment-wise with a filter, and then compute the max.",
+                "answer": "By multiplying each value by a learned filter weight and taking the largest product.",
                 "correct": false,
                 "feedback": "Incorrect. Multiplying values with a filter is a characteristic of convolutional layers, not max pooling layers."
             }
         ]
     },
     {
-        "question": "What of the following is true concerning increasing the kernel size in a CNN layer (i.e., from 3x3 to 11x11)?",
+        "question": "A convolutional layer processes a 32x32 image with stride 1 and dilation 1. We replace its 3x3 kernel with an 11x11 kernel and adjust the padding to keep the output at 32x32. What changes for an output near the centre of the image? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "It results in a reduction of the receptive field of the layer.",
+                "answer": "Its receptive field becomes smaller.",
                 "correct": false,
-                "feedback": "Incorrect. Larger kernel sizes increase, not decrease, the receptive field of the layer/network."
-            },    
-            {
-                "answer": "It decreases the computational load of the network.",
-                "correct": false,
-                "feedback": "Incorrect. Larger kernels can actually increase the computational load due to more parameters to learn."
+                "feedback": "Incorrect. A wider kernel reaches farther from the centre of the window."
             },
             {
-                "answer": "It reduces the dimensionality of the output feature map more aggressively.",
+                "answer": "It takes fewer multiplications to compute.",
                 "correct": false,
-                "feedback": "Incorrect. Kernel size does not directly affect the dimensionality reduction of the output feature map; this is influenced by stride and pooling."
+                "feedback": "Incorrect. For each input channel, the layer now multiplies 121 image values by weights, up from nine."
             },
             {
-                "answer": "They are less suited to detect edges in images.",
+                "answer": "It is farther from the neighbouring output positions.",
+                "correct": false,
+                "feedback": "Incorrect. With stride 1, adjacent outputs still have window centres one pixel apart."
+            },
+            {
+                "answer": "It can depend on values from a larger patch of the image.",
                 "correct": true,
-                "feedback": "Correct. Edge-like features are best detected with smaller kernel sizes in the early layers of the network."
+                "feedback": "Correct. The new window spans eleven rows and columns around its centre, so each output can combine information from a larger area."
             }
         ]
     },
     {
-        "question": "In CNNs, how do dilation rate and stride influence the receptive field and feature map size?",
+        "question": "A layer applies a 3x3 kernel to a 9x9 image with stride 1, dilation 1 and no padding. We try two changes separately. In one trial we increase only dilation to 2. In the other we increase only stride to 2. Which statements describe the results? (Select 2 answers.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "A higher dilation rate increases the receptive field without reducing feature map size.",
+                "answer": "Increasing dilation makes each output depend on samples that span a wider patch of the image.",
                 "correct": true,
-                "feedback": "Correct. A higher dilation rate expands the receptive field without decreasing the size of the feature map."
+                "feedback": "Correct. Dilation 2 spaces the three samples in each dimension across five pixel positions."
             },
             {
-                "answer": "A larger stride leads to a more detailed feature map.",
-                "correct": false,
-                "feedback": "Incorrect. A larger stride typically reduces the resolution of the feature map, leading to less detail."
-            },
-            {
-                "answer": "Increasing stride and dilation rate always results in a better feature extraction.",
-                "correct": false,
-                "feedback": "Incorrect. The effectiveness of stride and dilation rate adjustments depends on the specific task and dataset."
-            },
-            {
-                "answer": "Both larger strides and higher dilation rates reduce the computational complexity.",
+                "answer": "Increasing stride makes the output grid smaller.",
                 "correct": true,
-                "feedback": "Correct. Larger strides reduce the size of the output feature map, and higher dilation rates cover a larger receptive field without increasing the size of the kernel, both contributing to reduced computational complexity."
+                "feedback": "Correct. Moving the window two pixels at a time gives four valid window positions along each dimension instead of seven."
+            },
+            {
+                "answer": "Increasing stride makes the window for each individual output cover a wider patch of the image.",
+                "correct": false,
+                "feedback": "Incorrect. Stride changes the distance between successive windows. Each window still covers a 3x3 patch."
+            },
+            {
+                "answer": "Increasing dilation preserves the size of the output grid.",
+                "correct": false,
+                "feedback": "Incorrect. Without padding, the wider window fits in fewer positions. The output shrinks from 7x7 to 5x5."
             }
         ]
     },
     {
-        "question": "We saw in class that 1D convolutional layers are a particular case of dense layers. What of the following is true?",
+        "question": "A dense layer takes a 1D signal and has one output for each window of three consecutive samples. Both the dense layer and the convolutional filter use zero bias. Which rules together make the dense layer apply the same three-weight filter at every position? (Select 2 answers.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "1D convolutional layers are dense layers but with fewer, repeated parameters.",
+                "answer": "Set the weights connecting each output to samples outside its window to zero.",
                 "correct": true,
-                "feedback": "Correct. 1D convolutional layers can be seen as a special case of dense layers with shared weights and fewer parameters."
+                "feedback": "Correct. Each output then depends only on the three samples in its window."
             },
             {
-                "answer": "Dense layers can be used interchangeably with 1D convolutional layers without any impact on the model's performance.",
+                "answer": "Give each output a separate set of three trainable weights inside its window.",
                 "correct": false,
-                "feedback": "Incorrect. While they are related, the two types of layers serve different purposes and are not interchangeable without impacting the model."
+                "feedback": "Incorrect. Separate sets of weights let the calculation change as the window moves."
             },
             {
-                "answer": "While 1D convolutional layers and dense layers process data in a different way, their outputs is identical.",
+                "answer": "Use the same weight for all three samples within a window.",
                 "correct": false,
-                "feedback": "Incorrect. Both the way they process data and the output generated are different."
+                "feedback": "Incorrect. A filter can weight its left, centre and right samples differently."
             },
             {
-                "answer": "1D convolutional layers, unlike dense layers, do not allow for weight sharing across different parts of the input.",
+                "answer": "Connect each output to the same three positions in the original signal.",
                 "correct": false,
-                "feedback": "Incorrect. In fact, 1D convolutional layers do allow for weight sharing, which is one of their key characteristics."
+                "feedback": "Incorrect. Successive outputs must use successive windows along the signal."
             },
             {
-                "answer": "Dense layers can be considered a generalized form of 1D convolutional layers, with global instead of local connections.",
+                "answer": "Share each of the three filter weights across windows, keeping it at the same offset in each window.",
                 "correct": true,
-                "feedback": "Correct. Dense layers can be seen as a more generalized form where each unit is connected to all units in the previous layer, unlike the local connectivity in convolutional layers."
+                "feedback": "Correct. Every output uses the same weight for the left sample, the same weight for the centre sample and the same weight for the right sample."
             }
         ]
     },
     {
-        "question": "How do we usually make up for the lack of complexity of convolutional filters which consists of only a few parameters?",
+        "question": "A convolutional layer produces one feature map. We want the same layer to produce several maps, each responding to a different pattern in the same input window. Which change makes this possible? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
                 "answer": "We train more filters in parallel to generate more output channels.",
                 "correct": true,
-                "feedback": "Correct. Using multiple filters in parallel allows the network to learn a variety of features at once, increasing the complexity of the learned representation."
+                "feedback": "Correct. Each independently trained filter can respond to a different pattern and produces its own output map."
             },
             {
                 "answer": "We increase the size of the individual filters.",
                 "correct": false,
-                "feedback": "Incorrect. While increasing filter size can capture more abstract features, it does not directly compensate for the lack of complexity due to few parameters."
+                "feedback": "Incorrect. A wider filter looks at a larger input window and still produces one map."
             },
             {
                 "answer": "We add more layers to the network.",
                 "correct": false,
-                "feedback": "Incorrect. Adding more layers increases the depth of the network, but the complexity is primarily increased by using multiple filters in parallel."
+                "feedback": "Incorrect. Adding a layer lets the network combine features at a later stage. The original layer would still produce one map."
             },
             {
                 "answer": "We use more complex activation functions.",
                 "correct": false,
-                "feedback": "Incorrect. While activation functions add non-linearity, they do not compensate for the lack of complexity in convolutional filters."
+                "feedback": "Incorrect. Changing the pointwise activation alters each response within the existing map."
             },
             {
                 "answer": "We decrease the stride of the convolutional layers.",
                 "correct": false,
-                "feedback": "Incorrect. Decreasing stride affects the size of the output feature map but does not increase the complexity of the filters."
+                "feedback": "Incorrect. A smaller stride samples the same filter at more positions within one map."
             }
         ]
     },
     {
-        "question": "Consider a 1D convolutional layer. The layer has filters with a kernel size of 3, it receives input feature maps across 3 channels and it produces 5 output feature maps. How many learnable parameters are in this convolutional layer, including the bias term(s)?",
+        "question": "A 1D convolutional layer takes 3 input channels and produces 5 output channels. Each filter spans all input channels, has kernel width 3 and uses one bias. How many learnable parameters does the layer have? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
                 "answer": "45",
                 "correct": false,
-                "feedback": "Incorrect."
+                "feedback": "Incorrect. This counts the 45 weights but leaves out the 5 biases, one for each output channel."
             },
             {
                 "answer": "50",
@@ -182,43 +182,43 @@
             {
                 "answer": "46",
                 "correct": false,
-                "feedback": "Incorrect."
+                "feedback": "Incorrect. This adds a single bias for the whole layer. Each of the 5 filters has its own bias."
             },
             {
                 "answer": "35",
                 "correct": false,
-                "feedback": "Incorrect."
+                "feedback": "Incorrect. This adds the kernel width and the input channels instead of multiplying them: 5 × (3 + 3 + 1) = 35. Each filter has 3 × 3 = 9 weights plus a bias."
             }
         ]
     },
     {
-        "question": "In a 1D convolutional neural network (CNN) with 2 hidden layers and an input sequence length of 9, what is the minimum kernel size for the convolution filters in each hidden layer to ensure that the receptive field of the last hidden layer encompasses the entire input sequence? Assume the kernel size is the same for all layers, there is no padding, and the stride is 1.",
+        "question": "A 1D CNN takes a sequence of 9 readings and applies two convolutional layers. Both use the same kernel width, stride 1, dilation 1 and no padding. What is the smallest kernel width that lets one output of the second layer depend on all 9 readings? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
                 "answer": "3",
                 "correct": false,
-                "feedback": "Incorrect. A kernel size of 3 in each of the 2 layers is insufficient to cover the entire input sequence of length 10."
+                "feedback": "Incorrect. With width 3, a second-layer output covers five of the nine readings."
             },
             {
                 "answer": "5",
                 "correct": true,
-                "feedback": "Correct. A kernel size of 5 in each of the 2 layers ensures that the last hidden layer's receptive field covers the entire input sequence."
+                "feedback": "Correct. The first layer produces five outputs, covering readings 1–5, 2–6, 3–7, 4–8 and 5–9. The second layer combines all five, so its output depends on readings 1 to 9."
             },
             {
                 "answer": "4",
                 "correct": false,
-                "feedback": "Incorrect. A kernel size of 4 in each layer is insufficient to cover the entire input sequence length."
+                "feedback": "Incorrect. With width 4, four successive first-layer windows together span seven readings."
             },
             {
                 "answer": "6",
                 "correct": false,
-                "feedback": "Incorrect. While a kernel size of 6 would cover the entire sequence, it is larger than necessary."
+                "feedback": "Incorrect. A width-6 kernel produces only four first-layer outputs, too few for a second width-6 kernel without padding."
             }
         ]
     },
     {
-        "question": "Given an input feature map of size 7x7 and a kernel of size 3x3, how much padding should be added on each side of the input feature map to obtain a 'same' convolution, where the output feature map has the same spatial dimensions as the input? Assume the stride is 1.",
+        "question": "A 3x3 filter is applied to a 7x7 feature map with stride 1 and dilation 1. How many cells of padding are needed on each side to keep the output at 7x7? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
@@ -244,7 +244,7 @@
         ]
     },
     {
-        "question": "Consider a 2D convolutional layer with a filter size of 3x3, 16 output channels, and 8 input channels. How many parameters does this layer have, including the bias term for each output channel?",
+        "question": "Consider a 2D convolutional layer with a filter size of 3x3, 16 output channels, and 8 input channels. How many parameters does this layer have, including the bias term for each output channel? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
@@ -260,13 +260,13 @@
             {
                 "answer": "144",
                 "correct": false,
-                "feedback": "Incorrect. This calculation does not account for the multiple input and output channels."
+                "feedback": "Incorrect. This count gives each of the 16 filters just nine weights. Each filter needs nine weights for each of the eight input channels, plus a bias."
             },
             {
                 "answer": "1160",
                 "correct": false,
-                "feedback": "Incorrect. This number the weights and 8 biases (e.g., one for each number of input channels)."
+                "feedback": "Incorrect. This counts the weights and adds eight biases. The layer uses one bias for each of its 16 output channels."
             }
         ]
-    }      
+    }
 ]
