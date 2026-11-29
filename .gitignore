@@ -116,3 +116,6 @@ _build/
 pyproject.toml
 
 /specs/
+
+# Windows "Mark of the Web" metadata created when copying downloaded files into WSL
+*:Zone.Identifier
