@@ -17,20 +17,28 @@ CNNs with bi-dimensional layers have a wide range of applications for gridded da
 ## Lectures
 
 - {doc}`convolution_and_pooling`
+
+<!-- Hidden until released: move these lines back into the list above to publish them
 - {doc}`cnn`
 - {doc}`inv_eq_augmentation`
 - {doc}`resnet`
 - {doc}`cnn_beyond_ic`
+-->
 
 ## Exercises
 
 - {doc}`exercises-clean/convolution_and_pooling`
+
+<!-- Hidden until released: move these lines back into the list above to publish them
 - {doc}`exercises-clean/classification_metrics`
 - {doc}`exercises-clean/landuse_cnn_part_1`
 - {doc}`exercises-clean/data_augmentation`
 - {doc}`exercises-clean/landuse_cnn_part_2`
 - {doc}`exercises-clean/landuse_cnn_part_3`
 - {doc}`exercises-clean/FAT_application`
+-->
 
+<!-- Hidden until released
 ## Quiz
 - {doc}`review`
+-->
