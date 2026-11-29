@@ -136,7 +136,7 @@ CNNs are not the only way to learn image features. A **Vision Transformer (ViT)*
 
 ```{admonition} Exam questions    
 :class: danger    
-For the exam, you should be able to explain how local filters with shared weights and successive layers let a CNN learn increasingly complex features. Relate this process to spatial and hierarchical inductive biases, explain the difference between hand-crafted and learned features, and describe how a classification head uses the final feature maps. You should understand what flattening does and how the output rule depends on the classification task. You won't need to memorize specific architectures.
+For the exam, you should be able to explain how local filters with shared weights and successive layers let a CNN learn increasingly complex features. Relate this process to spatial and hierarchical inductive biases, explain the difference between hand-crafted and learned features, and describe how a classification head uses the final feature maps. You should understand what flattening does, be able to explain what the flattened features may represent, and know how the output rule depends on the classification task. You won't need to memorize specific architectures.
 +++    
 {bdg-primary}`written-exam`    
 ```
