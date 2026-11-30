@@ -95,12 +95,12 @@ parts:
       - file: cnn/convolution_and_pooling
       - file: cnn/exercises-clean/convolution_and_pooling
       #- file: cnn/exercises/convolution_and_pooling
+      - file: cnn/cnn
+      - file: cnn/exercises-clean/classification_metrics
+      - file: cnn/exercises-clean/landuse_cnn_part_1
+      #- file: cnn/exercises/landuse_cnn_part_1
+      - file: cnn/inv_eq_augmentation
       # Hidden until released: uncomment the lines below to publish them
-      #- file: cnn/cnn
-      #- file: cnn/exercises-clean/classification_metrics
-      #- file: cnn/exercises-clean/landuse_cnn_part_1
-      ##- file: cnn/exercises/landuse_cnn_part_1
-      #- file: cnn/inv_eq_augmentation
       #- file: cnn/exercises-clean/data_augmentation
       #- file: cnn/exercises-clean/landuse_cnn_part_2
       ##- file: cnn/exercises/landuse_cnn_part_2

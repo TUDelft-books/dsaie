@@ -95,13 +95,13 @@ Feature maps at different depths of a trained CNN. Each row shows selected chann
 
 ### From feature maps to class scores
 
-The CNN in {numref}`cnn_flatten_classifier` **flattens** its final feature maps into a vector and passes it to a fully connected layer. This layer combines the activations into class scores, which are converted to probabilities using the output rule for the task.
+The CNN in {numref}`cnn_flatten_classifier` **flattens** its final feature maps into a vector and passes it to a fully connected layer. This layer combines the activations into one score per class, and these scores are converted to probabilities using the output rule for the task.
 
 ```{figure} ../figures/cnn_flatten_classifier.svg
 :name: cnn_flatten_classifier
 :alt: A grayscale image passes through convolution, ReLU and max pooling to give eight four-by-four feature maps. Flattening places their 128 activations in one vector. A fully connected layer produces three class scores.
 
-Pooling reduces each of the eight maps to four rows and four columns. Flattening arranges their 128 values in a vector for the dense (fully connected) layer.
+Pooling reduces each of the eight maps to four rows and four columns. Flattening arranges their 128 values in a vector for the dense (fully connected) layer. The example network distinguishes three classes, so the dense layer produces three scores.
 ```
 
 ```{admonition} Meaning of the "flattened" features

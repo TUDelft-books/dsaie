@@ -168,16 +168,16 @@ You will find links to the slides used for each lecture.
 ---
 
 * Lecture 4.3 - Convolutional Neural Networks (CNNs) for Image Classification: <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/Y5NiH4nFoHaZ7MQ/download>`) -->
-  1. Convolutional Neural Networks (CNNs) <!-- {doc}`../cnn/cnn` -->
-  2. Classification Metrics with Scikit-Learn <!-- {doc}`../cnn/exercises-clean/classification_metrics` -->
+  1. {doc}`../cnn/cnn`
+  2. {doc}`../cnn/exercises-clean/classification_metrics`
 ---
 
 * Exercise 4.3 - CNNs for Land Use Identification (Part 1)
-  1. Exercise: Identify land use from aerial images using Convolutional Neural Networks - Part 1 <!-- {doc}`../cnn/exercises-clean/landuse_cnn_part_1` -->
+  1. {doc}`../cnn/exercises-clean/landuse_cnn_part_1`
 ---
 
 * Lecture 4.4 - Data Augmentation & Transfer Learning: <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/TezGspzRCY68Woa/download>`) -->
-  1. Invariance, Equivariance and Data Augmentation <!-- {doc}`../cnn/inv_eq_augmentation` -->
+  1. {doc}`../cnn/inv_eq_augmentation`
   2. Residual Networks, Batch Normalization and Transfer Learning <!-- {doc}`../cnn/resnet` -->
 ---
 
