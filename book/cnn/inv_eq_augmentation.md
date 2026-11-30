@@ -134,7 +134,7 @@ Data augmentation exposes a model to changes in orientation, scale or lighting d
 
 ```{admonition} Exam questions
 :class: danger
-You do not need to memorize the formal definitions. You should be able to explain the difference between translational invariance and equivariance, and give an example of a task that needs each one. You should also be able to explain why standard CNNs are not invariant to rotation or scaling, and how data augmentation can help.
+You do not need to memorize the formal definitions. You should be able to explain the difference between translational invariance and equivariance, and why they are connected to convolution, shared weights and pooling. You should also be able to explain why standard CNNs are not invariant to rotation or scaling, and how data augmentation can help.
 
 You should be able to describe common geometric and photometric augmentations and discuss the benefits and risks of augmentation. You should also be able to explain two practical points: each transformation must keep the label valid, and augmentation adds computational cost.
 +++
