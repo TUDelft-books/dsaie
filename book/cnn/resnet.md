@@ -247,6 +247,7 @@ We saw that ResNet reduces the number of channels in very deep networks by apply
 - **Channel-wise Feature Integration**: Combines features across channels for enhanced feature representation.
 - **Efficient Network Depth Increase**: Adds depth with minimal computational cost, improving learning capacity.
 
+(resnet-transfer-learning)=
 ## Transfer Learning
 
 Suppose we want to train an image classifier but have only a few labelled examples of each class. A network trained on a large image collection has already learned to detect edges, textures and shapes. **Transfer learning** lets us reuse those features. We load the pretrained **feature extractor** and replace its original **classification head** with a new one. The new head takes the same features as input and produces one score for each of our target classes.

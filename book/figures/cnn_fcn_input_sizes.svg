@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="452" viewBox="0 0 1100 452" role="img" aria-labelledby="title desc">
+  <title id="title">A fully convolutional U-Net processes images of different sizes</title>
+  <desc id="desc">The same two-level U-Net is applied to a 64 by 64 image and to a 128 by 96 image. Each feature map is drawn in proportion to its height and width, and identical coloured kernels in both networks indicate shared weights. The small image gives maps of 32 by 32 and 16 by 16 and a 64 by 64 mask; the large image gives 64 by 48 and 32 by 24 maps and a 128 by 96 mask. Below, a fully connected layer trained on the flattened 16 by 16 bottleneck expects 256 times C inputs, so the 32 by 24 bottleneck of the larger image, with 768 times C values, does not fit.</desc>
+  <line x1="104.8" y1="54.0" x2="303.8" y2="54.0" stroke="#9AA5B1" stroke-width="2.5"/><polygon points="312.8,54.0 303.8,59.0 303.8,49.0" fill="#9AA5B1"/>
+  <line x1="173.2" y1="114.4" x2="235.4" y2="114.4" stroke="#9AA5B1" stroke-width="2.5"/><polygon points="244.4,114.4 235.4,119.4 235.4,109.5" fill="#9AA5B1"/>
+  <rect x="29.0" y="49.0" width="76.8" height="76.8" fill="#FFFFFF" stroke="#00A6D6" stroke-width="1.5"/>
+  <rect x="24.0" y="44.0" width="76.8" height="76.8" fill="#E7F6FB" stroke="#00A6D6" stroke-width="2"/>
+  <rect x="51.9" y="132.8" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="51.9" y="139.8" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="51.9" y="146.8" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="58.9" y="132.8" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="58.9" y="139.8" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="58.9" y="146.8" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="65.9" y="132.8" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="65.9" y="139.8" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="65.9" y="146.8" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="64.4" y="174.8" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" fill="#5E6B78" text-anchor="middle">64 × 64</text>
+  <rect x="135.8" y="109.4" width="38.4" height="38.4" fill="#FFFFFF" stroke="#00A6D6" stroke-width="1.5"/>
+  <rect x="130.8" y="104.4" width="38.4" height="38.4" fill="#E7F6FB" stroke="#00A6D6" stroke-width="2"/>
+  <rect x="139.5" y="154.8" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="139.5" y="161.8" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="139.5" y="168.8" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="146.5" y="154.8" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="146.5" y="161.8" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="146.5" y="168.8" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="153.5" y="154.8" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="153.5" y="161.8" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="153.5" y="168.8" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="152.0" y="196.8" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" fill="#5E6B78" text-anchor="middle">32 × 32</text>
+  <rect x="204.2" y="150.6" width="19.2" height="19.2" fill="#FFFFFF" stroke="#00A6D6" stroke-width="1.5"/>
+  <rect x="199.2" y="145.6" width="19.2" height="19.2" fill="#D6EEF6" stroke="#00A6D6" stroke-width="2"/>
+  <rect x="198.3" y="176.8" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="198.3" y="183.8" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="198.3" y="190.8" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="205.3" y="176.8" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="205.3" y="183.8" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="205.3" y="190.8" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="212.3" y="176.8" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="212.3" y="183.8" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="212.3" y="190.8" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="210.8" y="218.8" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" fill="#5E6B78" text-anchor="middle">16 × 16</text>
+  <rect x="253.4" y="109.4" width="38.4" height="38.4" fill="#FFFFFF" stroke="#6F1D77" stroke-width="1.5"/>
+  <rect x="248.4" y="104.4" width="38.4" height="38.4" fill="#F3E8F5" stroke="#6F1D77" stroke-width="2"/>
+  <rect x="257.1" y="154.8" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="257.1" y="161.8" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="257.1" y="168.8" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="264.1" y="154.8" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="264.1" y="161.8" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="264.1" y="168.8" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="271.1" y="154.8" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="271.1" y="161.8" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="271.1" y="168.8" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="269.6" y="196.8" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" fill="#5E6B78" text-anchor="middle">32 × 32</text>
+  <rect x="321.8" y="49.0" width="76.8" height="76.8" fill="#FFFFFF" stroke="#6F1D77" stroke-width="1.5"/>
+  <rect x="316.8" y="44.0" width="76.8" height="76.8" fill="#F3E8F5" stroke="#6F1D77" stroke-width="2"/>
+  <rect x="344.7" y="132.8" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="344.7" y="139.8" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="344.7" y="146.8" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="351.7" y="132.8" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="351.7" y="139.8" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="351.7" y="146.8" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="358.7" y="132.8" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="358.7" y="139.8" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="358.7" y="146.8" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="357.2" y="174.8" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" fill="#5E6B78" text-anchor="middle">64 × 64</text>
+  <line x1="106.8" y1="123.6" x2="115.8" y2="123.6" stroke="#C3312F" stroke-width="2.5"/><polygon points="124.8,123.6 115.8,128.6 115.8,118.7" fill="#C3312F"/>
+  <line x1="175.2" y1="155.2" x2="184.2" y2="155.2" stroke="#C3312F" stroke-width="2.5"/><polygon points="193.2,155.2 184.2,160.2 184.2,150.3" fill="#C3312F"/>
+  <line x1="224.4" y1="155.2" x2="233.4" y2="155.2" stroke="#009B77" stroke-width="2.5"/><polygon points="242.4,155.2 233.4,160.2 233.4,150.3" fill="#009B77"/>
+  <line x1="292.8" y1="123.6" x2="301.8" y2="123.6" stroke="#009B77" stroke-width="2.5"/><polygon points="310.8,123.6 301.8,128.6 301.8,118.7" fill="#009B77"/>
+  <text x="24.0" y="30.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1F2A36" text-anchor="start">Input 64 × 64</text>
+  <text x="393.6" y="30.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1F2A36" text-anchor="end">Mask 64 × 64</text>
+  <line x1="609.6" y1="54.0" x2="904.6" y2="54.0" stroke="#9AA5B1" stroke-width="2.5"/><polygon points="913.6,54.0 904.6,59.0 904.6,49.0" fill="#9AA5B1"/>
+  <line x1="716.4" y1="133.6" x2="797.8" y2="133.6" stroke="#9AA5B1" stroke-width="2.5"/><polygon points="806.8,133.6 797.8,138.5 797.8,128.7" fill="#9AA5B1"/>
+  <rect x="457.0" y="49.0" width="153.6" height="115.2" fill="#FFFFFF" stroke="#00A6D6" stroke-width="1.5"/>
+  <rect x="452.0" y="44.0" width="153.6" height="115.2" fill="#E7F6FB" stroke="#00A6D6" stroke-width="2"/>
+  <rect x="518.3" y="171.2" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="518.3" y="178.2" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="518.3" y="185.2" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="525.3" y="171.2" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="525.3" y="178.2" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="525.3" y="185.2" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="532.3" y="171.2" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="532.3" y="178.2" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="532.3" y="185.2" width="7.0" height="7.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="530.8" y="213.2" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" fill="#5E6B78" text-anchor="middle">128 × 96</text>
+  <rect x="640.6" y="128.6" width="76.8" height="57.6" fill="#FFFFFF" stroke="#00A6D6" stroke-width="1.5"/>
+  <rect x="635.6" y="123.6" width="76.8" height="57.6" fill="#E7F6FB" stroke="#00A6D6" stroke-width="2"/>
+  <rect x="663.5" y="193.2" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="663.5" y="200.2" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="663.5" y="207.2" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="670.5" y="193.2" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="670.5" y="200.2" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="670.5" y="207.2" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="677.5" y="193.2" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="677.5" y="200.2" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="677.5" y="207.2" width="7.0" height="7.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="676.0" y="235.2" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" fill="#5E6B78" text-anchor="middle">64 × 48</text>
+  <rect x="747.4" y="179.4" width="38.4" height="28.8" fill="#FFFFFF" stroke="#00A6D6" stroke-width="1.5"/>
+  <rect x="742.4" y="174.4" width="38.4" height="28.8" fill="#D6EEF6" stroke="#00A6D6" stroke-width="2"/>
+  <rect x="751.1" y="215.2" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="751.1" y="222.2" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="751.1" y="229.2" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="758.1" y="215.2" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="758.1" y="222.2" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="758.1" y="229.2" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="765.1" y="215.2" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="765.1" y="222.2" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="765.1" y="229.2" width="7.0" height="7.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="763.6" y="257.2" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" fill="#5E6B78" text-anchor="middle">32 × 24</text>
+  <rect x="815.8" y="128.6" width="76.8" height="57.6" fill="#FFFFFF" stroke="#6F1D77" stroke-width="1.5"/>
+  <rect x="810.8" y="123.6" width="76.8" height="57.6" fill="#F3E8F5" stroke="#6F1D77" stroke-width="2"/>
+  <rect x="838.7" y="193.2" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="838.7" y="200.2" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="838.7" y="207.2" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="845.7" y="193.2" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="845.7" y="200.2" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="845.7" y="207.2" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="852.7" y="193.2" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="852.7" y="200.2" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="852.7" y="207.2" width="7.0" height="7.0" fill="#009B77" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="851.2" y="235.2" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" fill="#5E6B78" text-anchor="middle">64 × 48</text>
+  <rect x="922.6" y="49.0" width="153.6" height="115.2" fill="#FFFFFF" stroke="#6F1D77" stroke-width="1.5"/>
+  <rect x="917.6" y="44.0" width="153.6" height="115.2" fill="#F3E8F5" stroke="#6F1D77" stroke-width="2"/>
+  <rect x="983.9" y="171.2" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="983.9" y="178.2" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="983.9" y="185.2" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="990.9" y="171.2" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="990.9" y="178.2" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="990.9" y="185.2" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="997.9" y="171.2" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="997.9" y="178.2" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="997.9" y="185.2" width="7.0" height="7.0" fill="#E1A400" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="996.4" y="213.2" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" fill="#5E6B78" text-anchor="middle">128 × 96</text>
+  <line x1="611.6" y1="152.4" x2="620.6" y2="152.4" stroke="#C3312F" stroke-width="2.5"/><polygon points="629.6,152.4 620.6,157.3 620.6,147.4" fill="#C3312F"/>
+  <line x1="718.4" y1="188.8" x2="727.4" y2="188.8" stroke="#C3312F" stroke-width="2.5"/><polygon points="736.4,188.8 727.4,193.7 727.4,183.8" fill="#C3312F"/>
+  <line x1="786.8" y1="188.8" x2="795.8" y2="188.8" stroke="#009B77" stroke-width="2.5"/><polygon points="804.8,188.8 795.8,193.7 795.8,183.8" fill="#009B77"/>
+  <line x1="893.6" y1="152.4" x2="902.6" y2="152.4" stroke="#009B77" stroke-width="2.5"/><polygon points="911.6,152.4 902.6,157.3 902.6,147.4" fill="#009B77"/>
+  <text x="452.0" y="30.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1F2A36" text-anchor="start">Input 128 × 96</text>
+  <text x="1071.2" y="30.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1F2A36" text-anchor="end">Mask 128 × 96</text>
+  <line x1="24.0" y1="294.0" x2="49.0" y2="294.0" stroke="#C3312F" stroke-width="2.5"/><polygon points="58.0,294.0 49.0,298.9 49.0,289.1" fill="#C3312F"/>
+  <text x="68.0" y="300.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#1F2A36" text-anchor="start">max pool 2 × 2</text>
+  <line x1="214.0" y1="294.0" x2="239.0" y2="294.0" stroke="#009B77" stroke-width="2.5"/><polygon points="248.0,294.0 239.0,298.9 239.0,289.1" fill="#009B77"/>
+  <text x="258.0" y="300.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#1F2A36" text-anchor="start">upsample × 2</text>
+  <line x1="404.0" y1="294.0" x2="429.0" y2="294.0" stroke="#9AA5B1" stroke-width="2.5"/><polygon points="438.0,294.0 429.0,298.9 429.0,289.1" fill="#9AA5B1"/>
+  <text x="448.0" y="300.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#1F2A36" text-anchor="start">skip connection</text>
+  <rect x="594.0" y="283.0" width="6.0" height="6.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="594.0" y="289.0" width="6.0" height="6.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="594.0" y="295.0" width="6.0" height="6.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="600.0" y="283.0" width="6.0" height="6.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="600.0" y="289.0" width="6.0" height="6.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="600.0" y="295.0" width="6.0" height="6.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="606.0" y="283.0" width="6.0" height="6.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="606.0" y="289.0" width="6.0" height="6.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="606.0" y="295.0" width="6.0" height="6.0" fill="#00A6D6" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="616.0" y="283.0" width="6.0" height="6.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="616.0" y="289.0" width="6.0" height="6.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="616.0" y="295.0" width="6.0" height="6.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="622.0" y="283.0" width="6.0" height="6.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="622.0" y="289.0" width="6.0" height="6.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="622.0" y="295.0" width="6.0" height="6.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="628.0" y="283.0" width="6.0" height="6.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="628.0" y="289.0" width="6.0" height="6.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="628.0" y="295.0" width="6.0" height="6.0" fill="#6F1D77" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="638.0" y="283.0" width="6.0" height="6.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="638.0" y="289.0" width="6.0" height="6.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="638.0" y="295.0" width="6.0" height="6.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="644.0" y="283.0" width="6.0" height="6.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="644.0" y="289.0" width="6.0" height="6.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="644.0" y="295.0" width="6.0" height="6.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="650.0" y="283.0" width="6.0" height="6.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="650.0" y="289.0" width="6.0" height="6.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="650.0" y="295.0" width="6.0" height="6.0" fill="#EC6842" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="666.0" y="300.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#1F2A36" text-anchor="start">same colour = same kernel weights</text>
+  <line x1="24.0" y1="324.0" x2="1076.0" y2="324.0" stroke="#D5DBE0" stroke-width="1.5"/>
+  <text x="24.0" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#1F2A36" text-anchor="start">With a fully connected layer at the bottleneck instead:</text>
+  <rect x="24.0" y="376.0" width="34.0" height="34.0" fill="#D6EEF6" stroke="#00A6D6" stroke-width="2"/>
+  <text x="41.0" y="432.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5E6B78" text-anchor="middle">16 × 16</text>
+  <line x1="66.0" y1="393.0" x2="99.0" y2="393.0" stroke="#1F2A36" stroke-width="2"/><polygon points="108.0,393.0 99.0,397.9 99.0,388.1" fill="#1F2A36"/>
+  <text x="87.0" y="383.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#5E6B78" text-anchor="middle">flatten</text>
+  <rect x="116.0" y="386.0" width="60.0" height="14.0" fill="#D6EEF6" stroke="#00A6D6" stroke-width="2"/>
+  <text x="146.0" y="420.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5E6B78" text-anchor="middle">256·C values</text>
+  <line x1="188.0" y1="393.0" x2="219.0" y2="393.0" stroke="#1F2A36" stroke-width="2"/><polygon points="228.0,393.0 219.0,397.9 219.0,388.1" fill="#1F2A36"/>
+  <rect x="236.0" y="372.0" width="44.0" height="42.0" fill="#F3E8F5" stroke="#6F1D77" stroke-width="2"/>
+  <text x="258.0" y="399.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#6F1D77" text-anchor="middle">W</text>
+  <text x="258.0" y="434.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5E6B78" text-anchor="middle">256·C inputs</text>
+  <polyline points="294,393 302,402 318,383" fill="none" stroke="#009B77" stroke-width="4"/>
+  <rect x="452.0" y="376.0" width="34.0" height="34.0" fill="#D6EEF6" stroke="#00A6D6" stroke-width="2"/>
+  <text x="469.0" y="432.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5E6B78" text-anchor="middle">32 × 24</text>
+  <line x1="494.0" y1="393.0" x2="527.0" y2="393.0" stroke="#1F2A36" stroke-width="2"/><polygon points="536.0,393.0 527.0,397.9 527.0,388.1" fill="#1F2A36"/>
+  <text x="515.0" y="383.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#5E6B78" text-anchor="middle">flatten</text>
+  <rect x="544.0" y="386.0" width="180.0" height="14.0" fill="#D6EEF6" stroke="#00A6D6" stroke-width="2"/>
+  <text x="634.0" y="420.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5E6B78" text-anchor="middle">768·C values</text>
+  <line x1="736.0" y1="393.0" x2="767.0" y2="393.0" stroke="#1F2A36" stroke-width="2"/><polygon points="776.0,393.0 767.0,397.9 767.0,388.1" fill="#1F2A36"/>
+  <rect x="784.0" y="372.0" width="44.0" height="42.0" fill="#F3E8F5" stroke="#6F1D77" stroke-width="2"/>
+  <text x="806.0" y="399.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#6F1D77" text-anchor="middle">W</text>
+  <text x="806.0" y="434.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#5E6B78" text-anchor="middle">256·C inputs</text>
+  <line x1="842.0" y1="384.0" x2="860.0" y2="402.0" stroke="#C3312F" stroke-width="4"/>
+  <line x1="842.0" y1="402.0" x2="860.0" y2="384.0" stroke="#C3312F" stroke-width="4"/>
+  <text x="872.0" y="400.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#C3312F" text-anchor="start">size mismatch</text>
+</svg>

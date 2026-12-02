@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="612" viewBox="0 0 680 612" role="img" aria-labelledby="title desc">
+  <title id="title">Intersection over union</title>
+  <desc id="desc">IoU is the area of overlap between a prediction A and a reference B divided by the area of their union. For two six-by-five-cell boxes offset by one cell, 20 of 40 cells overlap, so IoU is 0.50. For a predicted segmentation mask, 21 of the 28 pixels in either mask belong to both, so IoU is 0.75.</desc>
+  <text x="20.0" y="132.0" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="bold" fill="#1F2A36" text-anchor="start">IoU</text>
+  <text x="112.0" y="132.0" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="normal" fill="#1F2A36" text-anchor="start">=</text>
+  <rect x="190.0" y="14.0" width="112.0" height="70.0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+  <rect x="232.0" y="42.0" width="112.0" height="70.0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+  <rect x="232.0" y="42.0" width="70.0" height="42.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="190.0" y="14.0" width="112.0" height="70.0" fill="none" stroke="#00A6D6" stroke-width="3"/>
+  <rect x="232.0" y="42.0" width="112.0" height="70.0" fill="none" stroke="#EC6842" stroke-width="3" stroke-dasharray="9 6"/>
+  <text x="182.0" y="34.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#00A6D6" text-anchor="end">B</text>
+  <text x="352.0" y="108.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#EC6842" text-anchor="start">A</text>
+  <line x1="165.0" y1="122.0" x2="400.0" y2="122.0" stroke="#1F2A36" stroke-width="3"/>
+  <rect x="190.0" y="142.0" width="112.0" height="70.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="232.0" y="170.0" width="112.0" height="70.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="190.0" y="142.0" width="112.0" height="70.0" fill="none" stroke="#00A6D6" stroke-width="3"/>
+  <rect x="232.0" y="170.0" width="112.0" height="70.0" fill="none" stroke="#EC6842" stroke-width="3" stroke-dasharray="9 6"/>
+  <text x="182.0" y="162.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#00A6D6" text-anchor="end">B</text>
+  <text x="352.0" y="236.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#EC6842" text-anchor="start">A</text>
+  <text x="425.0" y="58.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#1F2A36" text-anchor="start">Intersection  A ∩ B</text>
+  <text x="425.0" y="84.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#5E6B78" text-anchor="start">area inside both regions</text>
+  <text x="425.0" y="186.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#1F2A36" text-anchor="start">Union  A ∪ B</text>
+  <text x="425.0" y="212.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#5E6B78" text-anchor="start">area inside either region</text>
+  <text x="22.0" y="302.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#1F2A36" text-anchor="start">Object detection: boxes</text>
+  <rect x="22.0" y="318.0" width="243.0" height="189.0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+  <rect x="130.0" y="399.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="103.0" y="426.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="49.0" y="399.0" width="27.0" height="27.0" fill="#C4EAF6" stroke="none" stroke-width="0"/>
+  <rect x="211.0" y="399.0" width="27.0" height="27.0" fill="#FAD5C8" stroke="none" stroke-width="0"/>
+  <rect x="130.0" y="453.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="184.0" y="426.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="49.0" y="453.0" width="27.0" height="27.0" fill="#C4EAF6" stroke="none" stroke-width="0"/>
+  <rect x="211.0" y="453.0" width="27.0" height="27.0" fill="#FAD5C8" stroke="none" stroke-width="0"/>
+  <rect x="76.0" y="372.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="184.0" y="345.0" width="27.0" height="27.0" fill="#C4EAF6" stroke="none" stroke-width="0"/>
+  <rect x="157.0" y="372.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="103.0" y="345.0" width="27.0" height="27.0" fill="#C4EAF6" stroke="none" stroke-width="0"/>
+  <rect x="76.0" y="480.0" width="27.0" height="27.0" fill="#FAD5C8" stroke="none" stroke-width="0"/>
+  <rect x="157.0" y="480.0" width="27.0" height="27.0" fill="#FAD5C8" stroke="none" stroke-width="0"/>
+  <rect x="76.0" y="426.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="157.0" y="426.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="103.0" y="399.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="184.0" y="453.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="184.0" y="399.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="103.0" y="453.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="130.0" y="372.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="76.0" y="345.0" width="27.0" height="27.0" fill="#C4EAF6" stroke="none" stroke-width="0"/>
+  <rect x="49.0" y="372.0" width="27.0" height="27.0" fill="#C4EAF6" stroke="none" stroke-width="0"/>
+  <rect x="211.0" y="372.0" width="27.0" height="27.0" fill="#FAD5C8" stroke="none" stroke-width="0"/>
+  <rect x="157.0" y="345.0" width="27.0" height="27.0" fill="#C4EAF6" stroke="none" stroke-width="0"/>
+  <rect x="130.0" y="480.0" width="27.0" height="27.0" fill="#FAD5C8" stroke="none" stroke-width="0"/>
+  <rect x="211.0" y="480.0" width="27.0" height="27.0" fill="#FAD5C8" stroke="none" stroke-width="0"/>
+  <rect x="76.0" y="399.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="49.0" y="426.0" width="27.0" height="27.0" fill="#C4EAF6" stroke="none" stroke-width="0"/>
+  <rect x="211.0" y="426.0" width="27.0" height="27.0" fill="#FAD5C8" stroke="none" stroke-width="0"/>
+  <rect x="157.0" y="399.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="76.0" y="453.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="130.0" y="426.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="157.0" y="453.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="49.0" y="345.0" width="27.0" height="27.0" fill="#C4EAF6" stroke="none" stroke-width="0"/>
+  <rect x="130.0" y="345.0" width="27.0" height="27.0" fill="#C4EAF6" stroke="none" stroke-width="0"/>
+  <rect x="103.0" y="372.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="184.0" y="372.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="184.0" y="480.0" width="27.0" height="27.0" fill="#FAD5C8" stroke="none" stroke-width="0"/>
+  <rect x="103.0" y="480.0" width="27.0" height="27.0" fill="#FAD5C8" stroke="none" stroke-width="0"/>
+  <line x1="22.0" y1="318.0" x2="22.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="49.0" y1="318.0" x2="49.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="76.0" y1="318.0" x2="76.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="103.0" y1="318.0" x2="103.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="130.0" y1="318.0" x2="130.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="157.0" y1="318.0" x2="157.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="184.0" y1="318.0" x2="184.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="211.0" y1="318.0" x2="211.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="238.0" y1="318.0" x2="238.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="265.0" y1="318.0" x2="265.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="22.0" y1="318.0" x2="265.0" y2="318.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="22.0" y1="345.0" x2="265.0" y2="345.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="22.0" y1="372.0" x2="265.0" y2="372.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="22.0" y1="399.0" x2="265.0" y2="399.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="22.0" y1="426.0" x2="265.0" y2="426.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="22.0" y1="453.0" x2="265.0" y2="453.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="22.0" y1="480.0" x2="265.0" y2="480.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="22.0" y1="507.0" x2="265.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <rect x="49.0" y="345.0" width="162.0" height="135.0" fill="none" stroke="#00A6D6" stroke-width="3"/>
+  <rect x="76.0" y="372.0" width="162.0" height="135.0" fill="none" stroke="#EC6842" stroke-width="3" stroke-dasharray="9 6"/>
+  <text x="22.0" y="541.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#1F2A36" text-anchor="start">IoU = 20 / 40 = 0.50</text>
+  <text x="355.0" y="302.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#1F2A36" text-anchor="start">Semantic segmentation: pixels</text>
+  <rect x="355.0" y="318.0" width="243.0" height="189.0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+  <rect x="463.0" y="399.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="436.0" y="426.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="382.0" y="399.0" width="27.0" height="27.0" fill="#C4EAF6" stroke="none" stroke-width="0"/>
+  <rect x="544.0" y="399.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="463.0" y="453.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="517.0" y="426.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="409.0" y="372.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="517.0" y="345.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="490.0" y="372.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="436.0" y="345.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="409.0" y="426.0" width="27.0" height="27.0" fill="#C4EAF6" stroke="none" stroke-width="0"/>
+  <rect x="490.0" y="426.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="436.0" y="399.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="517.0" y="399.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="436.0" y="453.0" width="27.0" height="27.0" fill="#C4EAF6" stroke="none" stroke-width="0"/>
+  <rect x="463.0" y="372.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="409.0" y="345.0" width="27.0" height="27.0" fill="#C4EAF6" stroke="none" stroke-width="0"/>
+  <rect x="382.0" y="372.0" width="27.0" height="27.0" fill="#C4EAF6" stroke="none" stroke-width="0"/>
+  <rect x="544.0" y="372.0" width="27.0" height="27.0" fill="#FAD5C8" stroke="none" stroke-width="0"/>
+  <rect x="490.0" y="345.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="409.0" y="399.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="490.0" y="399.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="463.0" y="426.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="490.0" y="453.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="463.0" y="345.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="436.0" y="372.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <rect x="544.0" y="345.0" width="27.0" height="27.0" fill="#FAD5C8" stroke="none" stroke-width="0"/>
+  <rect x="517.0" y="372.0" width="27.0" height="27.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <line x1="355.0" y1="318.0" x2="355.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="382.0" y1="318.0" x2="382.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="409.0" y1="318.0" x2="409.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="436.0" y1="318.0" x2="436.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="463.0" y1="318.0" x2="463.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="490.0" y1="318.0" x2="490.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="517.0" y1="318.0" x2="517.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="544.0" y1="318.0" x2="544.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="571.0" y1="318.0" x2="571.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="598.0" y1="318.0" x2="598.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="355.0" y1="318.0" x2="598.0" y2="318.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="355.0" y1="345.0" x2="598.0" y2="345.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="355.0" y1="372.0" x2="598.0" y2="372.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="355.0" y1="399.0" x2="598.0" y2="399.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="355.0" y1="426.0" x2="598.0" y2="426.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="355.0" y1="453.0" x2="598.0" y2="453.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="355.0" y1="480.0" x2="598.0" y2="480.0" stroke="#D5DBE0" stroke-width="1"/>
+  <line x1="355.0" y1="507.0" x2="598.0" y2="507.0" stroke="#D5DBE0" stroke-width="1"/>
+  <text x="355.0" y="541.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#1F2A36" text-anchor="start">IoU = 21 / 28 = 0.75</text>
+  <rect x="22.0" y="579.0" width="26.0" height="18.0" fill="#C4EAF6" stroke="#00A6D6" stroke-width="2.5"/>
+  <text x="56.0" y="594.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#1F2A36" text-anchor="start">Reference B (ground truth)</text>
+  <rect x="290.0" y="579.0" width="26.0" height="18.0" fill="#FAD5C8" stroke="#EC6842" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="324.0" y="594.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#1F2A36" text-anchor="start">Prediction A</text>
+  <rect x="452.0" y="579.0" width="26.0" height="18.0" fill="#6F1D77" stroke="none" stroke-width="0"/>
+  <text x="486.0" y="594.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#1F2A36" text-anchor="start">Overlap A ∩ B</text>
+</svg>

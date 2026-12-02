@@ -278,6 +278,7 @@ On the other hand, to find the strongest response in each window, we can use **m
 Slide a 2 × 2 window across the original feature map with stride 2. The highlighted window contains 4, 6, 5 and 9, so its maximum, 9, goes in the bottom-right cell of the pooled map.
 ```
 
+(conv-upsampling)=
 ### Upsampling
 
 In later lectures, we will encounter networks that first reduce the spatial resolution of a feature map and then increase it again. **Upsampling** takes a map on a coarse grid and assigns values to a finer grid. It reverses the change in resolution caused by pooling, although the pooled values alone cannot recover all the original detail. To compare three ways of assigning values to the new cells, we can expand the $2\times2$ map of maxima to a $4\times4$ grid ({numref}`upsampling`).

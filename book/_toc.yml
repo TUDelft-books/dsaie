@@ -100,17 +100,17 @@ parts:
       - file: cnn/exercises-clean/landuse_cnn_part_1
       #- file: cnn/exercises/landuse_cnn_part_1
       - file: cnn/inv_eq_augmentation
-      # Hidden until released: uncomment the lines below to publish them
-      #- file: cnn/exercises-clean/data_augmentation
-      #- file: cnn/exercises-clean/landuse_cnn_part_2
-      ##- file: cnn/exercises/landuse_cnn_part_2
-      #- file: cnn/resnet
-      #- file: cnn/exercises-clean/landuse_cnn_part_3
-      ##- file: cnn/exercises/landuse_cnn_part_3
-      #- file: cnn/cnn_beyond_ic
+      - file: cnn/exercises-clean/data_augmentation
+      - file: cnn/exercises-clean/landuse_cnn_part_2
+      #- file: cnn/exercises/landuse_cnn_part_2
+      - file: cnn/resnet
+      - file: cnn/exercises-clean/landuse_cnn_part_3
+      #- file: cnn/exercises/landuse_cnn_part_3
+      - file: cnn/cnn_beyond_ic
+      # Hidden until released: uncomment the line below to publish it
       #- file: cnn/exercises-clean/FAT_application
       ##- file: cnn/exercises/FAT_application
-      #- file: cnn/review
+      - file: cnn/review
     #- file: pidl/overview.md
       #sections:
       #- file: pidl/pinn
