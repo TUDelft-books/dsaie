@@ -128,7 +128,7 @@ U-Net is **fully convolutional**: it has no fully connected layers tied to a fix
 
 An encoder–decoder can also predict a continuous quantity at each grid cell. This changes the output head and training objective, while retaining the architecture for extracting and combining spatial features.
 
-The [flood arrival time workshop](exercises-clean/FAT_application.ipynb) uses a U-Net to predict the time elapsed between a dike breach and the arrival of floodwater at each location reached by the flood. Its inputs are three $64\times64$ maps: elevation and terrain slopes in the $x$ and $y$ directions. The simulations vary the terrain while keeping the breach location and discharge fixed.
+The flood arrival time workshop <!-- Hidden until released: restore the link [flood arrival time workshop](exercises-clean/FAT_application.ipynb) --> uses a U-Net to predict the time elapsed between a dike breach and the arrival of floodwater at each location reached by the flood. Its inputs are three $64\times64$ maps: elevation and terrain slopes in the $x$ and $y$ directions. The simulations vary the terrain while keeping the breach location and discharge fixed.
 
 The output head produces one continuous value per grid cell, giving a $64\times64\times1$ prediction tensor. Training minimises mean squared error against simulated arrival times on a normalised scale. The predictions are converted back to hours for interpretation. This is **spatial regression**, with a continuous target at each location.
 

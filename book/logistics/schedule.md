@@ -178,18 +178,18 @@ You will find links to the slides used for each lecture.
 
 * Lecture 4.4 - Data Augmentation & Transfer Learning: <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/TezGspzRCY68Woa/download>`) -->
   1. {doc}`../cnn/inv_eq_augmentation`
-  2. Residual Networks, Batch Normalization and Transfer Learning <!-- {doc}`../cnn/resnet` -->
+  2. {doc}`../cnn/resnet`
 ---
 
 * Exercise 4.4 - CNNs for Land Use Identification (Part 2 & 3)
-  1. [OPTIONAL] Data Augmentation for Computer Vision in PyTorch <!-- {doc}`../cnn/exercises-clean/data_augmentation` -->
-  2. [OPTIONAL] Exercise: Identify land use from aerial images using Convolutional Neural Networks - Part 2 <!-- {doc}`../cnn/exercises-clean/landuse_cnn_part_2` -->
-  3. Exercise: Identify land use from aerial images using Convolutional Neural Networks - Part 3 <!-- {doc}`../cnn/exercises-clean/landuse_cnn_part_3` -->
+  1. {doc}`../cnn/exercises-clean/data_augmentation`
+  2. {doc}`../cnn/exercises-clean/landuse_cnn_part_2`
+  3. {doc}`../cnn/exercises-clean/landuse_cnn_part_3`
 ---
 
 * Lecture 4.5 - Residual Neural Networks & Beyond Image Classification: <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/nNkYsE8sB5JfQAd/download>`) -->
-  1. Residual Networks, Batch Normalization and Transfer Learning <!-- {doc}`../cnn/resnet` -->
-  2. CNNs Beyond Image Classification <!-- {doc}`../cnn/cnn_beyond_ic` -->
+  1. {doc}`../cnn/resnet`
+  2. {doc}`../cnn/cnn_beyond_ic`
 ```
 
 ```{dropdown} Week 5 - Unsupervised Probabilistic ML
