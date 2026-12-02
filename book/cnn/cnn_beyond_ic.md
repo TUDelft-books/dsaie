@@ -6,7 +6,7 @@ Image classification assigns labels to an image as a whole. Many applications al
 
 **Resources**
 
-- Simon J. D. Prince, *Understanding Deep Learning* (MIT Press, 2023), sections 10.5.2, 10.5.3 and the discussion of U-Net in section 11.5.3. [Book website](https://udlbook.github.io/udlbook/)
+- Simon J. D. Prince, *Understanding Deep Learning* (MIT Press, 2023), sections 10.5.2, 10.5.3 and the discussion of U-Net in section 11.5.3. The two figures credited to Prince are © MIT Press and are reproduced unchanged under the book’s license. [Book](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf) · [CC BY-NC-ND 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
 ## Object Detection
 
@@ -77,50 +77,41 @@ Tasks such as mapping land cover or delineating flooded areas require prediction
 
 Classifying a pixel requires information about its surroundings. An **encoder** extracts features through successive convolutional blocks, using pooling or strided convolutions to reduce their spatial resolution. Deeper features have larger receptive fields and capture context over broader regions of the image. Downsampling makes these representations more compact, but reduces the spatial detail available for locating boundaries.
 
-A **decoder** progressively increases the resolution of the feature maps through upsampling and applies convolutions to combine and refine the features. It produces a prediction at each location on the output grid. In {numref}`semantic_segmentation_archi`, the encoder reduces a $32\times32$ input to an $8\times8$ representation, and the decoder restores the original grid dimensions. The encoder and decoder are trained together using images and their labelled segmentation masks.
+A **decoder** progressively increases the resolution of the feature maps through upsampling and applies convolutions to combine and refine the features. For upsampling, it can use the methods introduced in the {ref}`convolution and pooling lecture <conv-upsampling>`: a fixed rule, such as nearest-neighbour upsampling, max unpooling or bilinear interpolation, or a transposed convolution with learned weights. None of these methods recovers the detail discarded during downsampling. Accurate boundaries also depend on the features available to the decoder, which motivates the skip connections in U-Net. The decoder produces a prediction at each location on the output grid.
 
-```{figure} ../figures/cnn_segmentation_decoder.svg
+{numref}`semantic_segmentation_archi` shows the network of {cite:t}`beyond-noh2015deconvolution`. Its encoder alternates $3\times3$ convolutions with max pooling and reduces a $224\times224$ colour image to $14\times14$ feature maps with 512 channels. A final pooling step and fully connected layers condense these maps into a vector of 4096 values, which another fully connected layer maps back to a $7\times7\times512$ grid. The decoder mirrors the encoder. Five max unpooling layers each double the height and width, using the positions saved by the matching max pooling layers. Between them, transposed convolutions with stride 1, labelled *Deconv*, fill in the zeros left by unpooling without changing the grid size. The encoder and decoder are trained together using images and their labelled segmentation masks.
+
+```{figure} ../figures/prince/ConvSemSeg.svg
 :name: semantic_segmentation_archi
-:alt: A street patch passes through grids of width 32, 16 and 8, then back to 16 and 32. Class scores at a marked location select road in the output mask.
+:class: prince-original
+:alt: A 224 by 224 street photograph passes through convolution and max pooling blocks, two vectors of 4096 values, and max unpooling and deconvolution blocks to a 224 by 224 by 21 output shown as a segmentation mask.
 
-An encoder–decoder for semantic segmentation. The encoder reduces spatial resolution to extract contextual features; the decoder upsamples these features to produce class scores at the input resolution.
+An encoder–decoder for semantic segmentation. Each max pooling step in the encoder halves the grid, and each max unpooling step in the decoder doubles it. The output gives 21 class scores at every pixel of the input image.
 ```
 
-At the output, a $1\times1$ convolution maps the decoder features to one score, or **logit**, per class at each pixel. For an image of height $H$ and width $W$ with $C$ mutually exclusive classes, the score tensor has shape $H\times W\times C$. A softmax over the class dimension converts these logits to class probabilities. Selecting the highest-scoring class at each pixel produces an $H\times W$ mask of class indices. During training, cross-entropy measures the error against the reference class at each pixel.
+*[Prince, Figure 10.19](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=193) · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)*
 
-### Upsampling
-
-**Upsampling** increases the height and width of a feature map. It supplies values on a finer grid so that subsequent layers can make predictions at a higher spatial resolution. Common methods include:
-
-- **Nearest-neighbour upsampling:** assigns each output position the value of the nearest input sample. Doubling both dimensions repeats each value in a $2\times2$ block.
-- **Max unpooling:** places each pooled value back at the position recorded by a corresponding max pooling layer and fills the other positions with zeros. It requires the saved pooling indices and cannot recover the values discarded during pooling.
-- **Bilinear interpolation:** computes output values as weighted averages of neighbouring samples along both spatial axes. The weights depend on the output position relative to the input samples.
-
-```{figure} ../figures/cnn_segmentation_upsampling.svg
-:name: segmentation_upsampling
-:alt: A two-by-two map containing 1, 4, 7 and 10 expands to four-by-four maps by repetition, returning maxima to saved positions, or interpolating between the four corners.
-
-Three ways to expand a $2\times2$ feature map to $4\times4$. Max unpooling uses the marked positions saved during pooling. The bilinear example aligns the corner sample centres of the input and output grids.
-```
-
-A **transposed convolution** with stride greater than one can also increase spatial resolution using learned weights, as shown in {numref}`transposed_conv` in the convolution and pooling lecture. Upsampling alone does not recover information lost during downsampling. Accurate boundaries also depend on the features available to the decoder, which motivates the skip connections in U-Net.
+At the output, a $1\times1$ convolution maps the decoder features to one score, or **logit**, per class at each pixel. For an image of height $H$ and width $W$ with $C$ mutually exclusive classes, the score tensor has shape $H\times W\times C$. In {numref}`semantic_segmentation_archi`, $H=W=224$ and $C=21$. A softmax over the class dimension converts these logits to class probabilities. Selecting the highest-scoring class at each pixel produces an $H\times W$ mask of class indices. During training, cross-entropy measures the error against the reference class at each pixel.
 
 ## U-Net
 
 The coarsest encoder representation, called the **bottleneck**, contains contextual features but has limited spatial resolution. Earlier encoder layers retain more detail about edges and boundaries. **U-Net** makes these earlier features available to the decoder through **skip connections** between matching spatial resolutions. Each connection concatenates encoder features with upsampled decoder features along the channel dimension. The following convolutions learn to combine spatial detail from the encoder with contextual information from the decoder {cite:p}`beyond-ronneberger2015unet`.
 
-```{figure} ../figures/cnn_unet_skips.svg
+```{figure} ../figures/prince/ResidualUNet.svg
 :name: U-NET
-:alt: A U-Net with two pooling steps passes encoder features across to the decoder at matching resolutions. At 16 by 16, two sets of 32 channels join to make 64.
+:class: prince-original
+:alt: A 572 by 572 microscopy image passes down four max pooling steps to a 28 by 28 by 1024 representation, then up four 2 by 2 transposed convolutions to a 388 by 388 by 2 output mask. At each level, an arrow labelled crop and concatenate joins an encoder map to the decoder.
 
-A simplified U-Net with two downsampling stages. Skip connections concatenate encoder and decoder features at matching resolutions. The illustrated convolutions use padding to preserve spatial dimensions.
+The original U-Net. At each level, a skip connection crops the encoder map to the region marked by the dashed square and concatenates it with the upsampled decoder map.
 ```
 
-For example, at the $16\times16$ stage in {numref}`U-NET`, the decoder has 32 channels and receives another 32 from the encoder. Concatenation produces a $16\times16\times64$ tensor: the spatial dimensions stay the same, while the numbers of channels add. The next convolution can combine all 64 input channels.
+*[Prince, Figure 11.10](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=212) · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)*
+
+For example, at the lowest skip connection in {numref}`U-NET`, a $2\times2$ transposed convolution, labelled *TConv*, upsamples the $28\times28\times1024$ bottleneck to a $56\times56$ grid with 512 channels. The encoder map at this level has shape $64\times64\times512$. After cropping to its central $56\times56$ region, it contributes another 512 channels. Concatenation produces a $56\times56\times1024$ tensor, labelled $56\times56\times(512\times2)$: the spatial dimensions stay the same, while the numbers of channels add. The next convolution can combine all 1024 input channels.
 
 ### Spatial dimensions
 
-Concatenation requires encoder and decoder features with matching heights and widths and corresponding spatial locations. The illustrated network uses padding to preserve dimensions within convolutional blocks, and its two pooling operations are matched by two upsampling operations. The original U-Net used *valid* convolutions, which reduce the feature-map dimensions. Its encoder maps therefore had to be cropped before concatenation, and its output mask covered the central part of the input image.
+Concatenation requires encoder and decoder features with matching heights and widths and corresponding spatial locations. The original U-Net in {numref}`U-NET` uses *valid* convolutions: each $3\times3$ convolution without padding loses one cell at every border, so the first two convolutions reduce the $572\times572$ input to $568\times568$. By the time the decoder reaches a level, its maps have passed through more of these convolutions than the encoder maps at that level, so they are smaller. The encoder maps are therefore cropped to their central region before concatenation, and the $388\times388$ output mask covers only the central part of the input image. With padded convolutions, each block preserves its dimensions, and the encoder and decoder maps match without cropping, provided each pooling step is matched by an upsampling step.
 
 U-Net is **fully convolutional**: it has no fully connected layers tied to a fixed input size. The same learned weights can therefore process images of different sizes, provided the pooling, upsampling and skip connections produce compatible spatial dimensions.
 

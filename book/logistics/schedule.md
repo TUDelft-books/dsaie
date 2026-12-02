@@ -145,7 +145,7 @@ You will find links to the slides used for each lecture.
 | 13:45~14:30  | Lecture 4.1   |  Lecture 4.3      | -            | Lecture 4.5  | Project mid-term presentation |
 | 14:45~15:30  | Lecture 4.2   |  Exercise 4.3     | -            | Exercise 4.4 | Project mid-term presentation |
 | 15:45~16:30  | Exercise 4.1  |  Exercise 4.3     | -            | Exercise 4.4 | Project mid-term presentation |
-| 16:45~17:30  | Exercise 4.2  |  Lecture 4.4     | -            | Lecture 4.5  | Project mid-term presentation |
+| 16:45~17:30  | Exercise 4.2  |  Lecture 4.4     | -            | Lecture 4.6  | Project mid-term presentation |
 
 ---
 
@@ -177,8 +177,7 @@ You will find links to the slides used for each lecture.
 ---
 
 * Lecture 4.4 - Data Augmentation & Transfer Learning: <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/TezGspzRCY68Woa/download>`) -->
-  1. {doc}`../cnn/inv_eq_augmentation`
-  2. {doc}`../cnn/resnet`
+  1. {doc}`../cnn/inv_eq_augmentation`; {ref}`Transfer Learning <resnet-transfer-learning>`
 ---
 
 * Exercise 4.4 - CNNs for Land Use Identification (Part 2 & 3)
@@ -187,9 +186,12 @@ You will find links to the slides used for each lecture.
   3. {doc}`../cnn/exercises-clean/landuse_cnn_part_3`
 ---
 
-* Lecture 4.5 - Residual Neural Networks & Beyond Image Classification: <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/nNkYsE8sB5JfQAd/download>`) -->
+* Lecture 4.5 - Residual Networks & Batch Normalization: <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/nNkYsE8sB5JfQAd/download>`) -->
   1. {doc}`../cnn/resnet`
-  2. {doc}`../cnn/cnn_beyond_ic`
+---
+
+* Lecture 4.6 - CNNs Beyond Image Classification: <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/nNkYsE8sB5JfQAd/download>`) -->
+  1. {doc}`../cnn/cnn_beyond_ic`
 ```
 
 ```{dropdown} Week 5 - Unsupervised Probabilistic ML

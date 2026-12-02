@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="216" viewBox="0 64 440 216" role="img" aria-labelledby="title desc">
+  <title id="title">What the YOLO loss compares</title>
+  <desc id="desc">A car on a street with its true bounding box and a slightly offset predicted box. The prediction is labelled car with confidence 0.80. The loss adds an error for the box, an error for the confidence and an error for the class.</desc>
+  <rect x="20.0" y="196.0" width="400.0" height="34.0" fill="#E4E9ED" stroke="none" stroke-width="0"/>
+  <line x1="30.0" y1="213.0" x2="410.0" y2="213.0" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="18 12"/>
+  <path d="M150,150 L178,116 H262 L290,150 Z" fill="#8FA3B3"/>
+  <path d="M186,146 L204,122 H232 V146 Z M238,122 H256 L276,146 H238 Z" fill="#EAF5F8"/>
+  <rect x="136.0" y="148.0" width="172.0" height="40.0" fill="#8FA3B3" stroke="none" stroke-width="0" rx="8"/>
+  <circle cx="176" cy="190" r="15" fill="#354754"/>
+  <circle cx="176" cy="190" r="6" fill="#C9D3DA"/>
+  <circle cx="268" cy="190" r="15" fill="#354754"/>
+  <circle cx="268" cy="190" r="6" fill="#C9D3DA"/>
+  <rect x="124.0" y="104.0" width="196.0" height="106.0" fill="none" stroke="#00A6D6" stroke-width="4"/>
+  <rect x="142.0" y="118.0" width="200.0" height="104.0" fill="none" stroke="#EC6842" stroke-width="4" stroke-dasharray="11 7"/>
+  <rect x="142.0" y="76.0" width="128.0" height="34.0" fill="#FFFFFF" stroke="#EC6842" stroke-width="2.5"/>
+  <text x="154.0" y="100.0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#009B77" text-anchor="start">car</text>
+  <text x="204.0" y="100.0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#6F1D77" text-anchor="start">0.80</text>
+  <line x1="40.0" y1="258.0" x2="72.0" y2="258.0" stroke="#00A6D6" stroke-width="4"/>
+  <text x="82.0" y="265.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#1F2A36" text-anchor="start">true box</text>
+  <line x1="210.0" y1="258.0" x2="242.0" y2="258.0" stroke="#EC6842" stroke-width="4" stroke-dasharray="9 6"/>
+  <text x="252.0" y="265.0" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#1F2A36" text-anchor="start">predicted box</text>
+</svg>
