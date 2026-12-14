@@ -246,7 +246,7 @@ You will find links to the slides used for each lecture.
 **Contents**
 
 * Workshop - Predicting Flood Arrival Times with U-NET:
-  1. Workshop: Flood Arrival Times Estimation with Convolutional Neural Networks <!-- {doc}`../cnn/exercises-clean/FAT_application` -->
+  1. {doc}`../cnn/exercises-clean/FAT_application`
 ---
 
 * Lecture 6.1 - Physics Informed Neural Networks (PINNs): <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/iK8JDZMnzoFMw3o/download>`) -->
