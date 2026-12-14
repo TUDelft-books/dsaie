@@ -237,10 +237,10 @@ You will find links to the slides used for each lecture.
 ```{dropdown} Week 6 - Physics-informed Deep Learning
 |              | Monday        | Tuesday       | Wednesday    | Thursday          | Friday   |
 | :----------- | ------        | -------       | ---------    | --------          | -----:   |
-| 13:45~14:30  |  Workshop     | Project       |-             | Coding assignment | Project  |
-| 14:45~15:30  |  Workshop     | Project       |-             | Coding assignment | Project  |
-| 15:45~16:30  |  Workshop     | Project       |-             | Lecture 6.1       | Project  |
-| 16:45~17:30  |  Workshop     | Project       |-             | Exercise 6.1      | Project  |
+| 13:45~14:30  |  Workshop     | Project       |-             | Lecture 6.1       | Project  |
+| 14:45~15:30  |  Workshop     | Project       |-             | Exercise 6.1      | Project  |
+| 15:45~16:30  |  Workshop     | Project       |-             | Coding assignment | Project  |
+| 16:45~17:30  |  Workshop     | Project       |-             | Coding assignment | Project  |
 
 ---
 **Contents**
