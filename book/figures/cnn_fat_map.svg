@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="380" viewBox="0 0 590 380"
+     role="img" aria-labelledby="title desc">
+  <title id="title">A schematic flood arrival time map</title>
+  <desc id="desc">A square area of 6.4 by 6.4 kilometres lies behind a dike, with a river on
+    its left. Water enters through a breach at the bottom-left corner of the dike and spreads
+    into the area in curved bands. The darkest band, closest to the breach, is reached within
+    3 hours, the next band within 3 to 12 hours, then 12 to 24 hours and 24 to 48 hours. The
+    far corner and a patch of higher ground in the middle are not reached. A house in the
+    second band is reached about 8 hours after the breach.</desc>
+  <defs>
+    <marker id="flow-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="9" markerHeight="9"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8 2 4Z" fill="#203442"/>
+    </marker>
+    <clipPath id="area">
+      <rect x="60" y="40" width="300" height="300"/>
+    </clipPath>
+  </defs>
+  <rect width="590" height="380" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#203442">
+    <!-- River and dike along the left edge, with the breach at the bottom. -->
+    <rect x="12" y="40" width="34" height="300" fill="#a9cde3"/>
+    <text transform="translate(33 150) rotate(-90)" text-anchor="middle" font-size="16"
+          fill="#1d4f6e">River</text>
+    <rect x="46" y="40" width="14" height="254" fill="#9b8b6e"/>
+    <rect x="46" y="294" width="14" height="46" fill="#a9cde3"/>
+    <!-- Bands of arrival time, from the latest (lightest) to the earliest (darkest). -->
+    <g clip-path="url(#area)" stroke="#fff" stroke-width="1.2">
+      <rect x="60" y="40" width="300" height="300" fill="#eceff1" stroke="none"/>
+      <path d="M60 340V72C160 58 252 104 308 178C340 226 350 290 354 340Z" fill="#c6dbef"/>
+      <path d="M60 340V140C140 134 214 180 252 234C276 270 286 308 290 340Z" fill="#7fb2dc"/>
+      <path d="M60 340V202C116 198 170 232 196 274C206 294 212 320 214 340Z" fill="#3b84c4"/>
+      <path d="M60 340V274C92 272 120 290 132 316C135 324 136 334 136 340Z" fill="#0b4f8a"/>
+      <!-- Higher ground stays dry: the water flows around it. -->
+      <ellipse cx="215" cy="154" rx="38" ry="23" fill="#eceff1" stroke="#9b8b6e"
+               stroke-width="1.6" stroke-dasharray="5 3"/>
+    </g>
+    <rect x="60" y="40" width="300" height="300" fill="none" stroke="#58849a" stroke-width="1.5"/>
+    <g text-anchor="middle" font-size="13">
+      <text x="215" y="151">Higher</text><text x="215" y="167">ground</text>
+    </g>
+    <!-- Water flows from the river through the breach. -->
+    <path d="M20 317H84" fill="none" stroke="#203442" stroke-width="2.2"
+          marker-end="url(#flow-arrow)"/>
+    <text x="12" y="362" font-size="15">Breach, 50 m³/s</text>
+    <!-- Area size -->
+    <g stroke="#425565" stroke-width="1.2">
+      <path d="M60 28H360M60 23v10M360 23v10"/>
+    </g>
+    <text x="210" y="18" text-anchor="middle" font-size="15">6.4 km</text>
+    <!-- A house in the 3–12 h band, with its arrival time. -->
+    <path d="M161 262l10-9 10 9v11h-20Z" fill="#fff" stroke="#203442" stroke-width="1.6"
+          stroke-linejoin="round"/>
+    <path d="M181 262L246 238" fill="none" stroke="#203442" stroke-width="1.2"/>
+    <rect x="246" y="220" width="104" height="42" rx="4" fill="#fff" stroke="#58849a"/>
+    <g font-size="14">
+      <text x="254" y="237">Water arrives</text><text x="254" y="254">after about 8 h</text>
+    </g>
+    <!-- Legend -->
+    <text x="390" y="62" font-size="17" font-weight="bold">Arrival time</text>
+    <g stroke="#58849a" stroke-width="1">
+      <rect x="390" y="80" width="26" height="20" fill="#0b4f8a"/>
+      <rect x="390" y="110" width="26" height="20" fill="#3b84c4"/>
+      <rect x="390" y="140" width="26" height="20" fill="#7fb2dc"/>
+      <rect x="390" y="170" width="26" height="20" fill="#c6dbef"/>
+      <rect x="390" y="200" width="26" height="20" fill="#eceff1"/>
+    </g>
+    <g font-size="15">
+      <text x="426" y="95">0–3 h</text>
+      <text x="426" y="125">3–12 h</text>
+      <text x="426" y="155">12–24 h</text>
+      <text x="426" y="185">24–48 h</text>
+      <text x="426" y="215">Not reached</text>
+    </g>
+    <g font-size="14" fill="#354b59">
+      <text x="390" y="262">Darker areas flood</text>
+      <text x="390" y="280">sooner. Higher ground</text>
+      <text x="390" y="298">can stay dry while the</text>
+      <text x="390" y="316">water flows around it.</text>
+    </g>
+  </g>
+</svg>

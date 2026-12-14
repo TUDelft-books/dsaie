@@ -107,9 +107,8 @@ parts:
       - file: cnn/exercises-clean/landuse_cnn_part_3
       #- file: cnn/exercises/landuse_cnn_part_3
       - file: cnn/cnn_beyond_ic
-      # Hidden until released: uncomment the line below to publish it
-      #- file: cnn/exercises-clean/FAT_application
-      ##- file: cnn/exercises/FAT_application
+      - file: cnn/exercises-clean/FAT_application
+      #- file: cnn/exercises/FAT_application
       - file: cnn/review
     #- file: pidl/overview.md
       #sections:
