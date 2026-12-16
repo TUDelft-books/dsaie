@@ -10,7 +10,7 @@ One interesting application of PINNs is in parameter **inversion** tasks, where 
 
 For practical implementation, PINNs often use Multi-Layer Perceptrons (MLPs). Grid-based models such as CNNs and sequence models such as RNNs work on discretized inputs. An MLP instead takes the coordinates themselves, such as time $t$ or position $x$, as continuous inputs and returns the value of the solution at that point. It therefore represents the solution as a continuous function of the coordinates, like the original physical equations, and automatic differentiation can compute its derivatives at any point. For these derivatives to be useful, the activation functions must be smooth, such as $\tanh$. A ReLU network is piecewise linear, so its second derivative is zero almost everywhere, and a term such as $\frac{d^2u}{dt^2}$ in the governing equation cannot be evaluated meaningfully.
 
-To illustrate PINNs, we will work through an example involving a 1D damped oscillator. This example will show how PINNs can model systems governed by well-defined differential equations. We'll look at how to set up and train a PINN, including designing the loss function and incorporating physical laws into the model.
+To illustrate PINNs, we will work through an example involving a 1D damped oscillator. This example will show how PINNs can model systems governed by well-defined differential equations. We'll look at how to set up and train a PINN, including designing the loss function and incorporating physical laws into the model. Finally, we use the same example to discuss the limitations of PINNs.
 
 ## Basics of PINNs
 As discussed in the {doc}`chapter overview <overview>`, there are several ways to combine data-driven models with physics. Here we focus on **PINNs (physics-informed neural networks)** ({ref}`Raissi et al., 2019 <pinn-ref-raissi>`), which are specialized neural networks that embed physical laws directly into their learning algorithms. They treat **physics as an inductive bias**, added through the loss function: the network itself is an ordinary MLP. PINNs usually learn by minimizing a loss function that includes separate terms for data fit and adherence to governing equations (i.e. ODEs or PDEs). This allows the model to learn from both data and physics, making it more data-efficient and physically consistent.
@@ -194,6 +194,40 @@ This has two consequences for training a PINN with all three parameters trainabl
 
 All three parameters can be identified only with extra information. If we weigh the mass, $m$ is known and the ratios give $\mu$ and $k$. If we push the mass with a known external force $F(t)$, the ODE becomes $m\frac{d^2u}{dt^2} + \mu\frac{du}{dt} + ku = F(t)$. Doubling the parameters now doubles the left-hand side but not the right-hand side, so the motion changes, and the data can distinguish the two oscillators.
 
+## Limitations of PINNs
+
+The damped oscillator is a favourable problem for a PINN. It has a single input, $t$. Its solution varies smoothly, with about three oscillations on $t \in [0, 1]$. And its governing equation is known exactly. Engineering problems rarely have all three properties. This section uses the oscillator to show what makes PINNs hard to train or limits what a trained PINN can do, and points to the parts of the exercise where you can see these limitations yourself.
+
+### The network must learn the derivatives too
+
+The residual loss is computed from the derivatives of the prediction, not only from its values. For the oscillator, $\mathcal{F}(\hat{u}_\theta)$ contains $\frac{d^2\hat{u}_\theta}{dt^2}$, so the network has to get the curvature of the solution right as well as its values. A small error in the values can be a large error in the derivatives. Suppose the prediction is exact apart from a small ripple, $0.01\sin(200t)$, which oscillates about ten times faster than the solution. The ripple changes $\hat{u}_\theta$ by at most $0.01$, but it changes $\frac{d^2\hat{u}_\theta}{dt^2}$ by up to $0.01 \times 200^2 = 400$. That is as large as the term $ku$ itself, which is at most $400$ for $k = 400$ and $|u| \le 1$. A PINN is therefore only as good as the network's ability to represent a function whose derivatives also satisfy the governing equation. This is why the network needs smooth activation functions, as explained at the start of this page, and enough capacity to represent both the solution and its derivatives.
+
+### The physics must be correct
+
+The residual loss is an inductive bias, and it helps only if it is correct. Suppose we forget friction and write the residual with $\mu = 0$. Without friction, the ODE describes an oscillation that never dies out. The data loss then pulls the prediction toward the measured oscillation, whose amplitude decays, while the residual loss pulls it toward an oscillation with constant amplitude. Training ends in a compromise that matches neither the measurements nor the true motion. Adding measurements does not remove the conflict, because the wrong equation is still enforced across the whole domain. We can only correct the equation or lower its weight $\omega_{\mathcal{F}}$, and a lower weight also reduces the help that the physics gives. Real governing equations are often simplified, for example by neglecting a process or by assuming a uniform roughness. Where the simplification matters, the PINN inherits its error.
+
+### Balancing the loss terms
+
+The terms of the total loss measure different quantities, on very different scales. Consider an error of $0.01$ in the predicted displacement. In the data loss, it contributes $0.01^2 = 10^{-4}$. In the residual loss, the same error enters through the term $ku$ with $k = 400$ and contributes about $(400 \times 0.01)^2 = 16$, roughly 160,000 times more. With equal weights, the optimizer would work almost only on the residual. This is why Task 1 of the exercise multiplies the residual loss by $10^{-4}$, and Task 2 multiplies the data loss by $10^{4}$. The exercise calls these weights $\lambda$.
+
+Poorly chosen weights lead to one of two failures. If $\omega_{\mathcal{F}}$ is too small, the physics is effectively ignored, and after the last measurement the PINN behaves like the purely data-driven network in {numref}`pinn_nn_prediction`. If $\omega_{\mathcal{F}}$ is too large, the network can satisfy the equation while ignoring the data or the initial conditions. The prediction $\hat{u}_\theta(t) = 0$, an oscillator at rest, has zero residual, so a heavily weighted residual can pull the prediction toward zero. Good weights depend on the problem and on the units of its variables. They are usually found by trial and error, which means training the PINN many times.
+
+### Fast variations and spectral bias
+
+Neural networks trained with gradient descent tend to learn the slowly varying parts of a function first and its rapid variations later. This tendency is called **spectral bias**, because slow variations correspond to low frequencies and rapid ones to high frequencies. In a PINN, it slows down or even prevents convergence when the solution varies quickly ({ref}`Waheed, 2022 <pinn-ref-waheed>`).
+
+Task 3 of the exercise shows this effect. It raises the natural frequency of the oscillator, $\omega_0 = \sqrt{k/m}$, from 20 to 80, which means raising the spring constant from $k = 400$ to $k = 6400$. (This $\omega_0$ is a frequency, not one of the loss weights.) On $t \in [0, 1]$, the solution then completes about 13 oscillations instead of 3, and the PINN of Task 1 struggles to converge. The faster solution also needs more collocation points. The 100 points of Task 1 give about 31 points per oscillation at $\omega_0 = 20$, but only about 8 at $\omega_0 = 80$. As you will see, though, more points alone do not fix the problem. Task 3 tries a different remedy: it builds the expected shape into the model. The prediction becomes the network output multiplied by a sine wave whose frequency and phase are trained, so the network only has to learn how the amplitude changes slowly over time.
+
+Rapid variations are common in engineering. Stress concentrates near cracks and sharp corners. In a flood, water depths and velocities change abruptly at building edges and at the wet–dry front. A pollutant plume carried by the wind can have a sharp concentration front. A PINN tends to resolve such features slowly, or to smooth them out.
+
+### Computational cost
+
+Training a PINN is expensive. At every training step, the residual is evaluated at all collocation points, and each evaluation needs derivatives of the network, computed by automatic differentiation. The gradient used to update the weights must then be propagated back through these derivative computations as well. Even the oscillator takes 15,000 training steps in Task 1 and 50,000 in Task 2. A PDE in two or three spatial dimensions, plus time, needs many more collocation points to cover its domain, so each step costs more. As noted in the section on the basics of PINNs, for forward simulation with known parameters an established numerical solver is usually faster.
+
+### One trained network, one solution
+
+A PINN takes only the coordinates as input, here the time $t$. The parameters of the equation, the initial conditions and the extent of the domain enter only through the loss. A trained PINN therefore represents a single solution: one oscillator, with fixed $m$, $\mu$ and $k$, starting from $u(0) = 1$, on $t \in [0, 1]$. To predict the motion from $u(0) = 0.5$, or for a stiffer spring, we have to train a new PINN. The same holds in space: a PINN trained for one geometry, such as a beam of a given length or a floodplain with a given terrain, does not transfer to another. We could add the parameters or the initial conditions as extra inputs, but then the network has to learn a whole family of solutions, which needs more collocation points and longer training. Surrogate models, described in the {doc}`chapter overview <overview>`, make the opposite trade-off: they are trained once, on many simulator runs, and can then predict new scenarios quickly.
+
 ## References
 
 (pinn-ref-haghighat)=
@@ -213,6 +247,9 @@ Ren, P., Rao, C., Chen, S., Wang, J.-X., Sun, H., & Liu, Y. (2024). SeismicNet: 
 
 (pinn-ref-shi)=
 Shi, R., Mo, Z., & Di, X. (2021). [Physics-informed deep learning for traffic state estimation: A hybrid paradigm informed by second-order traffic models](https://doi.org/10.1609/aaai.v35i1.16132). *Proceedings of the AAAI Conference on Artificial Intelligence, 35*(1), 540–547.
+
+(pinn-ref-waheed)=
+Waheed, U. B. (2022). Kronecker neural networks overcome spectral bias for PINN-based wavefield computation. *IEEE Geoscience and Remote Sensing Letters, 19*, 1–5.
 
 (pinn-ref-ye)=
 Ye, J., Do, N. C., Zeng, W., & Lambert, M. (2022). [Physics-informed neural networks for hydraulic transient analysis in pipeline systems](https://doi.org/10.1016/j.watres.2022.118828). *Water Research, 221*, 118828.
