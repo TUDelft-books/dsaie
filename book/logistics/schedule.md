@@ -250,12 +250,12 @@ You will find links to the slides used for each lecture.
 ---
 
 * Lecture 6.1 - Physics Informed Neural Networks (PINNs): <!-- ({download}`slides<https://surfdrive.surf.nl/files/index.php/s/iK8JDZMnzoFMw3o/download>`) -->
-  1. Physics-Informed Neural Networks <!-- {doc}`../pidl/pinn` -->
+  1. {doc}`../pidl/pinn`
 
 ---
 
 * Exercise 6.1 - PINNs:
-  1. Exercise: Physics-Informed Neural Networks (PINNs) <!-- {doc}`../pidl/exercises-clean/pinn` -->
+  1. {doc}`../pidl/exercises-clean/pinn`
 ```
 
 ```{dropdown} Week 7 - RNNs & Probabilistic Deep Learning 
