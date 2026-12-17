@@ -1,94 +1,136 @@
 [
     {
-        "question": "How is the physics inductive bias implemented in Physics-Informed Neural Networks (PINNs)?",
+        "question": "A PINN for the damped oscillator is trained on measurements taken at times in $[0, 0.4]$. Its ODE residual is evaluated at 30 collocation points, also in $[0, 0.4]$. The prediction fits the measurements but does not follow the oscillation for $t > 0.4$. Which change lets the PINN follow the oscillation after $t = 0.4$? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "By incorporating physical laws directly into the loss function used during the training process.",
+                "answer": "Add more collocation points within $[0, 0.4]$, so the ODE is enforced more densely there.",
+                "correct": false,
+                "feedback": "Incorrect. More points enforce the ODE more tightly where it is already enforced. Nothing in the loss constrains the prediction after $t = 0.4$."
+            },
+            {
+                "answer": "Add an initial-condition loss for $u(0) = 1$ and $\\frac{du}{dt}(0) = 0$, so the ODE has a unique solution.",
+                "correct": false,
+                "feedback": "Incorrect. The exact solution of the ODE is fixed by its initial conditions, but the PINN enforces the ODE only at the collocation points, all in $[0, 0.4]$. The new terms constrain the start of the motion, which the measurements already constrain."
+            },
+            {
+                "answer": "Increase the residual weight $\\omega_{\\mathcal{F}}$, so the physics counts more in the total loss.",
+                "correct": false,
+                "feedback": "Incorrect. A larger weight strengthens the physics only where the residual is evaluated, here in $[0, 0.4]$. It does not reach the times after the last measurement."
+            },
+            {
+                "answer": "Spread the collocation points over $[0, 1]$, including the times after the last measurement.",
                 "correct": true,
-                "feedback": "Correct. PINNs implement the physics inductive bias by embedding physical laws, typically in the form of differential equations, into the loss function."
-            },
-            {
-                "answer": "Through the use of specialized activation functions that mimic physical processes.",
-                "correct": false,
-                "feedback": "Incorrect. While activation functions are important, the key aspect of physics inductive bias in PINNs is the incorporation of physical laws into the loss function."
-            },
-            {
-                "answer": "By pre-training the network on data generated from physical simulations.",
-                "correct": false,
-                "feedback": "Incorrect. Pre-training on simulation data is not the primary method of implementing physics inductive bias in PINNs."
-            },
-            {
-                "answer": "Using a specific architecture that is designed based on the underlying physical system.",
-                "correct": false,
-                "feedback": "Incorrect. While architecture can be important, it's the embedding of physical laws into the loss function that primarily introduces physics inductive bias in PINNs."
-            },
-            {
-                "answer": "By adjusting the weights of the network to align with known physical constants.",
-                "correct": false,
-                "feedback": "Incorrect. The implementation of physics inductive bias in PINNs is not typically done through manual adjustments of weights to align with physical constants."
+                "feedback": "Correct. The physics acts only through the residual loss, at the points where it is evaluated. Collocation points need no measured targets, so they can be placed after the last measurement, where they constrain the prediction."
             }
         ]
     },
     {
-        "question": "What components are typically included in the loss function of Physics-Informed Neural Networks (PINNs) to ensure comprehensive learning?",
+        "question": "The PINN for the damped oscillator is an MLP with $\\tanh$ activations that takes the time $t$ as its input. Why is this network suitable? (Select 2 answers.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "The loss function in PINNs usually consists of data mismatch loss, physics-based loss, and specific losses for boundary and initial conditions.",
+                "answer": "Its architecture encodes the ODE, so every prediction satisfies the equation exactly.",
+                "correct": false,
+                "feedback": "Incorrect. The MLP is an ordinary network. The physics enters through the residual loss as a penalty, so the equation is satisfied only approximately."
+            },
+            {
+                "answer": "The prediction is a continuous function of $t$, so it can be evaluated at any collocation point.",
                 "correct": true,
-                "feedback": "Correct. PINNs typically include a combination of data mismatch loss, physics-based loss, and additional components for boundary and initial conditions to ensure the model accurately represents the physical system."
+                "feedback": "Correct. The MLP returns the solution at whatever time it receives, so the residual can be evaluated anywhere in the domain, not only on a grid."
             },
             {
-                "answer": "A physics-based loss, an initial condition loss and a boundary condition loss.",
+                "answer": "Its $\\tanh$ activations keep the prediction between $-1$ and $1$, the range of the displacement.",
                 "correct": false,
-                "feedback": "Incorrect. Data mismatch loss is also typically included."
+                "feedback": "Incorrect. The output layer is linear, so the prediction is not limited to this range. $\\tanh$ is chosen because it is smooth."
             },
             {
-                "answer": "Data mismatch loss and a combined loss for both boundary and initial conditions, excluding explicit physics-based loss to avoid overfitting.",
-                "correct": false,
-                "feedback": "Incorrect. While boundary and initial conditions are important, the explicit inclusion of a physics-based loss is a key characteristic of PINNs."
-            },
-            {
-                "answer": "Components that compare the network's predictions with both experimental data and simulation results from traditional computational methods.",
-                "correct": false,
-                "feedback": "Incorrect. While comparison with experimental data is common (data mismatch loss), direct comparison with traditional computational simulations is not a standard component of the loss in PINNs."
-            },
-            {
-                "answer": "Weights to adjust the importance of each component in the loss function.",
+                "answer": "Smooth activations give meaningful values for the second derivative $\\frac{d^2u}{dt^2}$ in the residual.",
                 "correct": true,
-                "feedback": "Correct. Weights helps ensure that each component of the loss function contributes appropriately to the training process."
+                "feedback": "Correct. Automatic differentiation computes the derivatives of the network itself. A ReLU network is piecewise linear, so its second derivative is zero almost everywhere."
+            },
+            {
+                "answer": "Its derivatives are computed from the differences between predictions at neighbouring collocation points.",
+                "correct": false,
+                "feedback": "Incorrect. Automatic differentiation gives the exact derivatives of the network's output at each point, without finite differences."
             }
         ]
     },
     {
-        "question": "What are some of the limitations or drawbacks of using PINNs?",
+        "question": "During a flood, water levels are measured at four gauges along a canal. The flow follows the 1D shallow water equations, which contain the bed roughness $n$. The roughness is unknown, while the inflow at the upstream boundary and the initial water levels are known. Which PINN setup can estimate $n$? (Select 1 answer.)",
         "type": "many_choice",
         "answers": [
             {
-                "answer": "The spectral bias of neural networks may lead to challenges in learning complex, high-frequency components in solutions.",
-                "correct": true,
-                "feedback": "Correct. Neural networks, including PINNs, often exhibit spectral bias, which can hinder their ability to capture high-frequency details in data."
-            },
-            {
-                "answer": "PINNs can be computationally inefficient, requiring extensive resources for training and inference.",
-                "correct": true,
-                "feedback": "Correct. The complexity of integrating physical laws into neural networks can lead to increased computational demands."
-            },
-            {
-                "answer": "The use of an incorrect or inappropriate physics-based inductive bias can lead to misleading results and poor model performance.",
-                "correct": true,
-                "feedback": "Correct. Choosing the wrong inductive bias in PINNs can significantly impact the accuracy and reliability of the model's predictions."
-            },
-            {
-                "answer": "PINNs are limited to linear physical systems and cannot model nonlinear dynamics effectively.",
+                "answer": "Residual loss with $n$ trainable and losses for the boundary and initial conditions, with no data loss since the equations are known.",
                 "correct": false,
-                "feedback": "Incorrect. PINNs are capable of modeling both linear and nonlinear systems, depending on how they are constructed."
+                "feedback": "Incorrect. This is a simulation setup. Every value of $n$ has its own solution that satisfies the equations and the conditions, so without the gauge readings nothing in the loss selects the true $n$."
             },
             {
-                "answer": "By definition, they are striclty less accurate than traditional neural networks in scenarios where physical laws are not well understood.",
+                "answer": "Data loss on the gauge readings with $n$ trainable, and no residual loss, so that $n$ is learned from the data alone.",
                 "correct": false,
-                "feedback": "Incorrect. While it's true that the effectiveness of PINNs is linked to the understanding of the physical laws, they are not inherently less accurate than traditional neural networks in such scenarios."
+                "feedback": "Incorrect. The roughness appears only in the equations. Each unknown is updated only through the loss terms in which it appears, so without the residual loss $n$ keeps its initial value."
+            },
+            {
+                "answer": "Data loss on the gauge readings, residual loss with $n$ trainable, and losses for the known boundary and initial conditions.",
+                "correct": true,
+                "feedback": "Correct. This is an inverse problem. The data loss ties the prediction to the measurements, and the residual loss is small only when the prediction and $n$ together satisfy the equations. With only four gauges, the known conditions are needed to determine the flow along the rest of the canal."
+            },
+            {
+                "answer": "Data loss, residual loss and losses for the known conditions, with $n$ fixed at a typical value from a handbook.",
+                "correct": false,
+                "feedback": "Incorrect. This is a hybrid model, which assumes the equations are fully known. With $n$ fixed, the PINN produces no estimate of $n$, and a wrong value makes the residual enforce the wrong physics."
+            }
+        ]
+    },
+    {
+        "question": "A PINN simulates the oscillator with $k = 400$ from its initial conditions $u(0) = 1$ and $\\frac{du}{dt}(0) = 0$. The total loss adds the initial-condition loss and the residual loss at 100 collocation points with equal weights. After training, the residual loss is close to zero, but the prediction is close to $u = 0$ over the whole interval, even at $t = 0$. What is the most likely cause? (Select 1 answer.)",
+        "type": "many_choice",
+        "answers": [
+            {
+                "answer": "The 100 collocation points are too few to resolve the oscillation on $[0, 1]$.",
+                "correct": false,
+                "feedback": "Incorrect. With $k = 400$, the solution completes about three oscillations on $[0, 1]$, so 100 points give about 31 per oscillation. Too few points would also not explain why the prediction misses $u(0) = 1$."
+            },
+            {
+                "answer": "The residual loss outweighs the initial-condition loss, and $u = 0$ makes the residual zero.",
+                "correct": true,
+                "feedback": "Correct. An error of 0.01 in the displacement adds $10^{-4}$ to the initial-condition loss but about $(400 \\times 0.01)^2 = 16$ to the residual loss, so the optimizer works almost only on the residual. An oscillator at rest satisfies the ODE exactly. This is why Task 1 multiplies the residual loss by $10^{-4}$."
+            },
+            {
+                "answer": "Spectral bias prevents the network from learning the oscillation of the solution.",
+                "correct": false,
+                "feedback": "Incorrect. Spectral bias slows the learning of rapid variations, as in Task 3 with $k = 6400$. Here the solution varies slowly, and the prediction misses even the initial condition, which points to the weights of the loss terms."
+            },
+            {
+                "answer": "The ODE leaves out a physical process, so the residual conflicts with the initial conditions.",
+                "correct": false,
+                "feedback": "Incorrect. A simplified equation still has solutions that start from $u(0) = 1$. Without friction, for example, the oscillation keeps a constant amplitude instead of dying out. The residual and the initial conditions can be satisfied together, so a missing process alone would not keep the prediction at zero."
+            }
+        ]
+    },
+    {
+        "question": "A PINN computes the displacement $u(x)$ along a steel bar that is fixed at one end and pulled by a force $F$ at the other. It is trained with the residual of the governing ODE and the boundary conditions at the two ends. The stress in the bar is then computed as $\\sigma = E\\,\\frac{du}{dx}$. Which statements are correct? (Select 2 answers.)",
+        "type": "many_choice",
+        "answers": [
+            {
+                "answer": "Measurements of the displacement are needed to train the PINN.",
+                "correct": false,
+                "feedback": "Incorrect. This is a simulation task. The residual and boundary condition losses are enough, and no data loss is needed."
+            },
+            {
+                "answer": "A small error in the predicted $u$ can cause a much larger error in the stress.",
+                "correct": true,
+                "feedback": "Correct. The stress depends on the derivative of the prediction. A small ripple in $u$ can have a steep slope, so it changes the stress much more than the displacement."
+            },
+            {
+                "answer": "Training is fast, because the PINN needs no measurements.",
+                "correct": false,
+                "feedback": "Incorrect. At every training step, the residual and its derivatives are evaluated at all collocation points. For a forward problem like this, a numerical solver is usually faster."
+            },
+            {
+                "answer": "To find the stress for a different force $F$, we must train a new PINN.",
+                "correct": true,
+                "feedback": "Correct. The PINN takes only $x$ as input, and $F$ enters through the boundary condition in the loss. A trained PINN represents one solution, for one force."
             }
         ]
     }

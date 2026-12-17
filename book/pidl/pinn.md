@@ -230,6 +230,13 @@ Training a PINN is expensive. At every training step, the residual is evaluated 
 
 A PINN takes only the coordinates as input, here the time $t$. The parameters of the equation, the initial conditions and the extent of the domain enter only through the loss. A trained PINN therefore represents a single solution: one oscillator, with fixed $m$, $\mu$ and $k$, starting from $u(0) = 1$, on $t \in [0, 1]$. To predict the motion from $u(0) = 0.5$, or for a stiffer spring, we have to train a new PINN. The same holds in space: a PINN trained for one geometry, such as a beam of a given length or a floodplain with a given terrain, does not transfer to another. We could add the parameters or the initial conditions as extra inputs, but then the network has to learn a whole family of solutions, which needs more collocation points and longer training. Surrogate models, described in the {doc}`chapter overview <overview>`, make the opposite trade-off: they are trained once, on many simulator runs, and can then predict new scenarios quickly.
 
+```{admonition} Exam questions
+:class: danger
+For the exam, you should be able to compare the ways of combining physics and data described in the {doc}`chapter overview <overview>`, and explain how a PINN uses physics as an inductive bias through its loss function. You should know what each loss term measures, what collocation points are, and why a PINN uses an MLP with smooth activations that takes the coordinates as inputs. Given a problem, you should be able to tell whether it is a simulation, an inverse problem or a hybrid model, and which loss terms it needs. Finally, you should be able to explain the main limitations of PINNs.
++++
+{bdg-primary}`written-exam`
+```
+
 ## References
 
 (pinn-ref-haghighat)=

@@ -33,8 +33,6 @@ In this chapter, we focus on PINNs. They use an ordinary neural network and add 
 
 - {doc}`exercises-clean/pinn`
 
-<!-- Hidden until released
 ## Quiz
 
 - {doc}`review`
--->
