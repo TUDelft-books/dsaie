@@ -1,0 +1,28 @@
+[
+    {
+        "question": "A water board has a calibrated hydrodynamic model of a polder, and one run takes several hours. To plan evacuations, they want flood maps for 5,000 dike-breach scenarios, with different breach locations and with roughness values sampled from their uncertainty range. Which approach makes this practical? (Select 1 answer.)",
+        "type": "many_choice",
+        "answers": [
+            {
+                "answer": "Train a network that corrects the simulator using water levels measured at gauges, and apply it to every scenario.",
+                "correct": false,
+                "feedback": "Incorrect. The correction makes each simulator prediction more accurate, but the simulator still has to run for every scenario, so 5,000 runs of several hours remain. The correction also needs measurements from real breaches, and few exist."
+            },
+            {
+                "answer": "Train a surrogate model on a few hundred simulator runs that span the breach locations and roughness values.",
+                "correct": true,
+                "feedback": "Correct. The simulator runs are paid for once, and afterwards each scenario takes far less time than a full run. The surrogate is reliable only within the range of the simulated scenarios, and it inherits the simulator's errors."
+            },
+            {
+                "answer": "Train one PINN with the shallow water equations in its residual loss, and evaluate it for every scenario.",
+                "correct": false,
+                "feedback": "Incorrect. A PINN takes only the coordinates as input. The breach location and roughness enter through the loss, so each scenario needs its own trained PINN. For forward simulation with known parameters, the numerical model is usually faster."
+            },
+            {
+                "answer": "Train a purely data-driven network on water depths measured in the polder during past floods.",
+                "correct": false,
+                "feedback": "Incorrect. Few breaches have been measured, far too few to learn how water spreads from any breach location. Without physics, the network can also break mass conservation for breaches unlike the recorded ones."
+            }
+        ]
+    }
+]

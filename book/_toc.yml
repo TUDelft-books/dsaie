@@ -115,7 +115,7 @@ parts:
       - file: pidl/pinn
       - file: pidl/exercises-clean/pinn
       #- file: pidl/exercises/pinn
-      #- file: pidl/review
+      - file: pidl/review
     #- file: rnn/overview.md
       #sections:
       #- file: rnn/rnn
