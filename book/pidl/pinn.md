@@ -75,28 +75,30 @@ The loss components needed for a Physics-Informed Neural Network (PINN) depend o
   - **Data Loss** ($\mathcal{L}_{\mathcal{D}}$).
 
 #### **2. Inverse Problems**
-- **Description**: Estimate unknown parameters of the governing equations, such as a friction coefficient, from observed data. The unknown parameters are trained together with the network weights (see {numref}`pinn_inverse`).
+- **Description**: Estimate unknown quantities from observed data. These are often parameters of the governing equations, such as a friction coefficient, but they can also be source terms or boundary and initial conditions, such as an unknown inflow. The unknowns are trained together with the network weights (see {numref}`pinn_inverse`). Each unknown is updated only through the loss terms in which it appears.
 - **Required Loss Components**:
   - **Data Loss** ($\mathcal{L}_{\mathcal{D}}$): Ensures the model predictions align with the observed data.
   - **Residual Loss** ($\mathcal{L}_{\mathcal{F}}$): Enforces the governing equations, which contain the unknown parameters.
-- **Optional**:
-  - **Boundary/Initial Condition Loss** ($\mathcal{L}_{\mathcal{B}}$): May be included if additional constraints are available.
+- **If Known**:
+  - **Boundary/Initial Condition Loss** ($\mathcal{L}_{\mathcal{B}}$): Include the conditions that are known. They are needed when the data alone do not determine the solution, for example when a few sensors measure the solution of a PDE in a 2D or 3D domain.
 
 #### **3. Hybrid Models (Data + Physics)**
 - **Description**: Reconstruct or forecast the solution of a partially observed system whose governing equations are fully known. The data constrain the solution where measurements exist, and the physics constrains it in the rest of the domain.
 - **Required Loss Components**:
   - **Data Loss** ($\mathcal{L}_{\mathcal{D}}$): Fits the model predictions to the labeled data.
   - **Residual Loss** ($\mathcal{L}_{\mathcal{F}}$): Ensures physical consistency based on the governing equations.
-- **Optional**:
-  - **Boundary/Initial Condition Loss** ($\mathcal{L}_{\mathcal{B}}$): Useful when parts of the domain lack data or require explicit boundary conditions.
+- **If Known**:
+  - **Boundary/Initial Condition Loss** ($\mathcal{L}_{\mathcal{B}}$): Include the conditions that are known. As for inverse problems, they are needed when the data alone do not determine the solution. For example, a flood forecast based on a few water-level gauges also needs the inflow at the upstream boundary.
 
 ### Summary Table
 
-| Task                     | $\mathcal{L}_{\mathcal{D}}$ | $\mathcal{L}_{\mathcal{B}}$ | $\mathcal{L}_{\mathcal{F}}$ | Equation parameters trained |
-|--------------------------|-----------------------------|-----------------------------|-----------------------------|-----------------------------|
-| Simulation               | Not Needed                 | Required                    | Required                    | No                          |
-| Inverse Problems         | Required                   | Optional                    | Required                    | Yes                         |
-| Hybrid Models            | Required                   | Optional                    | Required                    | No                          |
+| Task                     | $\mathcal{L}_{\mathcal{D}}$ | $\mathcal{L}_{\mathcal{B}}$ | $\mathcal{L}_{\mathcal{F}}$ | Unknowns trained (parameters, sources, conditions) |
+|--------------------------|-----------------------------|-----------------------------|-----------------------------|----------------------------------------------------|
+| Simulation               | Not Needed                 | Required                    | Required                    | No                                                 |
+| Inverse Problems         | Required                   | If known\*                  | Required                    | Yes                                                |
+| Hybrid Models            | Required                   | If known\*                  | Required                    | No                                                 |
+
+\* Needed when the data alone do not determine the solution, for example with a few sensors in a PDE problem.
 
 ## Example: 1D Damped Harmonic Oscillator
 To see how the PINN framework works in practice, consider the 1D damped harmonic oscillator: a mass on a spring whose oscillation slowly dies out because of friction ({numref}`pinn_oscillator`). This example follows {ref}`Moseley (2021) <pinn-ref-moseley>`.
