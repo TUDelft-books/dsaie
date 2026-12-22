@@ -78,7 +78,7 @@
             {
                 "answer": "The linear feedback loop of gated RNNs ensures that the gradients are reset at each time step, preventing vanishing or exploding.",
                 "correct": false,
-                "feedback": "Incorrect. Gradients are not reset; they are regulated to avoid diminishing or exploding."
+                "feedback": "Incorrect. Gradients are not reset; they are regulated to avoid diminishing."
             },
             {
                 "answer": "Gates amplify the gradients at each step to counteract any potential decrease in their magnitude.",
@@ -143,9 +143,9 @@
                 "feedback": "Incorrect. That is the function of the output gate."
             },
             {
-                "answer": "It modulates the gradient flow during backpropagation to prevent exploding gradients.",
+                "answer": "It detects gradients that become too large during backpropagation and removes them.",
                 "correct": false,
-                "feedback": "Incorrect. While gates influence gradient flow, the forget gate's primary role is in state management."
+                "feedback": "Incorrect. The forget gate acts on the cell state and does not check the size of the gradients. Its value does affect how much of the gradient is passed back in time: the closer it is to 1, the better the gradient is preserved."
             }
         ]
     },
