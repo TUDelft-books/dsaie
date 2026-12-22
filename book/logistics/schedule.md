@@ -261,10 +261,10 @@ You will find links to the slides used for each lecture.
 ```{dropdown} Week 7 - RNNs & Probabilistic Deep Learning 
 |              | Monday        | Tuesday      | Wednesday    | Thursday     | Friday   |
 | :----------- | ------        | -------      | ---------    | --------     | -----:   |
-| 13:45~14:30  | Lecture 7.1   | Lecture 7.2  | -            | Project      | Project  |
-| 14:45~15:30  | Exercise 7.1  | Exercise 7.2 | -            | Project      | Project  |
-| 15:45~16:30  | Exercise 7.1  | Lecture 7.3  | -            | Project      | Project  |
-| 16:45~17:30  | Exercise 7.1  | Exercise 7.3 | -            | Project      | Project  |
+| 13:45~14:30  | Lecture 7.1   | Lecture 7.2  | -            | Lecture 7.3  | Project  |
+| 14:45~15:30  | Exercise 7.1  | Exercise 7.3 | -            | Exercise 7.4 | Project  |
+| 15:45~16:30  | Exercise 7.1  |              | -            |              | Project  |
+| 16:45~17:30  | Exercise 7.2  |              | -            |              | Project  |
 ---
 
 **Contents**
@@ -273,8 +273,11 @@ You will find links to the slides used for each lecture.
   1. {doc}`../rnn/rnn`
 ---
 
-* Exercise 7.1 - Forecasting Water Demand (Part 1 and Part 2):
+* Exercise 7.1 - Forecasting Water Demand (Part 1):
   1. {doc}`../rnn/exercises-clean/waterdemand_rnn_part_1`
+---
+
+* Exercise 7.2 - Forecasting Water Demand (Part 2):
   1. {doc}`../rnn/exercises-clean/waterdemand_rnn_part_2`
 ---
 
@@ -282,7 +285,7 @@ You will find links to the slides used for each lecture.
   1. {doc}`../rnn/lstm_gru`
 ---
 
-* Exercise 7.2 - Forecasting Water Demand (Part 3):
+* Exercise 7.3 - Forecasting Water Demand (Part 3):
   1. {doc}`../rnn/exercises-clean/waterdemand_rnn_part_3`
 ---
 
@@ -291,7 +294,7 @@ You will find links to the slides used for each lecture.
   2. {doc}`../probdl/mcd`
 ---
 
-* Exercise 7.3 - Forecasting Water Demand (Part 4):
+* Exercise 7.4 - Forecasting Water Demand (Part 4):
   1. {doc}`../probdl/exercises-clean/waterdemand_rnn_part_4`
 ```
 
