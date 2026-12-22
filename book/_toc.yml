@@ -116,24 +116,24 @@ parts:
       - file: pidl/exercises-clean/pinn
       #- file: pidl/exercises/pinn
       - file: pidl/review
-    #- file: rnn/overview.md
-      #sections:
-      #- file: rnn/rnn
-      #- file: rnn/exercises-clean/waterdemand_rnn_part_1
-      ##- file: rnn/exercises/waterdemand_rnn_part_1
-      #- file: rnn/exercises-clean/waterdemand_rnn_part_2
-      ##- file: rnn/exercises/waterdemand_rnn_part_2
-      #- file: rnn/lstm_gru
-      #- file: rnn/exercises-clean/waterdemand_rnn_part_3
-      ##- file: rnn/exercises/waterdemand_rnn_part_3
-      #- file: rnn/review
-    #- file: probdl/overview.md
-      #sections:
-      #- file: probdl/dropout
-      #- file: probdl/mcd
-      #- file: probdl/exercises-clean/waterdemand_rnn_part_4
-      ##- file: probdl/exercises/waterdemand_rnn_part_4
-      #- file: probdl/review
+    - file: rnn/overview.md
+      sections:
+      - file: rnn/rnn
+      - file: rnn/exercises-clean/waterdemand_rnn_part_1
+      #- file: rnn/exercises/waterdemand_rnn_part_1
+      - file: rnn/exercises-clean/waterdemand_rnn_part_2
+      #- file: rnn/exercises/waterdemand_rnn_part_2
+      - file: rnn/lstm_gru
+      - file: rnn/exercises-clean/waterdemand_rnn_part_3
+      #- file: rnn/exercises/waterdemand_rnn_part_3
+      - file: rnn/review
+    - file: probdl/overview.md
+      sections:
+      - file: probdl/dropout
+      - file: probdl/mcd
+      - file: probdl/exercises-clean/waterdemand_rnn_part_4
+      #- file: probdl/exercises/waterdemand_rnn_part_4
+      - file: probdl/review
     #- file: llm/overview.md
       #sections:
       #- file: llm/NLP_Tokenization

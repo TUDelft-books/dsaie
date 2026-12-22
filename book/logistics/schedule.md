@@ -261,38 +261,41 @@ You will find links to the slides used for each lecture.
 ```{dropdown} Week 7 - RNNs & Probabilistic Deep Learning 
 |              | Monday        | Tuesday      | Wednesday    | Thursday     | Friday   |
 | :----------- | ------        | -------      | ---------    | --------     | -----:   |
-| 13:45~14:30  | Lecture 7.1   | Lecture 7.2  | -            | Lecture  7.3 | Project  |
-| 14:45~15:30  | Exercise 7.1  | Exercise 7.2 | -            | Exercise 7.3 | Project  |
-| 15:45~16:30  | Exercise 7.1  | Exercise 7.2 | -            | Exercise 7.3 | Project  |
-| 16:45~17:30  | Exercise 7.1  | Exercise 7.2 | -            | Exercise 7.3 | Project  |
+| 13:45~14:30  | Lecture 7.1   | Lecture 7.2  | -            | Lecture 7.3  | Project  |
+| 14:45~15:30  | Exercise 7.1  | Exercise 7.3 | -            | Exercise 7.4 | Project  |
+| 15:45~16:30  | Exercise 7.1  |              | -            |              | Project  |
+| 16:45~17:30  | Exercise 7.2  |              | -            |              | Project  |
 ---
 
 **Contents**
 
 * Lecture 7.1 - Recurrent Neural Networks (RNNs): <!-- ({download}`slides<https://surfdrive.surf.nl/s/bbmRQtK5Fp2cWFJ/download>`) -->
-  1. Recurrent Neural Networks <!-- {doc}`../rnn/rnn` -->
+  1. {doc}`../rnn/rnn`
 ---
 
-* Exercise 7.1 - Forecasting Water Demand (Part 1 and Part 2):
-  1. Drinking Water Demand Forecasting with Recurrent Neural Networks - Part 1 <!-- {doc}`../rnn/exercises-clean/waterdemand_rnn_part_1` -->
-  1. Drinking Water Demand Forecasting with Recurrent Neural Networks - Part 2 <!-- {doc}`../rnn/exercises-clean/waterdemand_rnn_part_2` -->
+* Exercise 7.1 - Forecasting Water Demand (Part 1):
+  1. {doc}`../rnn/exercises-clean/waterdemand_rnn_part_1`
+---
+
+* Exercise 7.2 - Forecasting Water Demand (Part 2):
+  1. {doc}`../rnn/exercises-clean/waterdemand_rnn_part_2`
 ---
 
 * Lecture 7.2 - Gated RNNs: LSTMs & GRUs: <!-- ({download}`slides<https://surfdrive.surf.nl/s/gN9ZTASCaDpf289/download>`) -->
-  1. Long Short-Term Memory and Gated Recurrent Units <!-- {doc}`../rnn/lstm_gru` -->
+  1. {doc}`../rnn/lstm_gru`
 ---
 
-* Exercise 7.2 - Forecasting Water Demand (Part 3):
-  1. Drinking Water Demand Forecasting with Recurrent Neural Networks - Part 3 <!-- {doc}`../rnn/exercises-clean/waterdemand_rnn_part_3` -->
+* Exercise 7.3 - Forecasting Water Demand (Part 3):
+  1. {doc}`../rnn/exercises-clean/waterdemand_rnn_part_3`
 ---
 
 * Lecture 7.3 - Dropout Regularization and Probabilistic Deep Learning with Monte Carlo Dropout: <!-- ({download}`slides<https://surfdrive.surf.nl/s/dg3xPmpB4YbLajD/download>`) -->
-  1. Dropout Regularization <!-- {doc}`../probdl/dropout` -->
-  2. Monte Carlo Dropout <!-- {doc}`../probdl/mcd` -->
+  1. {doc}`../probdl/dropout`
+  2. {doc}`../probdl/mcd`
 ---
 
-* Exercise 7.3 - Forecasting Water Demand (Part 4):
-  1. Drinking Water Demand Forecasting with Recurrent Neural Networks - Part 4 <!-- {doc}`../probdl/exercises-clean/waterdemand_rnn_part_4` -->
+* Exercise 7.4 - Forecasting Water Demand (Part 4):
+  1. {doc}`../probdl/exercises-clean/waterdemand_rnn_part_4`
 ```
 
 ```{dropdown} Week 8 - NLPs, LLMs & Agentic AI

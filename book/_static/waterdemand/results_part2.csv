@@ -1,0 +1,15 @@
+Part,Model,Forecast,Parameters,Validation RMSE [L/s],Test RMSE [L/s],Training time [s]
+1,Same hour last week,1 hour,0,59.2,63.4,0
+1,Linear regression,1 hour,169,32.2,38.0,0
+1,MLP,1 hour,109313,30.9,35.4,35
+1,RNN,1 hour,16897,56.1,52.5,54
+1,"MLP, tuned",1 hour,109313,30.9,35.4,31
+1,"RNN, tuned",1 hour,16897,42.4,44.3,52
+2,Same hour last week,"24 hours, direct",0,59.2,63.5,0
+2,Linear regression,"24 hours, direct",4056,41.6,53.7,0
+2,MLP,"24 hours, recursive",109313,43.6,54.2,0
+2,RNN,"24 hours, recursive",16897,74.0,71.2,0
+2,MLP,"24 hours, direct",115224,46.6,54.1,32
+2,RNN,"24 hours, direct",19864,61.2,68.5,52
+2,Deep RNN,"24 hours, direct",204056,68.3,63.2,91
+2,RNN encoder-decoder,"24 hours, direct",198145,59.8,73.2,76

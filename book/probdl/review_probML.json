@@ -25,8 +25,8 @@
             },
             {
                 "answer": "L2 Regularization: Applies a penalty based on the squared magnitude of the weights, discouraging large weights in the model.",
-                "correct": false,
-                "feedback": "Incorrect. L2 regularization, though widely used in traditional machine learning, can be less effective in deep learning for large models, as these models often require a complex interplay of large weight values for optimal performance."
+                "correct": true,
+                "feedback": "Correct. L2 regularization is widely used in deep learning, usually in the form of weight decay. The AdamW optimizer used in the exercises applies it by default."
             }
         ]
     },

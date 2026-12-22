@@ -6,7 +6,7 @@ Recurrent Neural Networks (RNNs) are a type of artificial neural network designe
 
 - **Shared parameters**: Unlike multi-layer perceptrons, RNNs use the same parameters for each input, reducing the complexity of parameters and allowing the model to generalize to sequences of varying lengths.
 
-- **Architecture**: RNNs have a unique architecture that processes input data in a sequential manner, with the output from the previous step being fed as input to the current step. This allows the network to capture temporal dependencies in the data.
+- **Sequential processing**: RNNs read a sequence one element at a time. At each step, the network combines the current input with the hidden state from the previous step to compute the new hidden state.
 
 
 RNNs have various applications, such as natural language processing, translation and speech recognition. They have been now replaced in most of these tasks by the more powerful transformer architecture (i.e., GPT). That said, they are still very useful from an educational perspective and they can still be employed succesfully in our field when the amount of data we have is insufficient to exploit the scaling capabilities of transformers. Typical applications include signal processing, time series prediction and forecasting.
