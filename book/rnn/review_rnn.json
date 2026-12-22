@@ -30,9 +30,9 @@
         "type": "many_choice",
         "answers": [
             {
-                "answer": "MLPs face challenges with longer sequences due to the exponential increase in the dimensions of the input layer",
+                "answer": "Every extra time step adds input dimensions to an MLP, and the number of training samples needed can grow exponentially with the number of input dimensions",
                 "correct": true,
-                "feedback": "Correct. MLPs suffer from the curse of dimensionality with longer sequences."
+                "feedback": "Correct. The input of an MLP grows linearly with the sequence length, but the data needed to learn from it can grow exponentially. RNNs process one time step at a time with shared weights."
             },
             {
                 "answer": "The length of the sequence does not affect the performance of MLPs, only the number of input sequences to handle has an impact.",

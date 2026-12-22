@@ -1,269 +1,299 @@
 # Recurrent Neural Networks
 
-## Brief Overview
+To predict how much water a river will carry tomorrow, knowing today's rainfall is not enough. The answer also depends on how wet the soil is and how much snow is waiting to melt, and these depend on the weather of the past weeks and months. A model for this task has to read a series of measurements in order and keep track of what has happened so far.
 
-In today's lecture, we introduce **Recurrent Neural Networks (RNNs)** and their role in processing sequential data. We compare RNNs with Multi-Layer Perceptrons (MLPs), noting a key difference: RNNs use shared weights across time steps, which makes them more efficient for tasks involving time-dependent data. This concept should be familiar to you after you have been working with CNNs last week.
+A **recurrent neural network** (RNN) does this with a **hidden state**, a vector that serves as its memory. The network reads the sequence one time step at a time. At each step, it combines the current input with the hidden state from the previous step to compute a new hidden state. The network is called *recurrent* because of this loop. It can process river data, but also text, sensor readings and other time series.
 
-We looked at different ways RNNs are used. Some RNNs produce outputs at every time step, which is useful for tasks that require predicting an output for each element in the input sequence. Others are designed to take a whole sequence of inputs and produce just one output, which is helpful for tasks like summarizing information or making a single prediction at the end of a sequence (e.g., time series analysis).
+In this lecture, we compare RNNs with Multi-Layer Perceptrons (MLPs) and 1D convolutions, and see how sharing weights across time steps makes them efficient. We then look at the ways an RNN can produce its outputs, and use drinking water demand as an example to forecast the next hour and the next 24 hours. Finally, we introduce three more advanced designs: **encoder-decoder**, **bidirectional** and **deep** RNNs.
 
-Then we will discover more advanced RNNs, such as the **Encoder-Decoder** architecture which is particularly suitable for tasks that involve turning one sequence into another, potentially of a different length. We will see that the *encoder* part of the network condenses the input sequence into a latent representation known as context, while the *decoder* uses this summary to generate the target sequence step by step.
+**Resources**
 
-We will also briefly introduce **Bidirectional RNNs (Bi-RNNs)**, which read sequences forwards and backwards to better understand the context. However, we will see that they are not suitable for real-time tasks because they need to see all the data, including data from the future, to work. Finally, we will look into **Deep RNNs**, which have multiple layers vertically stacked. These networks may be better at recognizing complex patterns because they can process information at different levels by leveraging an *hierarchical inductive bias*. 
+- Ian Goodfellow, Yoshua Bengio and Aaron Courville, *Deep Learning* (MIT Press, 2016), chapter 10 up to and including section 10.5. You do not need the parts highlighted in <span style="color:red">**red**</span> in [this version of the chapter](https://surfdrive.surf.nl/files/index.php/s/SjyZ8qZk121D9Jx). [Book website](https://www.deeplearningbook.org/)
 
-## Resources
+## Sequential Inductive Bias
 
-[Slides](https://surfdrive.surf.nl/files/index.php/s/EuECF68nZakeXDo)
+In the [introduction to deep learning](../intro_deeplearning/introduction.md), we saw that an inductive bias is an assumption built into a model. RNNs have a **sequential inductive bias**, which combines two assumptions:
 
-Chapter 10 until 10.5 {bdg-muted}`goodfellow-dl` but NOT the part in <span style="color:red">**RED**</span>
+1. **Nearby elements in a sequence are highly correlated.** The discharge of a river today is usually close to that of yesterday.
+2. **Patterns repeat over time.** In a river fed by melting snow, for example, the discharge rises every spring.
 
-## What is an RRN?
-Recurrent neural networks are a type of artificial neural network designed to recognize patterns in sequences of data, such as text, sensor readings, and other times series data. They are called "recurrent" because because of a hidden array representing "memory" that is passed from one step of the network to the next. This allows RNNs to learn from the past and make predictions about the future.
+RNNs build in these assumptions by using the same parameters at every time step. You have already seen this idea in CNNs, which apply the same filter at every position.
 
-RNNs learn shared parameters to implement a **sequential inductive bias**:
-1. Nearby elements in a sequence are **highly** correlated.
-2. Patterns repeat over "time".
+{numref}`rnn_hydrograph_training` shows an RNN learning to predict streamflow from meteorological data and the characteristics of the river catchment. The plot is a **hydrograph**, which shows how the discharge of a river changes over time. As training advances, the predictions move closer to the observed discharge and reproduce its yearly peaks.
 
-The figure below illustrates the progression of the RNN's training process, where the model is being trained to predict streamflow based on meteorological inputs and river catchment characteristics. As training advances, the RNN increasingly captures the periodic patterns observed in the hydrograph[^1].
-
-```{figure} ../figures/images/copyrighted/example_rnn_data.png
-:alt: example_rnn_data
+```{figure} ../figures/example_rnn_data.png
+:name: rnn_hydrograph_training
+:alt: Line plot of river discharge over three years. The first predictions are almost flat. The curves predicted after more training epochs come closer to the observed yearly peaks.
 :height: 350px
 :align: center
 
-Kratzert, Frederik, et al. "Rainfall–runoff modelling using long short-term memory (LSTM) networks." Hydrology and Earth System Sciences 22.11 (2018): 6005-6022
+Observed discharge (blue) and predictions after an increasing number of training epochs, from grey and yellow to dark red. Figure from {cite:t}`rnn-kratzert2018rainfall`.
 ```
-[^1]: Hydrographs represent river discharge or flow rate over time.
 
 ## RNN vs MLP
 
-Consider the following example in natural language processing that highlights why sequential processing matters. 
+Suppose we train an MLP and an RNN to find which number in a sentence is a year. In the sentence "In **2009** I went to Nepal", both models learn to identify "2009". We then test them on "I went to Nepal in **2009**". {numref}`rnn_vs_mlp_year` shows how each model processes the two sentences.
 
-Let's say we train both an MLP and an RNN model on sentences containing years, with the task of identifying which number in a sentence represents a year. For example, in the sentence "In **2009** I went to Nepal", both models learn to identify "2009" as a year.
+```{figure} ../figures/rnn_vs_mlp_year.svg
+:name: rnn_vs_mlp_year
+:alt: Two networks process two sentences. The MLP has one set of weights per word position, and the weights trained to find the year always read the second word. It answers 2009 for the training sentence and went for the test sentence. The RNN applies the same weights to every word and passes a hidden state along the sentence. It answers 2009 for both.
+:width: 100%
+:align: center
 
-Now, let's test the models on a similar sentence with different word order: "I went to Nepal in **2009**". An MLP may struggle here because of its fundamental architecture: it processes each word position as a separate input feature, without any mechanism to maintain relationships between words in different positions. So when "2009" appears in a different position than what was seen during training, the MLP may not recognize that it serves the same function. Additionally, MLPs require fixed-size inputs, meaning they cannot naturally handle sequences of varying lengths.
+The MLP weights that learned to find the year are tied to the second position, so in the test sentence they read "went". The RNN applies the same weights to every word, and its hidden state carries the year to the end of the sentence.
+```
 
-In contrast, an RNN is designed to process inputs sequentially, maintaining a hidden state that captures the relationships between words regardless of their position. This hidden state is updated at each time step, allowing the RNN to understand that "2009" is a year whether it appears at the beginning or end of the sequence. Furthermore, RNNs can handle variable-length sequences naturally, as they process one element at a time and can continue this process for any sequence length.
+The MLP takes the whole sentence at once, as one long vector with separate weights for each word position. It has learned to find the year in the second position, and this does not carry over to the sixth. It may therefore miss the year in the new sentence. An MLP also needs inputs of a fixed size, so it cannot naturally handle sentences of different lengths.
 
-> **Note:** This example is simplified for illustration. In practice, words are not directly fed to neural networks as raw text. Instead, they are first converted into numerical representations: typically, words are mapped to indices in a vocabulary, then transformed into dense vector representations called word embeddings. These embeddings capture semantic relationships between words and serve as the actual input to the neural networks.
+The RNN reads the sentence one word at a time and applies the same weights to each word. What it has learned about "2009" still applies when the year comes at the end, and its hidden state carries information about the words that came before. Because it processes one element at a time, the RNN can continue for a sequence of any length.
 
-**MLPs have the following properties:**
-- No loops or memory mechanism
-- Process inputs independently and in parallel
-- Outputs are computed using:
+```{admonition} From words to numbers
+:class: tip
+This example is simplified, because neural networks do not read raw text. In practice, each word is mapped to an index in a vocabulary and then converted into a vector of numbers called a **word embedding**. Embeddings capture relationships in meaning between words, and they are the actual input to the network. We will discuss word embeddings in a few lectures.
+```
 
-$$
-\mathbf{h} = f(\mathbf{U}^T \mathbf{x} + \mathbf{b}_h)
-$$
+We can see the same difference in the equations. An MLP with one hidden layer computes its hidden units $\mathbf{h}$ and its outputs $\mathbf{o}$ in a single pass:
 
-$$
-\mathbf{o} = g(\mathbf{V}^T \mathbf{h} + \mathbf{b}_o)
-$$
+```{math}
+:label: rnn_mlp_equations
+\begin{aligned}
+\mathbf{h} &= f(\mathbf{U} \mathbf{x} + \mathbf{b}_h),\\
+\mathbf{o} &= g(\mathbf{V} \mathbf{h} + \mathbf{b}_o).
+\end{aligned}
+```
 
-**RNNs, on the other hand, are characterized by:**
-- A loop within the hidden layer
-- A memory vector that persists across time steps
-- Sequential processing of inputs to account for temporal dependencies 
-- Sequential output computation with a time variable $t$ tracking position
+The vector $\mathbf{x}$ contains the whole sequence. The weights $\mathbf{U}$ connect the input to the hidden layer and the weights $\mathbf{V}$ connect the hidden layer to the output. The vectors $\mathbf{b}_h$ and $\mathbf{b}_o$ are biases, and $f$ and $g$ are activation functions. There is no loop, so the MLP has no memory of the inputs it processed before.
 
-$$
-\mathbf{h}^{(t)} = f(\mathbf{U}^T \mathbf{x}^{(t)} + \mathbf{W}^T \mathbf{h}^{(t-1)} + \mathbf{b}_h)
-$$
+An RNN performs these two calculations at every time step $t$, using only the input $\mathbf{x}^{(t)}$ of that step:
 
-$$
-\mathbf{o}^{(t)} = g(\mathbf{V}^T \mathbf{h}^{(t)}+ \mathbf{b}_o)
-$$
+```{math}
+:label: rnn_equations
+\begin{aligned}
+\mathbf{h}^{(t)} &= f(\mathbf{U} \mathbf{x}^{(t)} + \mathbf{W} \mathbf{h}^{(t-1)} + \mathbf{b}_h),\\
+\mathbf{o}^{(t)} &= g(\mathbf{V} \mathbf{h}^{(t)} + \mathbf{b}_o).
+\end{aligned}
+```
 
-A visual comparison is provided in Figure {numref}`mlp_vs_rnn` below:
+The new term $\mathbf{W} \mathbf{h}^{(t-1)}$ is the loop in the hidden layer. It adds the previous hidden state, multiplied by the weights $\mathbf{W}$, to the calculation of the new one. This is how information about earlier inputs reaches the current step. {numref}`mlp_vs_rnn` compares the two networks.
 
 ```{figure} ../figures/MLP_vs_RNN_structure.svg
 :name: mlp_vs_rnn
+:alt: On the left, six inputs connect to one hidden unit, which connects to one output. On the right, a single input connects to a hidden unit with a loop back to itself, which connects to one output.
 :height: 350px
 :align: center
-MLP and RNN structures
+
+The MLP receives all time steps together, each with its own weights in $\mathbf{U}$. The RNN receives one time step at a time, and the loop through $\mathbf{W}$ passes the hidden state on to the next step.
 ```
 
-## Shared weights
+## Shared Weights
 
-Let's now explore a crucial feature of RNNs: shared weights across time steps. 
+An RNN uses the same three sets of weights at every time step:
 
-In RNNs, the same weights are used at each time step to process new inputs (input-hidden weights $U$), update the hidden state (hidden-hidden weights $W$), and generate outputs (hidden-output weights $V$). This weight sharing is fundamental because it allows the network to detect the same patterns regardless of where they occur in the sequence. It enables the model to generalize to sequences of any length and encodes the assumption that the same rules should apply throughout the sequence. For instance, in language, the relationship between words follows the same grammar rules regardless of their position.
+- The **input-hidden** weights $\mathbf{U}$ process the new input.
+- The **hidden-hidden** weights $\mathbf{W}$ carry over the previous hidden state.
+- The **hidden-output** weights $\mathbf{V}$ generate the output.
 
+Sharing these weights allows the network to detect a pattern wherever it occurs in the sequence, and to process sequences of any length. It also encodes the assumption that the same rules apply throughout the sequence. In a language, for instance, the relationships between words follow the same grammar rules regardless of their position.
 
-### Number of parameters
+### Computing the number of learnable parameters
 
-Let's compare this with MLPs and see how it affects the number of parameters. Consider a scenario with input sequences of length $T$ (time steps), $N_i$ features at each time step, $N_h$ hidden units, and $N_o$ output units.
+Weight sharing also affects how many parameters the network has to learn. Consider sequences of $T$ time steps with $N_i$ features each, and a network with $N_h$ hidden units and $N_o$ outputs. The table below compares the two networks. The MLP needs input-hidden weights for every time step. The RNN uses a single set for all of them, and adds the hidden-hidden weights.
 
-For an MLP to process a sequence:
-- It needs separate weights for each time step, leading to input-hidden weights $U: {N_h \times (N_i \times T)}$
-- It has hidden-output weights $V: {N_o \times N_h}$
-- It has biases $b_h: {N_h}$ and $b_o: {N_o}$
+| Parameters | MLP | RNN |
+| :--- | :--- | :--- |
+| Input-hidden weights $\mathbf{U}$ | $N_h \times (N_i \times T)$ | $N_h \times N_i$ |
+| Hidden-hidden weights $\mathbf{W}$ | none | $N_h \times N_h$ |
+| Hidden-output weights $\mathbf{V}$ | $N_o \times N_h$ | $N_o \times N_h$ |
+| Biases $\mathbf{b}_h$ and $\mathbf{b}_o$ | $N_h + N_o$ | $N_h + N_o$ |
 
-An RNN, through weight sharing across time steps, has:
-- Input-hidden weights $U: {N_h \times N_i}$ (shared across all time steps)
-- Hidden-hidden weights $W: {N_h \times N_h}$ (enabling memory across time steps)
-- Hidden-output weights $V: {N_o \times N_h}$
-- Biases $b_h: {N_h}$ and $b_o: {N_o}$
+```{admonition} Example
+:class: dropdown tip
 
-Let's see a concrete example with sequence length $T = 10$, features per time step $N_i = 20$, hidden units $N_h = 30$, and output units $N_o = 2$.
+Suppose each sequence has $T=10$ time steps with $N_i=20$ features, and the network has $N_h=30$ hidden units and $N_o=2$ outputs.
 
-MLP parameters:
-- Input-hidden weights: $30 \times (20 \times 10) = 6,000$ parameters
-- Hidden-output weights: $2 \times 30 = 60$ parameters
-- Biases: $30 + 2 = 32$ parameters
-Total: 6,092 parameters
+The MLP has $30\times(20\times10)=6{,}000$ input-hidden weights, $2\times30=60$ hidden-output weights and $30+2=32$ biases. In total, that gives $6{,}092$ learnable parameters.
 
-RNN parameters:
-- Input-hidden weights: $30 \times 20 = 600$ parameters
-- Hidden-hidden weights: $30 \times 30 = 900$ parameters
-- Hidden-output weights: $2 \times 30 = 60$ parameters
-- Biases: $30 + 2 = 32$ parameters
-Total: 1,592 parameters
+The RNN has $30\times20=600$ input-hidden weights, $30\times30=900$ hidden-hidden weights, $2\times30=60$ hidden-output weights and $30+2=32$ biases. In total, that gives $1{,}592$ learnable parameters.
+```
 
-Beyond the reduction in parameters (1,592 vs 6,092), the shared weights in RNNs enable the network to learn patterns that can be recognized at any position in the sequence, process sequences of arbitrary length during inference, and maintain consistency in how temporal patterns are processed. This example illustrates how the number of parameters in the MLP grows linearly with the sequence length T, while the RNN maintains a constant number of parameters regardless of sequence length. Linked to the **curse of dimensionality**, this linear scaling in MLPs can still lead to practical issues: longer sequences require more parameters, which in turn require more training data and computational resources, and can lead to overfitting.
+The number of parameters in the MLP grows linearly with the sequence length $T$, while the RNN has the same number for any length. Longer sequences therefore make the MLP more expensive to train and more prone to overfitting.
+
+They also expose the MLP to the **curse of dimensionality**. Every extra time step adds $N_i$ dimensions to its input, and without assumptions about the structure of the data, the number of training samples needed can grow exponentially with the number of input dimensions. The RNN processes $N_i$ features at a time and assumes that the same rules apply at every step. When this assumption fits the data, it can reduce the number of samples needed.
 
 ## 1D Convolutions vs RNN
-1D convolutional layers also implement a **sequential inductive bias** and share parameters. However, they have a **shallow** structure where the focus is on nearby elements only. In contrast, RNNs have a **deep** structure where the focus is on the entire sequence. 
 
-1D convolutions produce an output for each layer that is a function of a small number of **neighbouring** inputs. This is useful for tasks that require capturing local patterns in the data, such as detecting edges in images. RNN layers share parameters differently:
-* Each output is derived from previous outputs using the same update rule.
-* **Memory** creates a deep computational graph. 
-
-The differences between 1D convolutions and RNNs can be seen clearly with the following diagram for the computation of a 1D convolutional layer where it takes a function of nearby inputs, but not the entire sequence as an RNN would sequentially. 
+A [1D convolutional layer](../cnn/convolution_and_pooling.md) also has a sequential inductive bias and shares its parameters, but it does so in a different way. Each output depends on a few **neighbouring** inputs only, as {numref}`rnn_1d_conv` shows. This is useful for capturing local patterns, such as a sudden peak in a water demand series. We say that the layer has a **shallow** structure, because a single layer does not see beyond these nearby elements.
 
 ```{figure} ../figures/1d_conv.svg
-:alt: 1d_conv
+:name: rnn_1d_conv
+:alt: Six inputs and six outputs in two columns. Inputs 2, 3 and 4 are multiplied by three weights and summed to give output 3.
 :height: 350px
 :align: center
 
-1D Convolutional Layer
+A 1D convolutional layer with three weights. The output $z_3$ depends only on the inputs $x_2$, $x_3$ and $x_4$.
 ```
 
+We could include more neighbours by using a larger kernel, but this is usually not a good strategy, because the number of weights grows with the kernel size. To cover one week of hourly water demand with a single layer, for example, each filter would need 168 weights.
+
+CNN-based models for sequence processing stack more layers instead. Each layer combines the outputs of the previous one, so the **receptive field** grows with depth. With a kernel size of 3, an output depends on 3 inputs after one layer, 5 after two layers and 7 after three, as we saw in {numref}`receptive_field_1`. Stride and dilation make the receptive field grow faster. With enough layers, the network can span long sequences while each filter keeps only a few weights.
+
+An RNN covers the sequence in a different way. Each hidden state is computed from the previous one, always with the same update rule. This memory creates a **deep** computational graph that runs along the sequence. The last hidden state can therefore depend on the entire sequence, even with a single recurrent layer.
+
 ## RNN Hidden Layer as a Dynamical System
-The RNN hidden layer updates iteratively, reflecting a state-dependent, time-evolving process. The hidden layer can be thought of as a **dynamical system** that evolves over time, represented by the following equation:
 
-$$  
-\mathbf{h}^{(t)} = f(\mathbf{h}^{(t-1)}, \mathbf{x}^{(t)}; \mathbf{\theta})  
-$$
+The state of a river catchment tomorrow depends on its state today and on the rain that falls in the meantime. The hidden layer of an RNN evolves in the same way, and we can describe it as a **dynamical system**:
 
-where $\mathbf{h}^{(t)}$ is the hidden state at time $t$, $f$ is the update function, $\mathbf{x}^{(t)}$ is the forcing external input at time $t$, and $\theta$ are the parameters of the network,
+```{math}
+:label: rnn_dynamical_system
+\mathbf{h}^{(t)} = f(\mathbf{h}^{(t-1)}, \mathbf{x}^{(t)}; \boldsymbol{\theta}).
+```
 
-$$ 
-\mathbf{\theta} = \{\mathbf{U}, \mathbf{W}, \mathbf{b}_h\}  
-$$
+Here $\mathbf{h}^{(t)}$ is the state at time $t$ and $\mathbf{x}^{(t)}$ is the external input that drives the system. The function $f$ now stands for the whole update of the hidden state in {eq}`rnn_equations`, with parameters $\boldsymbol{\theta} = \{\mathbf{U}, \mathbf{W}, \mathbf{b}_h\}$.
 
-Using the same update function $f$ with the same parameters $\theta$, the hidden state is computed with $f$ receiving the same input size at each time step. The hidden layer can be "unfolded" to show how the current hidden state depends on all previous states and inputs:
+To see how the current state depends on the past, we can **unfold** the hidden layer. We replace the previous hidden state with its own update, and then do the same for the one before it:
 
-$$
-\mathbf{h}^{(t)} = f(\mathbf{h}^{(t-1)}, \mathbf{x}^{(t)} ; \mathbf{\theta})
-$$
+```{math}
+:label: rnn_unfolding
+\begin{aligned}
+\mathbf{h}^{(t)} &= f(\mathbf{h}^{(t-1)}, \mathbf{x}^{(t)}; \boldsymbol{\theta})\\
+&= f(f(\mathbf{h}^{(t-2)}, \mathbf{x}^{(t-1)}; \boldsymbol{\theta}), \mathbf{x}^{(t)}; \boldsymbol{\theta})\\
+&= f(f(f(\mathbf{h}^{(t-3)}, \mathbf{x}^{(t-2)}; \boldsymbol{\theta}), \mathbf{x}^{(t-1)}; \boldsymbol{\theta}), \mathbf{x}^{(t)}; \boldsymbol{\theta}).
+\end{aligned}
+```
 
-$$  
-= f(f(\mathbf{h}^{(t-2)}, \mathbf{x}^{(t-1)} ; \mathbf{\theta}), \mathbf{x}^{(t)} ; \mathbf{\theta}) 
-$$
-
-$$   
-= f(f(f(\mathbf{h}^{(t-3)}, \mathbf{x}^{(t-2)} ; \mathbf{\theta}), \mathbf{x}^{(t-1)} ; \mathbf{\theta}), \mathbf{x}^{(t)} ; \mathbf{\theta})  
-$$
-
-This unfolding reveals how information from previous time steps flows through the network, with each state depending on all previous states and inputs.
+We can continue until we reach the initial state $\mathbf{h}^{(0)}$, which is usually set to zero. The hidden state at time $t$ therefore depends on all the inputs up to that point. The function $f$, its parameters and the size of its inputs are the same at every step.
 
 ## RNN Design Patterns
-RNNs can be designed to handle different types of sequence-based tasks. The number of outputs can be independent of the sequence length. Here are two common design patterns:
+
+RNNs can produce their outputs in different ways, depending on the task. The number of outputs does not have to match the length of the input sequence. We start with two common patterns.
 
 ### RNN producing outputs at each time step
-This design pattern processes a sequence and generates outputs as it processes each element, as illustrated in figure {numref}`output_per_time_step`. For each time step $t$, the RNN produces an output vector $\mathbf{o}^{(t)}$ that is compared against a target vector $\mathbf{y}^{(t)}$ through a loss function $L$. Note that the dimension of each output vector can be different from the dimension of the input sequence elements.
+
+In the first pattern, the RNN computes an output vector $\mathbf{o}^{(t)}$ after reading each element of the sequence ({numref}`output_per_time_step`). During training, a loss function $L$ compares each output with its target $\mathbf{y}^{(t)}$. The output vectors can have a different dimension from the input vectors.
 
 ```{figure} ../figures/output_per_time_step.svg
 :name: output_per_time_step
+:alt: An RNN with a loop is unfolded into three time steps. At each step, the input updates the hidden state, which produces an output that a loss compares with a target.
 :height: 350px
 :align: center
-RNN producing outputs at each time step.
+
+An RNN producing outputs at each time step, shown with its loop on the left and unfolded in time on the right. The weights $\mathbf{U}$, $\mathbf{W}$ and $\mathbf{V}$ are the same at every step.
 ```
 
+This pattern is widely used to label each word in a sentence, for example as a noun, a verb or an adjective. In our fields, it is less common as a standalone architecture. Many of our tasks have input and output sequences of different lengths, which are handled with more complex architectures such as the encoder-decoder RNNs discussed below. The pattern is also used to build deeper RNNs, where the output at each step serves as input for the next layer.
+
 ### RNN producing outputs after processing the sequence
-This design pattern processes an entire sequence before producing outputs, as illustrated in figure {numref}`single_output_rnn`. The loss function $L$ evaluates the final output vectors $\mathbf{o}^{(T)}$ against target vectors $\mathbf{y}^{(T)}$. This architecture is particularly useful when the task requires understanding the entire sequence before making predictions.
+
+In the second pattern, the RNN reads the entire sequence before producing its output ({numref}`single_output_rnn`). The loss compares the final output $\mathbf{o}^{(T)}$ with the target $\mathbf{y}^{(T)}$. This is useful when a prediction requires information from the whole sequence. The output vector can contain one or more values, depending on the task.
 
 ```{figure} ../figures/single_output_rnn.svg
 :name: single_output_rnn
+:alt: An RNN with a loop is unfolded into three time steps. The inputs update the hidden state at each step, but only the final step produces an output, which a loss compares with a target.
 :height: 350px
 :align: center
-RNN producing output after processing the entire sequence.
+
+An RNN producing its output after processing the entire sequence. Only the final time step contributes an output and a loss.
 ```
 
-The key difference between these patterns lies in when outputs are generated and used: the first pattern provides outputs as it processes each element, while the second pattern processes the entire sequence before generating outputs. In both cases, the dimension and number of outputs are determined by the task requirements, not by the input sequence length.
+This pattern has found many practical applications, especially for predictive tasks. A notable example is rainfall-runoff modelling and river flood forecasting, starting from the work of {cite:t}`rnn-kratzert2018rainfall`. The RNN reads an entire year of daily meteorological data (365 time steps) along with fixed characteristics of the catchment. From these, it predicts the daily runoff or the water level in the river.
 
-It's worth noting that the first pattern (outputs at each time step) is less common in practice as a standalone architecture. This is because many sequence processing tasks involve varying input and output sequence lengths, that are handled with more complex architectures like encoder-decoder models (discussed later). That said, this pattern allows building deeper RNNs, where the output at each step serves as input for deeper layers. 
+### Forecasting several steps ahead
 
-The second pattern (output after processing the sequence) has found widespread practical applications, especially for predictive tasks. A notable example is its marked impact on lumped rainfall-runoff modeling and riverine flood forecasting (see for instance the works of F. Kratzert and other authors, starting from [^2]). RNNs can process an entire year of meteorological data (365 daily measurements) along with static catchment characteristics, capturing the complex temporal dependencies needed to predict daily runoff and water levels in rivers.
+The second pattern is also a natural choice for time series forecasting, where we predict the future of a variable from its own past. In the exercises, you will use it to forecast hourly drinking water demand. Suppose we have measured the demand over the last week, which gives us $T = 168$ hourly values $x^{(1)}, \dots, x^{(168)}$. The RNN reads them one at a time, and its final hidden state $\mathbf{h}^{(168)}$ summarizes the whole week. The output layer turns this summary into a forecast of the demand in the next hour, $\hat{x}^{(169)}$. This is called **one-step-ahead forecasting**.
 
-[^2]: Kratzert, Frederik, et al. "Rainfall–runoff modelling using long short-term memory (LSTM) networks." Hydrology and Earth System Sciences 22.11 (2018): 6005-6022.
+In practice, a forecast for the next hour is often not enough. In a water distribution network, pumps move water from reservoirs to storage tanks, which then help supply the consumers. The operators want to fill the tanks when electricity is cheap, while keeping enough water in them for the morning and evening peaks in demand. To optimize this pump schedule for the coming day, they need a demand forecast for the next 24 hours. We can obtain it in two ways.
 
-### Advanced RNN Design Patterns
-We can build more complex RNNs, some of which are very important for specific applications due to their ability to handle more complex tasks.
+**Recursive forecasting** reuses the one-step-ahead model. We first predict $\hat{x}^{(169)}$. We then remove the oldest value $x^{(1)}$ from the input sequence, add $\hat{x}^{(169)}$ at the end, and run the model again to predict $\hat{x}^{(170)}$. After 24 runs, we have a forecast for the whole day. The same model can be used for any number of hours ahead, but it relies more and more on its own predictions. By the last run, the input contains 145 measured values and 23 predicted ones. An error in the first hours therefore affects the later ones, and errors can accumulate.
 
-#### Encoder-Decoder RNN
-* Map input sequence of length $T_1$ to output sequence of length $T_2$, making this a **sequence-to-sequence** learning task.
-* **Encoder:** Processes input sequences to form a context-rich fixed-length vector representation (i.e., latent representation, capturing sequence essence).
-* **Decoder:** Generates a target sequence from encoded vector.
-* Highly effective for tasks requiring complex mappings between variable-length input and output sequences, similar to what we saw with CNNs such as U-NET.
+**Direct forecasting** trains a model to predict all 24 hours at once. The RNN reads the same 168 values, but the output layer now has $N_o = 24$ units, one for each hour ahead, and the loss compares all 24 forecasts with the measured demand. Since no prediction is fed back into the model, errors do not accumulate in the same way. The number of hours is now fixed, though. To forecast 48 hours ahead, we would have to change the output layer and train the model again.
 
-Encoder-Decoder networks are the basis of machine translation between languages, as a word-by-word approach fails to capture a contextual understanding and syntactic coherence, such as maintaining logical and gramatical sentence structure over many words. 
+With direct forecasting, the recurrence stops at the last measured hour. All 24 forecasts are computed from the same hidden state $\mathbf{h}^{(168)}$, and the model does not carry any information from one forecast hour to the next. The encoder-decoder architecture in the next section does this by using a second RNN to generate the forecasts step by step.
 
-The final hidden state of the encoder RNN represents a semantic summary of the input sequence, which we can define as the context $C$.
-This $C$ is then provided to the decoder RNN as initial state of the decoder RNN and/or as input to the hidden units at each time step.
+## Advanced RNN Design Patterns
+
+Some tasks need more than a single recurrent layer that reads the sequence from start to end. The three designs below extend the basic RNN in different ways.
+
+### Encoder-Decoder RNN
+
+An encoder-decoder RNN maps an input sequence of length $T_1$ to an output sequence of length $T_2$. This is called **sequence-to-sequence** learning. The model consists of two RNNs ({numref}`encoder_decoder_rnn`):
+
+- The **encoder** reads the input sequence. Its final hidden state is a latent representation of fixed length that summarizes the sequence. We call it the **context** $C$.
+- The **decoder** uses $C$ to generate the output sequence step by step. The context can serve as the initial hidden state of the decoder, as an input at each time step, or both.
 
 ```{figure} ../figures/encoder_decoder_rnn_diagram.svg
-:alt: encoder_decoder_rnn_diagram
+:name: encoder_decoder_rnn
+:alt: The encoder reads the input sequence one step at a time and produces the context C. Arrows connect C to every step of the decoder, which produces the output sequence.
 :height: 350px
 :align: center
 
-Encoder-Decoder RNN
+The encoder summarizes the input sequence in the context $C$. In this diagram, the decoder receives $C$ as an input at each time step.
 ```
 
-A recent breakthrough application of encoder-decoder RNNs has been achieved by researchers at Google in the field of riverine flood forecasting [^3]. Building upon the foundational work in [^2] mentioned before, they developed a state-of-the-art Google FloodHub early warning system. In their system, the encoder processes a full year (365 days) of meteorological variables along with catchment characteristics. The decoder then generates forecasts up to 7 days ahead by unrolling the sequence and incorporating additional inputs from weather forecasting systems.
+In the water demand example, the encoder reads the 168 past values and passes $C$ to the decoder. The decoder then runs for 24 steps, one for each hour ahead, and carries its hidden state from one hour to the next. As in direct forecasting, the model is trained on all 24 hours together. The decoder can also receive additional inputs at each step, such as a weather forecast.
 
+We have already seen a similar idea with CNNs such as [U-Net](../cnn/cnn_beyond_ic.md), where the output can also have a different shape from the input. In image segmentation, for example, an image with 3 colour channels can be turned into a single map, or into as many maps as there are classes. There, the number of channels changes between input and output. Here, it is the length of the sequence.
 
-[^3]: Nearing, Grey, et al. "Global prediction of extreme floods in ungauged watersheds." Nature 627.8004 (2024): 559-563.
+Encoder-decoder RNNs also became the basis of machine translation. Translating a sentence word by word does not work well, because the meaning of a word depends on its context and each language has its own sentence structure. The encoder therefore reads the entire sentence before the decoder starts to translate it.
 
-#### Bi-Directional RNN
-* Processes data in both directions with **two separate hidden layers**, enhancing context awareness.
-* Integrates information from both temporal directions, enhancing performance on various sequential data tasks.
-* Bi-RNNs require **“future data”**; i.e., this architecture is unsuitable for generation of text or code (like what done by ChatGPT, for instance).
-* Used where the entire input sequence is known beforehand.
+In our fields, researchers at Google have used an encoder-decoder RNN for river flood forecasting {cite:p}`rnn-nearing2024global`, building on the rainfall-runoff models described above. The encoder processes a full year (365 days) of meteorological data along with the characteristics of the catchment. The decoder then generates forecasts up to 7 days ahead, using weather forecasts as additional inputs. The model is part of the FloodHub early warning system.
 
+### Bidirectional RNN
 
-```{figure} ../figures/bidirectional_rnn.svg
-:alt: bi_rnn_diagram
-:height: 450px
-:align: center
-
-Bi-directional RNN
-```
-
-As we see in the figure above, the $h$ recurrence propagates information forward in time (towards the right) while the $g$ recurrence propagates information backward in time (towards the left). The final output is a combination of the two hidden states. 
-
-To better understand the usefulness of processing inputs bidirectionally, consider the following example using machine translation again, where we are provided with an entire sentence and want to predict an adjective between "am" and "tired" based on the sentence. Here, both past and future context is crucial to predict this word, so a Bi-RNN would be useful. 
+Suppose we want to fill in the word between "am" and "tired" in these two sentences:
 
 1. I am **not** tired, I can play another game!
 2. I am **very** tired, I think I am going to sleep...
 
-Note how left-to-right processing alone would not get the correct prediction.
+Reading only from left to right, a model would see "I am" in both sentences and could not tell which word is missing. The rest of the sentence makes it clear.
 
-#### Deep RNN
-* RNN layers **stacked vertically**, maintaining consistent sequence length throughout.
-* Successive layers receive prior outputs, forming a **hierarchical representation** of temporal features.
-* Hierarchical learning process enhances temporal abstraction.
-* Often **computationally intensive**, requiring careful training to avoid issues. As such, rarely RNNs are as deep as CNNs.
+A **bidirectional RNN** (Bi-RNN) processes the sequence in both directions with two separate hidden layers ({numref}`bidirectional_rnn`). The hidden state $\mathbf{h}$ carries information forward in time, and the hidden state $\mathbf{g}$ carries it backward. The output at each step combines the two, so it can use the context on both sides.
 
-```{figure} ../figures/deep_rnn.svg
-:alt: deep_rnn
+```{figure} ../figures/bidirectional_rnn.svg
+:name: bidirectional_rnn
+:alt: Three time steps of a bidirectional RNN. Each input feeds two hidden states, one linked forward in time and one linked backward. Both contribute to the output, which a loss compares with a target.
 :height: 450px
 :align: center
 
-Deep RNN
+A bidirectional RNN. The states $\mathbf{h}$ are updated from left to right and the states $\mathbf{g}$ from right to left. The arrows between the inputs show the order of the sequence.
 ```
 
+To run the backward layer, we need the entire input sequence beforehand. Bi-RNNs are therefore unsuitable for real-time forecasting, where the future inputs are not available yet. For the same reason, they cannot generate text or code one word at a time, as ChatGPT does.
+
+### Deep RNN
+
+A **deep RNN** stacks several recurrent layers on top of each other ({numref}`deep_rnn`). The first layer reads the input sequence and passes its result at every time step to the second layer, which does the same for the third. The sequence therefore keeps the same length throughout the network.
+
+```{figure} ../figures/deep_rnn.svg
+:name: deep_rnn
+:alt: An input enters the first of several stacked hidden layers. Each layer has its own loop and passes its state to the layer above. The last layer produces the output, which a loss compares with a target.
+:height: 450px
+:align: center
+
+A deep RNN. Each recurrent layer has its own loop and receives the output of the layer below.
+```
+
+Each layer builds on the features extracted by the previous one. This gives the network a **hierarchical inductive bias**, which can help it recognize more complex patterns in time. Training many recurrent layers is computationally intensive and requires care, so RNNs are rarely as deep as CNNs.
+
 ## Summary
-Recurrent Neural Networks (RNNs) are specifically designed to process sequential data, leveraging their architecture to capture time-dependent patterns. Their key innovation lies in using shared weights across time steps, making them more efficient than MLPs for sequence modeling. RNNs can be configured in different ways: while they can theoretically produce outputs at each time step, they are most commonly used to map entire sequences to single outputs for tasks like prediction and sequence summarization. For more complex tasks requiring variable-length input and output sequences, the Encoder-Decoder architecture has proven particularly effective. In this setup, an encoder RNN compresses the input sequence into a fixed-length context vector, which a decoder RNN then uses to generate the target sequence. Advanced variants include Bi-directional RNNs, which process sequences in both directions to capture richer context (though unsuitable for real-time applications), and Deep RNNs, which stack multiple layers to handle more complex patterns through hierarchical processing.
+
+An RNN processes a sequence one time step at a time and keeps a hidden state as its memory. It uses the same weights at every step, so its number of parameters does not depend on the length of the sequence. An MLP needs separate weights for each time step, and a 1D convolutional layer only sees nearby elements, so CNNs stack several layers to span long sequences.
+
+An RNN can produce an output at every time step or a single output after reading the whole sequence. The second pattern is widely used for prediction. To forecast several steps ahead, we can apply such a model recursively, feeding its predictions back as inputs, or train it to predict all the steps at once.
+
+Encoder-decoder RNNs map an input sequence to an output sequence of a different length by passing a context vector from one RNN to another. Bidirectional RNNs use the context on both sides of each element, but need the entire sequence beforehand. Deep RNNs stack recurrent layers to learn a hierarchy of features.
+
+```{admonition} Exam questions
+:class: danger
+You should be able to explain how an RNN uses its hidden state and shared weights to process a sequence, and how this differs from an MLP and a 1D convolutional layer. You should also be able to count the learnable parameters of a simple RNN and of an MLP that processes the same sequence, as in the chapter's example.
+
+You should understand the two basic design patterns and the difference between recursive and direct forecasting. Finally, you should be able to explain how encoder-decoder, bidirectional and deep RNNs work, and choose a suitable design for a given task.
++++
+{bdg-primary}`written-exam`
+```
 
 ## References
+
+```{bibliography}
+:filter: docname in docnames
+:keyprefix: rnn-
+```

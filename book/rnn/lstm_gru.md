@@ -32,11 +32,11 @@ Unfolding of RNN with Single Output to Demonstrate Backpropagation
 Recall the formulas used to compute the hidden state $h^{(t)}$ in a simple RNN and its output $o^{(t)}$:
 
 $$
-\mathbf{h}^{(t)} = f(\mathbf{U}^T\mathbf{x}^{(t)} + \mathbf{W}^T\mathbf{h}^{(t-1)} + \mathbf{b})
+\mathbf{h}^{(t)} = f(\mathbf{U}\mathbf{x}^{(t)} + \mathbf{W}\mathbf{h}^{(t-1)} + \mathbf{b})
 $$
 
 $$
-\mathbf{o}^{(t)} = g(\mathbf{V}^T\mathbf{h}^{(t)} + \mathbf{b}_o)
+\mathbf{o}^{(t)} = g(\mathbf{V}\mathbf{h}^{(t)} + \mathbf{b}_o)
 $$
 
 Let's consider the case of an RNN pattern providing a single output at the end of a sequence. The output at the final time step $t=\tau$ is given by $o^{(\tau)}$, which is computed by looping through the $(\mathbf{x}^{(t)},\mathbf{h}^{(t)})$ tuples one time step at a time. The loss $L^{(\tau)}$ is obtained as a function of the desired output $y^{\tau}$ and the prediction $o^{\tau}$. To adjust the parameters of the RNN, we use backpropagation through time, which requires computing the derivatives of the loss with respect the the mathematical graph of the RNN.
@@ -145,7 +145,7 @@ LSTM training tunes gate weights to manage data flow, for learning sequences eff
 While a simple RNN computes its hidden state as:
 
 $$
-\mathbf{h}^{(t)} = f(\mathbf{U}^T \mathbf{x}^{(t)} + \mathbf{W}^T \mathbf{h}^{(t-1)} + \mathbf{b}_h),
+\mathbf{h}^{(t)} = f(\mathbf{U} \mathbf{x}^{(t)} + \mathbf{W} \mathbf{h}^{(t-1)} + \mathbf{b}_h),
 $$
 
 the LSTM's hidden state computation is:

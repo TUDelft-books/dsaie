@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="766" height="594" viewBox="0 0 766 594"
+     role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">An MLP and an RNN looking for the year in two sentences</title>
+  <desc id="desc">Both networks learn from the sentence In 2009 I went to Nepal, where the year is the second word.
+    In the test sentence, I went to Nepal in 2009, the year is the sixth word. The MLP weights that learned to find
+    the year are tied to the second position, so the MLP answers went. The RNN applies the same weights to every word
+    and carries the year in its hidden state, so it answers 2009 for both sentences.</desc>
+  <defs>
+    <marker id="ink" markerWidth="10" markerHeight="10" refX="7" refY="4" viewBox="0 0 8 8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8Z" fill="#243447"/></marker>
+    <marker id="pu" markerWidth="10" markerHeight="10" refX="7" refY="4" viewBox="0 0 8 8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8Z" fill="#6f1d77"/></marker>
+    <marker id="or" markerWidth="13" markerHeight="13" refX="7" refY="4" viewBox="0 0 8 8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8Z" fill="#ec6842"/></marker>
+  </defs>
+  <rect width="766" height="594" fill="white"/>
+  <text x="202" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#243447">Training sentence</text>
+  <text x="564" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#243447">Test sentence</text>
+  <line x1="20" y1="40" x2="746" y2="40" stroke="#a9b4bf" stroke-width="1"/>
+  <text x="20" y="66" font-size="15" fill="#243447"><tspan font-weight="bold" font-size="17">MLP</tspan></text>
+  <text x="20" y="84" text-anchor="start" font-size="13" font-weight="normal" fill="#536475">separate weights</text>
+  <text x="20" y="100" text-anchor="start" font-size="13" font-weight="normal" fill="#536475">for each position</text>
+  <line x1="69.8142" y1="221.535" x2="191.581" y2="151.954" stroke="#a9b4bf" stroke-width="1.5"/>
+  <line x1="176.973" y1="217.505" x2="198.036" y2="157.326" stroke="#a9b4bf" stroke-width="1.5"/>
+  <line x1="227.027" y1="217.505" x2="205.964" y2="157.326" stroke="#a9b4bf" stroke-width="1.5"/>
+  <line x1="279.483" y1="219.793" x2="210.69" y2="154.276" stroke="#a9b4bf" stroke-width="1.5"/>
+  <line x1="334.186" y1="221.535" x2="212.419" y2="151.954" stroke="#a9b4bf" stroke-width="1.5"/>
+  <line x1="124.517" y1="219.793" x2="193.31" y2="154.276" stroke="#ec6842" stroke-width="4"/>
+  <line x1="202" y1="134" x2="202" y2="103" stroke="#243447" stroke-width="1.8" marker-end="url(#ink)"/>
+  <circle cx="202" cy="88" r="11" fill="white" stroke="#243447" stroke-width="2"/>
+  <circle cx="202" cy="146" r="11" fill="#e3d0e6" stroke="#6f1d77" stroke-width="2"/>
+  <circle cx="62" cy="226" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="118" cy="226" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="174" cy="226" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="230" cy="226" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="286" cy="226" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="342" cy="226" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <text x="222" y="93" text-anchor="start" font-size="16" font-weight="bold" fill="#1b7f4b">2009</text>
+  <path d="M264 88l5 5 9-11" fill="none" stroke="#1b7f4b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="253" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">In</text>
+  <text x="62" y="272" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">1</text>
+  <text x="118" y="253" text-anchor="middle" font-size="15" font-weight="bold" fill="#243447">2009</text>
+  <text x="118" y="272" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">2</text>
+  <text x="174" y="253" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">I</text>
+  <text x="174" y="272" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">3</text>
+  <text x="230" y="253" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">went</text>
+  <text x="230" y="272" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">4</text>
+  <text x="286" y="253" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">to</text>
+  <text x="286" y="272" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">5</text>
+  <text x="342" y="253" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">Nepal</text>
+  <text x="342" y="272" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">6</text>
+  <line x1="431.814" y1="221.535" x2="553.581" y2="151.954" stroke="#a9b4bf" stroke-width="1.5"/>
+  <line x1="538.973" y1="217.505" x2="560.036" y2="157.326" stroke="#a9b4bf" stroke-width="1.5"/>
+  <line x1="589.027" y1="217.505" x2="567.964" y2="157.326" stroke="#a9b4bf" stroke-width="1.5"/>
+  <line x1="641.483" y1="219.793" x2="572.69" y2="154.276" stroke="#a9b4bf" stroke-width="1.5"/>
+  <line x1="696.186" y1="221.535" x2="574.419" y2="151.954" stroke="#a9b4bf" stroke-width="1.5"/>
+  <line x1="486.517" y1="219.793" x2="555.31" y2="154.276" stroke="#ec6842" stroke-width="4"/>
+  <line x1="564" y1="134" x2="564" y2="103" stroke="#243447" stroke-width="1.8" marker-end="url(#ink)"/>
+  <circle cx="564" cy="88" r="11" fill="white" stroke="#243447" stroke-width="2"/>
+  <circle cx="564" cy="146" r="11" fill="#e3d0e6" stroke="#6f1d77" stroke-width="2"/>
+  <circle cx="424" cy="226" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="480" cy="226" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="536" cy="226" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="592" cy="226" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="648" cy="226" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="704" cy="226" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <text x="584" y="93" text-anchor="start" font-size="16" font-weight="bold" fill="#c0301c">went?</text>
+  <path d="M639 83l10 10m0-10l-10 10" fill="none" stroke="#c0301c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="424" y="253" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">I</text>
+  <text x="424" y="272" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">1</text>
+  <text x="480" y="253" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">went</text>
+  <text x="480" y="272" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">2</text>
+  <text x="536" y="253" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">to</text>
+  <text x="536" y="272" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">3</text>
+  <text x="592" y="253" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">Nepal</text>
+  <text x="592" y="272" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">4</text>
+  <text x="648" y="253" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">in</text>
+  <text x="648" y="272" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">5</text>
+  <text x="704" y="253" text-anchor="middle" font-size="15" font-weight="bold" fill="#243447">2009</text>
+  <text x="704" y="272" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">6</text>
+  <line x1="20" y1="294" x2="746" y2="294" stroke="#a9b4bf" stroke-width="1"/>
+  <text x="20" y="320" font-size="17" font-weight="bold" fill="#243447">RNN</text>
+  <text x="20" y="338" text-anchor="start" font-size="13" font-weight="normal" fill="#536475">same weights</text>
+  <text x="20" y="354" text-anchor="start" font-size="13" font-weight="normal" fill="#536475">for every word</text>
+  <line x1="62" y1="469" x2="62" y2="426" stroke="#ec6842" stroke-width="4" marker-end="url(#or)"/>
+  <line x1="74" y1="410" x2="103" y2="410" stroke="#6f1d77" stroke-width="2" marker-end="url(#pu)"/>
+  <line x1="118" y1="469" x2="118" y2="426" stroke="#ec6842" stroke-width="4" marker-end="url(#or)"/>
+  <line x1="130" y1="410" x2="159" y2="410" stroke="#6f1d77" stroke-width="2" marker-end="url(#pu)"/>
+  <line x1="174" y1="469" x2="174" y2="426" stroke="#ec6842" stroke-width="4" marker-end="url(#or)"/>
+  <line x1="186" y1="410" x2="215" y2="410" stroke="#6f1d77" stroke-width="2" marker-end="url(#pu)"/>
+  <line x1="230" y1="469" x2="230" y2="426" stroke="#ec6842" stroke-width="4" marker-end="url(#or)"/>
+  <line x1="242" y1="410" x2="271" y2="410" stroke="#6f1d77" stroke-width="2" marker-end="url(#pu)"/>
+  <line x1="286" y1="469" x2="286" y2="426" stroke="#ec6842" stroke-width="4" marker-end="url(#or)"/>
+  <line x1="298" y1="410" x2="327" y2="410" stroke="#6f1d77" stroke-width="2" marker-end="url(#pu)"/>
+  <line x1="342" y1="469" x2="342" y2="426" stroke="#ec6842" stroke-width="4" marker-end="url(#or)"/>
+  <line x1="342" y1="398" x2="342" y2="367" stroke="#243447" stroke-width="1.8" marker-end="url(#ink)"/>
+  <circle cx="342" cy="352" r="11" fill="white" stroke="#243447" stroke-width="2"/>
+  <circle cx="62" cy="410" r="11" fill="#e3d0e6" stroke="#6f1d77" stroke-width="2"/>
+  <circle cx="62" cy="478" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="118" cy="410" r="11" fill="#6f1d77" stroke="#6f1d77" stroke-width="2"/>
+  <circle cx="118" cy="478" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="174" cy="410" r="11" fill="#6f1d77" stroke="#6f1d77" stroke-width="2"/>
+  <circle cx="174" cy="478" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="230" cy="410" r="11" fill="#6f1d77" stroke="#6f1d77" stroke-width="2"/>
+  <circle cx="230" cy="478" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="286" cy="410" r="11" fill="#6f1d77" stroke="#6f1d77" stroke-width="2"/>
+  <circle cx="286" cy="478" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="342" cy="410" r="11" fill="#6f1d77" stroke="#6f1d77" stroke-width="2"/>
+  <circle cx="342" cy="478" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <text x="300" y="357" text-anchor="end" font-size="16" font-weight="bold" fill="#1b7f4b">2009</text>
+  <path d="M306 352l5 5 9-11" fill="none" stroke="#1b7f4b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="505" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">In</text>
+  <text x="62" y="524" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">1</text>
+  <text x="118" y="505" text-anchor="middle" font-size="15" font-weight="bold" fill="#243447">2009</text>
+  <text x="118" y="524" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">2</text>
+  <text x="174" y="505" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">I</text>
+  <text x="174" y="524" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">3</text>
+  <text x="230" y="505" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">went</text>
+  <text x="230" y="524" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">4</text>
+  <text x="286" y="505" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">to</text>
+  <text x="286" y="524" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">5</text>
+  <text x="342" y="505" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">Nepal</text>
+  <text x="342" y="524" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">6</text>
+  <line x1="424" y1="469" x2="424" y2="426" stroke="#ec6842" stroke-width="4" marker-end="url(#or)"/>
+  <line x1="436" y1="410" x2="465" y2="410" stroke="#6f1d77" stroke-width="2" marker-end="url(#pu)"/>
+  <line x1="480" y1="469" x2="480" y2="426" stroke="#ec6842" stroke-width="4" marker-end="url(#or)"/>
+  <line x1="492" y1="410" x2="521" y2="410" stroke="#6f1d77" stroke-width="2" marker-end="url(#pu)"/>
+  <line x1="536" y1="469" x2="536" y2="426" stroke="#ec6842" stroke-width="4" marker-end="url(#or)"/>
+  <line x1="548" y1="410" x2="577" y2="410" stroke="#6f1d77" stroke-width="2" marker-end="url(#pu)"/>
+  <line x1="592" y1="469" x2="592" y2="426" stroke="#ec6842" stroke-width="4" marker-end="url(#or)"/>
+  <line x1="604" y1="410" x2="633" y2="410" stroke="#6f1d77" stroke-width="2" marker-end="url(#pu)"/>
+  <line x1="648" y1="469" x2="648" y2="426" stroke="#ec6842" stroke-width="4" marker-end="url(#or)"/>
+  <line x1="660" y1="410" x2="689" y2="410" stroke="#6f1d77" stroke-width="2" marker-end="url(#pu)"/>
+  <line x1="704" y1="469" x2="704" y2="426" stroke="#ec6842" stroke-width="4" marker-end="url(#or)"/>
+  <line x1="704" y1="398" x2="704" y2="367" stroke="#243447" stroke-width="1.8" marker-end="url(#ink)"/>
+  <circle cx="704" cy="352" r="11" fill="white" stroke="#243447" stroke-width="2"/>
+  <circle cx="424" cy="410" r="11" fill="#e3d0e6" stroke="#6f1d77" stroke-width="2"/>
+  <circle cx="424" cy="478" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="480" cy="410" r="11" fill="#e3d0e6" stroke="#6f1d77" stroke-width="2"/>
+  <circle cx="480" cy="478" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="536" cy="410" r="11" fill="#e3d0e6" stroke="#6f1d77" stroke-width="2"/>
+  <circle cx="536" cy="478" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="592" cy="410" r="11" fill="#e3d0e6" stroke="#6f1d77" stroke-width="2"/>
+  <circle cx="592" cy="478" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="648" cy="410" r="11" fill="#e3d0e6" stroke="#6f1d77" stroke-width="2"/>
+  <circle cx="648" cy="478" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <circle cx="704" cy="410" r="11" fill="#6f1d77" stroke="#6f1d77" stroke-width="2"/>
+  <circle cx="704" cy="478" r="9" fill="#f1f8fc" stroke="#0076c2" stroke-width="2"/>
+  <text x="662" y="357" text-anchor="end" font-size="16" font-weight="bold" fill="#1b7f4b">2009</text>
+  <path d="M668 352l5 5 9-11" fill="none" stroke="#1b7f4b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="424" y="505" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">I</text>
+  <text x="424" y="524" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">1</text>
+  <text x="480" y="505" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">went</text>
+  <text x="480" y="524" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">2</text>
+  <text x="536" y="505" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">to</text>
+  <text x="536" y="524" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">3</text>
+  <text x="592" y="505" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">Nepal</text>
+  <text x="592" y="524" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">4</text>
+  <text x="648" y="505" text-anchor="middle" font-size="15" font-weight="normal" fill="#243447">in</text>
+  <text x="648" y="524" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">5</text>
+  <text x="704" y="505" text-anchor="middle" font-size="15" font-weight="bold" fill="#243447">2009</text>
+  <text x="704" y="524" text-anchor="middle" font-size="12" font-weight="normal" fill="#536475">6</text>
+  <line x1="20" y1="546" x2="746" y2="546" stroke="#a9b4bf" stroke-width="1"/>
+  <line x1="62" y1="571" x2="92" y2="571" stroke="#ec6842" stroke-width="4"/>
+  <text x="102" y="576" text-anchor="start" font-size="14" font-weight="normal" fill="#243447">weights that have learned to find the year</text>
+  <circle cx="435" cy="571" r="9" fill="#6f1d77" stroke="#6f1d77" stroke-width="2"/>
+  <text x="453" y="576" text-anchor="start" font-size="14" font-weight="normal" fill="#243447">hidden state that has read the year</text>
+</svg>
