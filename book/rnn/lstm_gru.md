@@ -363,7 +363,7 @@ A GRU merges the two states and uses only an update gate and a reset gate. It ha
 
 ```{admonition} Exam questions    
 :class: danger    
-You are not required to memorize the mathematical details of BPTT or derive its equations during the exam. However, you are expected to understand the core limitations of standard RNNs, such as vanishing and exploding gradients, and explain how LSTM and GRU architectures mitigate vanishing gradients through gating mechanisms and cell state management. Focus on conceptual understanding rather than detailed mathematical derivations.
+You are not required to memorize the mathematical details of BPTT or derive its equations during the exam. However, you are expected to understand the core limitations of standard RNNs, such as vanishing and exploding gradients, and explain how LSTM and GRU architectures mitigate vanishing gradients through gating mechanisms and cell state management. In particular, you should know well what each LSTM gate does: what the forget, input and output gates control, and how they act on the cell state and the hidden state during one time step. Focus on conceptual understanding rather than detailed mathematical derivations.
 +++    
 {bdg-primary}`written-exam`    
 ```
