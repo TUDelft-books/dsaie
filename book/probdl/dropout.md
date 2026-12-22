@@ -1,15 +1,14 @@
 # Dropout Regularization
 
-The LSTM we use in the exercises to forecast water demand for the next 24 hours has about 70,000 learnable parameters. Two years of hourly data give us only 17,520 measurements. With so much freedom, a network can learn details of the training data that will not come back in the future. It then **overfits**: the training error is low, but the predictions on new data are poor.
+Neural networks are very flexible models. With enough parameters, a network can reproduce its training data almost perfectly, including noise and other details that will not appear again in new data. It then **overfits**: the training error is low, but the predictions on unseen data are poor.
 
 In this lecture, we look at **dropout**, a technique that reduces overfitting by switching off random neurons during training. We first review regularization and see why it helps to average the predictions of several models. We then show how dropout achieves a similar effect with a single network, and how to apply it in CNNs and RNNs. In the [next lecture](mcd.md), we will use dropout to estimate how uncertain a prediction is.
 
 ## Resources
 [Slides](https://surfdrive.surf.nl/files/index.php/s/amyPZQpMv7URk4Z)
 
-Chapter 7.11 and 7.12 until page 257 (stop at "More formally, ...") {bdg-muted}`goodfellow-dl`
-
-Chapter 9.3.3 {bdg-warning}`prince-udl`
+- Ian Goodfellow, Yoshua Bengio and Aaron Courville, *Deep Learning* (MIT Press, 2016), section 7.11, and section 7.12 until page 257 (stop at "More formally, ..."). [Book website](https://www.deeplearningbook.org/)
+- Simon J. D. Prince, *Understanding Deep Learning* (MIT Press, 2023), section 9.3.3. The figure credited to Prince is © MIT Press and is reproduced unchanged under the book’s license. [Book](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf) · [CC BY-NC-ND 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
 ## Regularization
 Regularization is any modification we make to a learning algorithm that is intended to reduce its generalization error but not its training error. It discourages the model from learning patterns that are specific to the training data and do not carry over to unseen data.
@@ -55,7 +54,7 @@ Another way to improve generalization is to train several models and average the
 :height: 300px
 :align: center
 
-Bagging with two models on handwritten digits.
+Bagging with two models on handwritten digits. Adapted from [Goodfellow et al. (2016), *Deep Learning*, Figure 7.5](https://www.deeplearningbook.org/contents/regularization.html).
 ```
 To see how much ensembling helps, consider $k$ regression models where each makes an error $\epsilon_i$ with:
 
@@ -91,38 +90,24 @@ Dropout switches off random neurons during training. At each training iteration,
 A network with a dropout rate of 50% and 25%. The neurons that are switched off lose all their connections.
 ```
 
-The next three figures show why co-adaptation is a problem. A small network with three hidden neurons learns to predict $y$ from $x$. In {numref}`dropout_vis_1`, there are no training points in the purple region. The training loss only considers the training points, so the network is not penalized for its errors in this region.
+{numref}`dropout_mechanism` shows why co-adaptation is a problem. A shallow network learns to predict $y$ from $x$. The orange points are the training data, the black curve is the true function and the cyan curve is the prediction of the network.
 
-```{figure} ../figures/dropout_vis_1.svg
-:name: dropout_vis_1
-:alt: The model prediction follows the training points and the ground truth, but forms a sharp spike in the shaded region without training points.
-:height: 300px
-:align: center
+```{figure} ../figures/prince/RegDropout.svg
+:name: dropout_mechanism
+:class: prince-original
+:width: 100%
+:alt: Three plots of the same training points and true function. In the first, the prediction has a spike in a region without training points. In the second, hidden unit 8 is switched off and the prediction rises far above the remaining points. In the third, after 2000 iterations with dropout, the spike has disappeared.
 
-Before dropout, the prediction has a spike where there are no training points.
+Dropout mechanism. a) The prediction has a spike in a region without training data. b) Hidden unit 8, which produces the circled joint, is switched off. c) The prediction after 2000 iterations with dropout applied to hidden units 7, 8 and 9.
 ```
 
-The spike is the result of two neurons working together: neuron 1 pushes the prediction up, and neuron 2 brings it back down. The training error is low, but the solution is fragile. {numref}`dropout_vis_2` shows what happens when we switch off neuron 2. Nothing compensates for neuron 1 any more, and the prediction becomes extremely poor.
+*[Prince, Figure 9.9](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=163) · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)*
 
-```{figure} ../figures/dropout_vis_2.svg
-:name: dropout_vis_2
-:alt: With one neuron switched off, the model prediction keeps rising in the shaded region and moves far away from the remaining training points.
-:height: 300px
-:align: center
+In panel (a), the prediction has a spike in the middle, where there are no training points. The training loss only considers the training points, so the network is not penalized for this error. The spike is the result of three neurons working together, called *hidden units* in the figure. As $x$ increases, unit 7 makes the prediction rise, unit 8 makes it fall again, and unit 9 brings it back to its original path.
 
-The same network with the second neuron switched off.
-```
+The training error is low, but the solution is fragile. In panel (b), unit 8 is switched off. Nothing compensates for unit 7 any more, and the prediction moves far away from all the training points on the right.
 
-With dropout, this situation occurs many times during training. Each time, the large error leads to an update that makes neuron 1 less dependent on neuron 2. {numref}`dropout_vis_3` shows the result after many iterations: the spike has disappeared, and the prediction is smoother and closer to the ground truth.
-
-```{figure} ../figures/dropout_vis_3.svg
-:name: dropout_vis_3
-:alt: The model prediction now crosses the region without training points almost in a straight line, close to the ground truth.
-:height: 300px
-:align: center
-
-The network after many iterations with dropout.
-```
+With dropout, this situation occurs many times during training. Each time, the large error leads to an update that makes the three neurons less dependent on each other. Panel (c) shows the result after many iterations: the spike has disappeared, and the prediction is smoother and closer to the true function.
 
 ### From training to inference
 Once the network is trained, we want to use all its neurons to make predictions. This creates a mismatch. Consider a hidden layer with 100 neurons and a dropout rate of $p=0.2$. During training, about 80 neurons are active at a time, and the next layer learns to work with the sum of their contributions. At inference, all 100 are active, so this sum becomes about $100/80 = 1.25$ times what the next layer is used to.
