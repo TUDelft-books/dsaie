@@ -229,13 +229,26 @@ An encoder-decoder RNN maps an input sequence of length $T_1$ to an output seque
 The encoder summarizes the input sequence in the context $C$. In this diagram, the decoder receives $C$ as an input at each time step.
 ```
 
-In the water demand example, the encoder reads the 168 past values and passes $C$ to the decoder. The decoder then runs for 24 steps, one for each hour ahead, and carries its hidden state from one hour to the next. As in direct forecasting, the model is trained on all 24 hours together. The decoder can also receive additional inputs at each step, such as a weather forecast.
+In the water demand example, the encoder reads the 168 past values and passes $C$ to the decoder. The decoder then runs for 24 steps, one for each hour ahead, and carries its hidden state from one hour to the next. As in direct forecasting, the model is trained on all 24 hours together.
 
 We have already seen a similar idea with CNNs such as [U-Net](../cnn/cnn_beyond_ic.md), where the output can also have a different shape from the input. In image segmentation, for example, an image with 3 colour channels can be turned into a single map, or into as many maps as there are classes. There, the number of channels changes between input and output. Here, it is the length of the sequence.
 
 Encoder-decoder RNNs also became the basis of machine translation. Translating a sentence word by word does not work well, because the meaning of a word depends on its context and each language has its own sentence structure. The encoder therefore reads the entire sentence before the decoder starts to translate it.
 
-In our fields, researchers at Google have used an encoder-decoder RNN for river flood forecasting {cite:p}`rnn-nearing2024global`, building on the rainfall-runoff models described above. The encoder processes a full year (365 days) of meteorological data along with the characteristics of the catchment. The decoder then generates forecasts up to 7 days ahead, using weather forecasts as additional inputs. The model is part of the FloodHub early warning system.
+Encoder-decoder RNNs are particularly useful when we have new inputs for the period we want to predict. The decoder can read these inputs step by step while it generates the output sequence. River flood forecasting is a good example. The discharge over the coming week depends on the weather of the past months, but also on the rain that has yet to fall. We cannot measure that rain in advance, but a weather forecast gives us an estimate for each day.
+
+Researchers at Google use this approach in the model behind their Flood Hub early warning system {cite:p}`rnn-nearing2024global`, which builds on the rainfall-runoff models described above. As {numref}`nearing_flood_model` shows, the encoder reads the meteorological data of the past 365 days and passes its final state to the decoder. The decoder then runs over the 7-day forecast horizon. At each step, it combines the state from the previous step with the weather forecast for that day to predict the river discharge. The encoder and the decoder also receive the fixed characteristics of the catchment. Both use LSTM layers, an advanced type of recurrent layer that we will study in the [next lecture](lstm_gru.md).
+
+```{figure} ../figures/nearing2024_flood_forecast_model.jpg
+:name: nearing_flood_model
+:alt: A chain of encoder steps reads past inputs. The last encoder step passes its state through two small networks to a chain of decoder steps. Each decoder step reads forecast inputs and produces an output. Catchment characteristics are added to the inputs of every step.
+:width: 100%
+:align: center
+
+The encoder-decoder model of Google's Flood Hub. The encoder (*hindcast LSTM*, dark blue) reads past meteorological data (cyan). Two small networks (yellow and brown) transfer its final state to the decoder (*forecast LSTM*, light blue), which reads the weather forecast (purple) for each day ahead. Every step also receives the characteristics of the catchment (red). The outputs (green) are the parameters of a probability distribution of the river discharge.
+```
+
+*[Nearing et al. (2024), Extended Data Fig. 4](https://www.nature.com/articles/s41586-024-07145-1/figures/10) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Reproduced unchanged*
 
 ### Bidirectional RNN
 
