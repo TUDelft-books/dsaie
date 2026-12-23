@@ -1,0 +1,54 @@
+seed                  0      1      2      3      4      5      6      7      8      9
+variant                                                                               
+linear-direct     2.629  2.627  2.628  2.628  2.629  2.628  2.628  2.628  2.628  2.628
+linear-recursive  2.657  2.653  2.654  2.655  2.654  2.653  2.646  2.655  2.658  2.651
+mlp-direct        2.546  2.550  2.550  2.548  2.550  2.548  2.548  2.549  2.549  2.552
+mlp-recursive     2.545  2.546  2.540  2.539  2.551  2.543  2.542  2.537  2.548  2.544
+rnn-direct        2.555  2.576  2.555  2.569  2.574  2.561  2.557  2.582  2.557  2.560
+rnn-recursive     2.573  2.578  2.592  2.613  2.574  2.560  2.578  2.591  2.575  2.586
+lstm-direct       2.510  2.520  2.508  2.512  2.520  2.508  2.517  2.519  2.532  2.522
+lstm-recursive    2.562  2.563  2.570  2.520  2.550  2.549  2.538  2.552  2.548  2.530
+gru-direct        2.507  2.515  2.514  2.518  2.529  2.518  2.524  2.514  2.512  2.518
+gru-recursive     2.575  2.558  2.588  2.584  2.573  2.577  2.572  2.556  2.576  2.586
+rnn-encdec        2.489  2.481  2.483  2.472  2.478  2.507  2.477  2.485  2.483  2.486
+lstm-encdec       2.529  2.552  2.522  2.552  2.540  2.545  2.536  2.523  2.574  2.530
+gru-encdec        3.059  2.547  2.577  2.567  2.575  2.528  2.552  2.546  2.553  2.543
+failed runs:
+        variant  seed       val      test  best_step   seconds  parameters
+10  gru-encdec     0  2.989382  3.059218       1000  11.29989      604673
+                   n    val   test  test_sd
+variant                                    
+linear-direct     10  2.403  2.628    0.000
+linear-recursive  10  2.406  2.654    0.003
+mlp-direct        10  2.337  2.549    0.002
+mlp-recursive     10  2.337  2.544    0.004
+rnn-direct        10  2.378  2.565    0.010
+rnn-recursive     10  2.396  2.582    0.014
+lstm-direct       10  2.380  2.517    0.007
+lstm-recursive    10  2.407  2.548    0.016
+gru-direct        10  2.391  2.517    0.006
+gru-recursive     10  2.413  2.574    0.011
+rnn-encdec        10  2.364  2.484    0.009
+lstm-encdec       10  2.377  2.540    0.016
+gru-encdec         9  2.374  2.554    0.016
+rnn-encdec vs mlp-direct: -2.5% [-3.6, -1.5], better in 16 of 17 weeks
+gru-encdec vs mlp-direct: +0.2% [-1.9, +2.5], better in 12 of 17 weeks
+lstm-encdec vs mlp-direct: -0.3% [-1.8, +1.0], better in 9 of 17 weeks
+lstm-encdec vs rnn-encdec: +2.3% [+1.0, +3.6], better in 2 of 17 weeks
+gru-encdec vs rnn-encdec: +2.8% [+0.9, +5.0], better in 4 of 17 weeks
+gru-encdec vs lstm-encdec: +0.6% [-1.0, +2.1], better in 7 of 17 weeks
+lstm-direct vs lstm-encdec: -0.9% [-2.1, +0.1], better in 12 of 17 weeks
+gru-encdec vs gru-direct: +1.5% [-0.6, +3.7], better in 10 of 17 weeks
+rnn-encdec vs rnn-direct: -3.1% [-3.9, -2.3], better in 16 of 17 weeks
+rnn-encdec vs lstm-direct: -1.3% [-2.0, -0.7], better in 13 of 17 weeks
+         linear-direct  mlp-direct  mlp-recursive  lstm-direct  rnn-encdec  lstm-encdec  gru-encdec
+month                                                                                              
+2022-12           3.00        2.86           2.89         2.84        2.80         2.90        2.92
+2023-01           2.50        2.44           2.42         2.39        2.36         2.41        2.48
+2023-02           2.41        2.37           2.37         2.34        2.31         2.38        2.32
+2023-03           2.61        2.54           2.51         2.51        2.48         2.49        2.51
+             linear-direct  mlp-direct  mlp-recursive  lstm-direct  rnn-encdec  lstm-encdec  gru-encdec
+type of day                                                                                            
+holiday               4.00        3.74           3.85         3.74        3.66         3.76        3.91
+weekend               2.72        2.62           2.62         2.62        2.58         2.64        2.64
+working day           2.48        2.43           2.41         2.38        2.35         2.41        2.41

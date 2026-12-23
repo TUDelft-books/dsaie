@@ -1,0 +1,206 @@
+{
+ "linear-direct": {
+  "hp": {
+   "lr": 0.008547840931103936,
+   "wd": 0.5840848403150111,
+   "batch": 64,
+   "steps": 4000,
+   "center": true
+  },
+  "trial": 164,
+  "stage": 2,
+  "first_val": 2.4026204660608728,
+  "mean_val": 2.4027151780257636
+ },
+ "linear-recursive": {
+  "hp": {
+   "lr": 0.0004932842832056235,
+   "wd": 0.07554649131359359,
+   "batch": 32,
+   "steps": 4000,
+   "center": true
+  },
+  "trial": 48,
+  "stage": 4,
+  "first_val": 2.394673438196416,
+  "mean_val": 2.4016090994487076
+ },
+ "mlp-direct": {
+  "hp": {
+   "lr": 0.00015433205806691328,
+   "wd": 0.9406836574743805,
+   "batch": 64,
+   "steps": 2000,
+   "center": true,
+   "dropout": 0.013832078795706595,
+   "hidden": 1024,
+   "layers": 3,
+   "activation": "relu"
+  },
+  "trial": 241,
+  "stage": 2,
+  "first_val": 2.336203496560328,
+  "mean_val": 2.3376682660863173
+ },
+ "mlp-recursive": {
+  "hp": {
+   "lr": 0.0001247604390449881,
+   "wd": 0.6834636095868902,
+   "batch": 64,
+   "steps": 1000,
+   "center": true,
+   "dropout": 0.2987313854184913,
+   "hidden": 512,
+   "layers": 2,
+   "activation": "relu"
+  },
+  "trial": 179,
+  "stage": 2,
+  "first_val": 2.3272593394965324,
+  "mean_val": 2.336229981209993
+ },
+ "rnn-direct": {
+  "hp": {
+   "lr": 0.001733681344152424,
+   "wd": 1.8771244831384377,
+   "batch": 256,
+   "steps": 4000,
+   "dropout": 0.0213490622719577,
+   "layers": 2,
+   "hidden": 256,
+   "center": true
+  },
+  "trial": 87,
+  "stage": 4,
+  "first_val": 2.3809091769538706,
+  "mean_val": 2.3788131644291184
+ },
+ "rnn-recursive": {
+  "hp": {
+   "lr": 0.002128140685288361,
+   "wd": 0.0239165737556321,
+   "batch": 256,
+   "steps": 1000,
+   "center": true,
+   "dropout": 0.14727577594882416,
+   "hidden": 128,
+   "layers": 2
+  },
+  "trial": 218,
+  "stage": 2,
+  "first_val": 2.3837323691659607,
+  "mean_val": 2.3862461145272422
+ },
+ "lstm-direct": {
+  "hp": {
+   "lr": 0.0006206173824637878,
+   "wd": 0.00047214281926427165,
+   "batch": 512,
+   "steps": 2000,
+   "dropout": 0.029188396207718802,
+   "layers": 3,
+   "hidden": 256,
+   "center": true
+  },
+  "trial": 92,
+  "stage": 4,
+  "first_val": 2.369535576342371,
+  "mean_val": 2.3772783305023775
+ },
+ "lstm-recursive": {
+  "hp": {
+   "lr": 0.00036718432226912073,
+   "wd": 0.0031079436745691915,
+   "batch": 128,
+   "steps": 8000,
+   "dropout": 0.2398722465220119,
+   "layers": 1,
+   "hidden": 128,
+   "center": true
+  },
+  "trial": 57,
+  "stage": 4,
+  "first_val": 2.3819467220347796,
+  "mean_val": 2.4007980772191737
+ },
+ "gru-direct": {
+  "hp": {
+   "lr": 0.00035188651539341283,
+   "wd": 7.846736900754764e-05,
+   "batch": 128,
+   "steps": 4000,
+   "dropout": 0.013886562193455656,
+   "layers": 2,
+   "hidden": 256,
+   "center": true
+  },
+  "trial": 93,
+  "stage": 4,
+  "first_val": 2.3887527156670343,
+  "mean_val": 2.391198641954318
+ },
+ "gru-recursive": {
+  "hp": {
+   "lr": 0.005989860789059123,
+   "wd": 0.032621367400637,
+   "batch": 256,
+   "steps": 2000,
+   "center": true,
+   "dropout": 0.24841042460954202,
+   "hidden": 32,
+   "layers": 2
+  },
+  "trial": 298,
+  "stage": 2,
+  "first_val": 2.3910494808156453,
+  "mean_val": 2.403755070493734
+ },
+ "rnn-encdec": {
+  "hp": {
+   "lr": 0.0003352855689106147,
+   "wd": 0.0031489469430631208,
+   "batch": 64,
+   "steps": 4000,
+   "center": true,
+   "dropout": 0.0059770947645711725,
+   "hidden": 256,
+   "layers": 1
+  },
+  "trial": 237,
+  "stage": 2,
+  "first_val": 2.3605069133443837,
+  "mean_val": 2.362962433300525
+ },
+ "lstm-encdec": {
+  "hp": {
+   "lr": 0.008652606942576212,
+   "wd": 0.0005898486478735555,
+   "batch": 32,
+   "steps": 2000,
+   "dropout": 0.21977350415237923,
+   "layers": 1,
+   "hidden": 128,
+   "center": true
+  },
+  "trial": 15,
+  "stage": 4,
+  "first_val": 2.375066836740261,
+  "mean_val": 2.3796822589733324
+ },
+ "gru-encdec": {
+  "hp": {
+   "lr": 0.007964347280252864,
+   "wd": 0.013667605719510006,
+   "batch": 32,
+   "steps": 1000,
+   "dropout": 0.18026604304684202,
+   "layers": 1,
+   "hidden": 256,
+   "center": true
+  },
+  "trial": 45,
+  "stage": 4,
+  "first_val": 2.3613721806270855,
+  "mean_val": 2.3705419419994933
+ }
+}

@@ -1,0 +1,3 @@
+model,strategy,center,alpha,val,test
+"linear, exact",direct,True,100.0,2.4075671419095888,2.6326381973337147
+"linear, exact",recursive,True,100.0,2.409554999612103,2.6407685589445657
